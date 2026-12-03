@@ -7,6 +7,73 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
     <link rel="stylesheet" href="assets/style.css" />
+    <style>
+        .edition-badge {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            vertical-align: middle;
+        }
+        .badge-pc {
+            background-color: #E0F2FE;
+            color: #0369A1;
+            border: 1px solid #BAE6FD;
+        }
+        .badge-mobile {
+            background-color: #F3E8FF;
+            color: #6B21A8;
+            border: 1px solid #E9D5FF;
+        }
+        .badge-free {
+            background-color: #DCFCE7;
+            color: #15803D;
+            border: 1px solid #BBF7D0;
+        }
+        .badge-all {
+            background-color: #FEF3C7;
+            color: #B45309;
+            border: 1px solid #FDE68A;
+        }
+        .item-edition-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        .edition-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .edition-filter-btn {
+            border: 1px solid #CBD5E1;
+            background: #fff;
+            color: #475569;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .edition-filter-btn:hover {
+            border-color: #2563EB;
+            color: #2563EB;
+        }
+        .edition-filter-btn.active {
+            background: #1E3650;
+            border-color: #1E3650;
+            color: #fff;
+        }
+    </style>
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
@@ -26,13 +93,13 @@
             <div class="row align-items-center g-3">
                 <div class="col-md-7">
                     <h2 class="fw-bold mb-1" style="color: var(--dark-blue);">房租水电管理系统 · 帮助中心（v1.01.05）</h2>
-                    <p class="text-muted mb-0 small">按功能模块查阅操作说明、多机同步规范与常见排错指引</p>
+                    <p class="text-muted mb-0 small">按功能模块与适用版本（PC端 / 移动版 / 免费版 / 全版本）查阅操作说明与排错指引</p>
                 </div>
                 <div class="col-md-5">
                     <div class="input-group">
                         <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
-                        <input type="text" id="helpSearchInput" class="form-control" placeholder="搜索功能或关键词（如：红灯、抄表、备份、流水号、更新）..." oninput="filterHelpContent()">
-                        <button class="btn btn-outline-secondary" type="button" onclick="resetHelpFilter()">重置</button>
+                        <input type="text" id="helpSearchInput" class="form-control" placeholder="搜索功能或关键词（如：红灯、抄表、备份、流水号、更新）..." oninput="filterHelpAll()">
+                        <button class="btn btn-outline-secondary" type="button" onclick="resetHelpAll()">重置</button>
                     </div>
                 </div>
             </div>
@@ -47,6 +114,15 @@
                 <button type="button" class="help-tab-btn" data-cat="sync-guide" onclick="selectHelpCategory('sync-guide', this)">多机同步与恢复</button>
                 <button type="button" class="help-tab-btn" data-cat="import-update" onclick="selectHelpCategory('import-update', this)">导入与更新</button>
             </div>
+
+            <div class="edition-filter-bar" id="helpEditionTabs">
+                <span class="text-muted small fw-bold me-1"><i class="bi bi-funnel-fill"></i> 适用版本筛选：</span>
+                <button type="button" class="edition-filter-btn active" data-edition="all-editions" onclick="selectHelpEdition('all-editions', this)">全部版本</button>
+                <button type="button" class="edition-filter-btn" data-edition="pc" onclick="selectHelpEdition('pc', this)"><i class="bi bi-pc-display"></i> PC端</button>
+                <button type="button" class="edition-filter-btn" data-edition="mobile" onclick="selectHelpEdition('mobile', this)"><i class="bi bi-phone"></i> 移动版</button>
+                <button type="button" class="edition-filter-btn" data-edition="free" onclick="selectHelpEdition('free', this)"><i class="bi bi-gift"></i> 免费版</button>
+                <button type="button" class="edition-filter-btn" data-edition="all" onclick="selectHelpEdition('all', this)"><i class="bi bi-layers-fill"></i> 全版本通用</button>
+            </div>
         </div>
     </div>
 
@@ -57,43 +133,51 @@
         </div>
 
         <div id="helpSectionsContainer">
-            <div class="help-topic-card" data-category="quickstart">
+            <!-- 1. 快速开始 -->
+            <div class="help-topic-card" data-category="quickstart" data-edition="all pc mobile free">
                 <div class="help-topic-header">
                     <h3 class="help-topic-title"><i class="bi bi-rocket-takeoff-fill text-primary me-2"></i>快速开始</h3>
-                    <span class="badge bg-light text-secondary border">全版本 · 基础设置</span>
+                    <div class="d-flex flex-wrap gap-1 align-items-center">
+                        <span class="edition-badge badge-all"><i class="bi bi-layers-fill"></i> 全版本通用</span>
+                        <span class="badge bg-light text-secondary border">基础设置</span>
+                    </div>
                 </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">登录系统 <span class="badge bg-primary-subtle text-primary ms-1">PC端</span></div>
+                <div class="help-item-box" data-item-edition="pc">
+                    <div class="help-item-title">登录系统 <span class="item-edition-tag badge-pc">PC端</span></div>
                     <p class="help-item-text">1. 双击程序打开。
-2. 首次运行输入授权码。
+2. 首次运行输入授权码（一机一码绑定）。
 3. 默认账号 admin / 123456。</p>
                 </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">配置参数 <span class="badge bg-secondary-subtle text-secondary ms-1">全版本</span></div>
-                    <p class="help-item-text">1. 进入模板配置。
+                <div class="help-item-box" data-item-edition="all pc mobile free">
+                    <div class="help-item-title">配置参数 <span class="item-edition-tag badge-all">全版本通用</span></div>
+                    <p class="help-item-text">1. 进入模板配置 / 系统设置。
 2. 填写公司名称、开票人、收款人。
-3. 填写默认单价。
+3. 填写默认水电单价与交租日。
 4. 点击保存。</p>
                 </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">新建房间与录入租客 <span class="badge bg-secondary-subtle text-secondary ms-1">全版本</span> <span class="badge bg-success-subtle text-success ms-1">免费版限3套</span></div>
-                    <p class="help-item-text">• 新建房间：进入【租户档案】→ 新建单房 或 批量建房（遵循“先部署房间，后录入租户”）。
-• 录入租客：双击房间行，填写租客信息后保存。</p>
+                <div class="help-item-box" data-item-edition="all pc mobile free">
+                    <div class="help-item-title">新建房间与录入租客 <span class="item-edition-tag badge-all">全版本通用</span> <span class="item-edition-tag badge-free">免费版限3套</span></div>
+                    <p class="help-item-text">• 新建房间：进入【租户档案】→ 新建单房 或 批量建房（遵循“先部署房间，后录入租户”；免费版最多可管理 3 套有效房屋）。
+• 录入租客：双击房间行（移动端点击房间卡片），填写租客信息后保存。</p>
                 </div>
             </div>
 
-            <div class="help-topic-card" data-category="home-overview">
+            <!-- 2. 主页概览 -->
+            <div class="help-topic-card" data-category="home-overview" data-edition="pc">
                 <div class="help-topic-header">
                     <h3 class="help-topic-title"><i class="bi bi-house-check-fill text-info me-2"></i>主页概览功能</h3>
-                    <span class="badge bg-light text-secondary border">PC端 · 主界面看板</span>
+                    <div class="d-flex flex-wrap gap-1 align-items-center">
+                        <span class="edition-badge badge-pc"><i class="bi bi-pc-display"></i> PC端专属看板</span>
+                        <span class="badge bg-light text-secondary border">主界面看板</span>
+                    </div>
                 </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">待付状况与交租状况 <span class="badge bg-primary-subtle text-primary ms-1">PC端</span></div>
+                <div class="help-item-box" data-item-edition="pc">
+                    <div class="help-item-title">待付状况与交租状况 <span class="item-edition-tag badge-pc">PC端</span></div>
                     <p class="help-item-text">• 待付状况：显示所有已抄表但未支付的房号、租客、电话、总金额、所属月份、逾期天数。
 • 交租状况：显示所有存在未支付记录的房号及对应月份；若某月已支付则不显示；超过交租期显示“已过期”（仅限显示上一个月和本月的概况）。</p>
                 </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">抄表提醒、租约到期、备忘录与手动刷新 <span class="badge bg-primary-subtle text-primary ms-1">PC端</span></div>
+                <div class="help-item-box" data-item-edition="pc">
+                    <div class="help-item-title">抄表提醒、租约到期、备忘录与手动刷新 <span class="item-edition-tag badge-pc">PC端</span></div>
                     <p class="help-item-text">• 抄表提醒：显示上月未抄表或未入账的房号，双击某行可打开综合检索。
 • 租约到期状况：显示所有已入住租客的入住时间、到期日期、租约期、距到期天数。
 • 备忘录：显示所有租户的客户备忘录，可自动滚动。
@@ -101,57 +185,75 @@
                 </div>
             </div>
 
-            <div class="help-topic-card" data-category="meter-billing">
+            <!-- 3. 抄表与收款 -->
+            <div class="help-topic-card" data-category="meter-billing" data-edition="all pc mobile free">
                 <div class="help-topic-header">
                     <h3 class="help-topic-title"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>抄表与收款流程</h3>
-                    <span class="badge bg-light text-secondary border">全版本 / 移动版 · 日常核心</span>
+                    <div class="d-flex flex-wrap gap-1 align-items-center">
+                        <span class="edition-badge badge-all"><i class="bi bi-layers-fill"></i> 全版本通用</span>
+                        <span class="edition-badge badge-mobile"><i class="bi bi-phone"></i> 移动版便携抄表</span>
+                        <span class="badge bg-light text-secondary border">日常核心</span>
+                    </div>
                 </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">抄表录入与收款闭环 <span class="badge bg-secondary-subtle text-secondary ms-1">全版本</span> <span class="badge bg-info-subtle text-info ms-1">移动版</span> <span class="badge bg-success-subtle text-success ms-1">免费版看广告获配额</span></div>
-                    <p class="help-item-text">1. 抄表：进入【快速报数】→ 抄表录入，选择所属房租月份、抄表日期、房号，输入本月度数与上月度数（水量/电量），点击“提交读数”自动计算水电费（亦支持手机快速录入后导入）。
+                <div class="help-item-box" data-item-edition="all pc mobile free">
+                    <div class="help-item-title">抄表录入与收款闭环 <span class="item-edition-tag badge-all">全版本通用</span> <span class="item-edition-tag badge-free">免费版看广告获每日配额</span></div>
+                    <p class="help-item-text">1. 抄表：进入【快速报数】→ 抄表录入，选择所属房租月份、抄表日期、房号，输入本月度数与上月度数（水量/电量），点击“提交读数”自动计算水电费（亦支持手机移动版现场快速录入后同步或导入）。
 2. 生成待收：进入【待收房租列表】，系统自动列出已抄表未支付租客，可按“5天内 / 10天内 / 全部”筛选。
-3. 收款：单户可双击行打开收据详情确认金额并点“确认交款”生成流水号、导出 PDF 收据；多户可勾选后点“批量生成”统一标记已支付。
+3. 收款：单户可打开收据详情确认金额并点“确认交款”生成流水号、导出收据（移动 Pro 版与 PC 端支持高清图片/批量 PDF 导出；免费版仅支持账单预览及广告解锁临时额度）；多户可勾选后点“批量生成”统一标记已支付。
 4. 查看结果：收款后该租客从待收列表消失；返回主页“交租状况”对应记录消失，【财务明细】可查到已支付记录。</p>
                 </div>
             </div>
 
-            <div class="help-topic-card" data-category="archive-search">
+            <!-- 4. 档案与检索 -->
+            <div class="help-topic-card" data-category="archive-search" data-edition="pc">
                 <div class="help-topic-header">
                     <h3 class="help-topic-title"><i class="bi bi-folder2-open text-success me-2"></i>租户档案、综合检索与系统配置</h3>
-                    <span class="badge bg-light text-secondary border">PC端 · 查询与配置</span>
+                    <div class="d-flex flex-wrap gap-1 align-items-center">
+                        <span class="edition-badge badge-pc"><i class="bi bi-pc-display"></i> PC端完整功能</span>
+                        <span class="badge bg-light text-secondary border">查询与配置</span>
+                    </div>
                 </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">租户档案与财务明细 <span class="badge bg-primary-subtle text-primary ms-1">PC端</span></div>
+                <div class="help-item-box" data-item-edition="pc">
+                    <div class="help-item-title">租户档案与财务明细 <span class="item-edition-tag badge-pc">PC端</span></div>
                     <p class="help-item-text">• 租户档案：支持新建单房、批量建房、全选/批量删除、点击“更多列”显示隐藏列，编辑姓名、电话、身份证、租金、押金、水电单价、管理费、网费、煤气费、充电桩、租约期限。
 • 财务明细：按年份、月份、房号、流水号、状态筛选历史收款记录（删除记录不可恢复，请谨慎操作）。
 • 其它功能：待分配名单、数据看板、水电总表对比、系统配置（收据抬头、默认收费参数、交租截止日默认每月5号、重置流水号、账务删除密码、系统登录账号/密码）。</p>
                 </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">综合检索快捷排查与历史交租区小技巧 <span class="badge bg-primary-subtle text-primary ms-1">PC端</span></div>
+                <div class="help-item-box" data-item-edition="pc">
+                    <div class="help-item-title">综合检索快捷排查与历史交租区小技巧 <span class="item-edition-tag badge-pc">PC端</span></div>
                     <p class="help-item-text">• 快捷排查：左上角下拉框可一键切换“查没交租租客”（自动计算含水电的完整欠款）与“查没抄表租客”，右侧可保存备忘录；支持分页（每页 10 / 20 条）。
 • 历史交租区技巧：1) 点选“房号”查看该房间历史记录；2) 点选“所属房租月份”查看该月各租户数据；3) 双击其他栏打开收据板面查看或导出 PDF。</p>
                 </div>
             </div>
 
-            <div class="help-topic-card" data-category="backup-restore">
+            <!-- 5. 备份与还原 -->
+            <div class="help-topic-card" data-category="backup-restore" data-edition="all pc mobile free">
                 <div class="help-topic-header">
                     <h3 class="help-topic-title"><i class="bi bi-hdd-stack-fill text-secondary me-2"></i>数据备份与还原</h3>
-                    <span class="badge bg-light text-secondary border">全版本 · 数据安全</span>
+                    <div class="d-flex flex-wrap gap-1 align-items-center">
+                        <span class="edition-badge badge-all"><i class="bi bi-layers-fill"></i> 全版本通用</span>
+                        <span class="badge bg-light text-secondary border">数据安全</span>
+                    </div>
                 </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">备份还原操作与注意事项 <span class="badge bg-secondary-subtle text-secondary ms-1">全版本</span> <span class="badge bg-success-subtle text-success ms-1">免费版仅本地备份</span></div>
-                    <p class="help-item-text">• 备份与还原：点击【模板配置】→【数据备份】选择路径保存 .db 文件（建议每周至少备份一次或每月抄表前备份，并存至U盘或网盘）；出错时点击【数据还原】恢复（注意密码设置也包含在备份内）。
-• 安全提醒：本系统数据存储在本地，请勿删除 租房数据.db；删除财务记录不可恢复，请谨慎操作。</p>
+                <div class="help-item-box" data-item-edition="all pc mobile free">
+                    <div class="help-item-title">本地备份还原操作与注意事项 <span class="item-edition-tag badge-all">全版本通用</span> <span class="item-edition-tag badge-free">免费版仅支持本地备份</span></div>
+                    <p class="help-item-text">• 本地备份与还原：PC端点击【模板配置】→【数据备份】选择路径保存 .db 文件（内置自动保留 15 份本地备份，建议每周至少备份一次或每月抄表前备份，并存至U盘或网盘）；出错时点击【数据还原】恢复（注意密码设置也包含在备份内）。移动版支持本地导出备份文件（免费版仅限本地备份，不支持云端同步）。
+• 安全提醒：本系统数据存储在本地，请勿手动删除 租房数据.db；更换新电脑时切勿直接拷贝旧电脑 .db 文件覆盖，请通过云端快照恢复；删除财务记录不可恢复，请谨慎操作。</p>
                 </div>
             </div>
 
-            <div class="help-topic-card" data-category="sync-guide">
+            <!-- 6. 多机同步与恢复 -->
+            <div class="help-topic-card" data-category="sync-guide" data-edition="pc mobile">
                 <div class="help-topic-header">
                     <h3 class="help-topic-title"><i class="bi bi-arrow-left-right text-danger me-2"></i>多机同步操作红线与误覆盖恢复</h3>
-                    <span class="badge bg-danger-subtle text-danger">PC端 / 移动版 · 同步规范</span>
+                    <div class="d-flex flex-wrap gap-1 align-items-center">
+                        <span class="edition-badge badge-pc"><i class="bi bi-pc-display"></i> PC端</span>
+                        <span class="edition-badge badge-mobile"><i class="bi bi-phone"></i> 移动版 (Pro)</span>
+                        <span class="badge bg-danger-subtle text-danger">同步规范（不含免费版）</span>
+                    </div>
                 </div>
                 <p class="text-muted small mb-3">
-                    多端协同（手机与电脑 / 第三方网盘快照）时，请严格按<strong>导出快照（上传）</strong>、<strong>导入快照（下载）</strong>与<strong>误覆盖恢复</strong>流程操作，避免数据被旧版本覆盖。
+                    <strong>适用范围：</strong>PC 桌面版与移动专业版（Pro / 跨端同步版）多端协同（WebDAV / 第三方网盘快照）时使用；<strong>APP 免费版不支持云端同步</strong>。请严格按<strong>导出快照（上传）</strong>、<strong>导入快照（下载）</strong>与<strong>误覆盖恢复</strong>流程操作，避免数据被旧版本覆盖。
                 </p>
 
                 <div class="text-center mb-4">
@@ -198,18 +300,24 @@
                 </div>
             </div>
 
-            <div class="help-topic-card" data-category="import-update">
+            <!-- 7. 导入与更新 -->
+            <div class="help-topic-card" data-category="import-update" data-edition="pc mobile free">
                 <div class="help-topic-header">
                     <h3 class="help-topic-title"><i class="bi bi-cloud-arrow-down-fill text-primary me-2"></i>Excel 导入与软件更新方式</h3>
-                    <span class="badge bg-light text-secondary border">全版本 / 移动版 · 导入与升级</span>
+                    <div class="d-flex flex-wrap gap-1 align-items-center">
+                        <span class="edition-badge badge-pc"><i class="bi bi-pc-display"></i> PC端</span>
+                        <span class="edition-badge badge-mobile"><i class="bi bi-phone"></i> 移动版</span>
+                        <span class="edition-badge badge-free"><i class="bi bi-gift"></i> 免费版限3套</span>
+                        <span class="badge bg-light text-secondary border">导入与升级</span>
+                    </div>
                 </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">Excel 数据导入 <span class="badge bg-primary-subtle text-primary ms-1">PC端</span> <span class="badge bg-info-subtle text-info ms-1">移动版</span> <span class="badge bg-success-subtle text-success ms-1">免费版限3套</span></div>
-                    <p class="help-item-text">• 抄表导入与历史数据导入：请使用压缩包内的标准模板（手机抄表.xlsx、旧数据导入格式.xlsx）。
+                <div class="help-item-box" data-item-edition="pc mobile free">
+                    <div class="help-item-title">Excel 数据导入 <span class="item-edition-tag badge-pc">PC端 / 移动版</span> <span class="item-edition-tag badge-free">免费版限3套</span></div>
+                    <p class="help-item-text">• 抄表导入与历史数据导入：请使用安装包内的标准模板（手机抄表.xlsx、旧数据导入格式.xlsx）。
 • 注意事项：免费版最多支持 3 套有效房屋，导入前请核对房源数量与表格格式。</p>
                 </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">在线检查更新与手动更新 <span class="badge bg-primary-subtle text-primary ms-1">PC端</span></div>
+                <div class="help-item-box" data-item-edition="pc">
+                    <div class="help-item-title">在线检查更新与手动更新 <span class="item-edition-tag badge-pc">PC端</span></div>
                     <p class="help-item-text">• 在线检查更新：进入【模板配置】点击“检查更新”，发现新版本后点击“是”下载更新包。
 • 手动更新步骤：解压更新包 → 关闭正在运行的系统 → 复制所有文件到安装目录覆盖旧文件 → 若主程序名为 patch.exe 请重命名为 RentalSystem.exe → 双击 RentalSystem.exe 启动。</p>
                 </div>
@@ -266,6 +374,60 @@
 </footer>
 
 <script src="assets/app.js"></script>
+<script>
+    let activeHelpCat = 'all';
+    let activeHelpEdition = 'all-editions';
+
+    function selectHelpCategory(cat, btn) {
+        activeHelpCat = cat;
+        document.querySelectorAll('#helpCategoryTabs .help-tab-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        filterHelpAll();
+    }
+
+    function selectHelpEdition(edition, btn) {
+        activeHelpEdition = edition;
+        document.querySelectorAll('#helpEditionTabs .edition-filter-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        filterHelpAll();
+    }
+
+    function filterHelpAll() {
+        const kw = (document.getElementById('helpSearchInput')?.value || '').trim().toLowerCase();
+        const cards = document.querySelectorAll('#helpSectionsContainer .help-topic-card');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const cat = card.getAttribute('data-category') || '';
+            const cardEditions = (card.getAttribute('data-edition') || '').split(/\s+/);
+            const catMatch = (activeHelpCat === 'all' || cat === activeHelpCat);
+            const editionMatch = (activeHelpEdition === 'all-editions' || cardEditions.includes(activeHelpEdition));
+            const textMatch = (!kw || card.innerText.toLowerCase().includes(kw));
+
+            if (catMatch && editionMatch && textMatch) {
+                card.style.display = '';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        const noResult = document.getElementById('helpNoResult');
+        if (noResult) {
+            noResult.classList.toggle('d-none', visibleCount > 0);
+        }
+    }
+
+    function resetHelpAll() {
+        const input = document.getElementById('helpSearchInput');
+        if (input) input.value = '';
+        activeHelpCat = 'all';
+        activeHelpEdition = 'all-editions';
+        document.querySelectorAll('#helpCategoryTabs .help-tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+        document.querySelectorAll('#helpEditionTabs .edition-filter-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+        filterHelpAll();
+    }
+</script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
