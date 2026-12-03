@@ -1,1712 +1,684 @@
-1<!DOCTYPE html>
-<html lang="zh-CN">
+<!DOCTYPE html>
+<html lang="zh-Hant">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>房租水电抄表系统 - 官方网站</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
-    <style>
-        :root { --dark-blue: #1E3650; --light-blue: #2980B9; }
-        body { font-family: "Microsoft YaHei", sans-serif; background: #F8FAFC; padding-top: 56px; color: #1E293B; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>房租水電管理系統 — 版本與價目表</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #dc2626;
+      --accent-soft: #fef2f2;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-featured: 0 20px 35px -10px rgba(37, 99, 235, 0.18), 0 8px 16px -4px rgba(37, 99, 235, 0.08);
+    }
 
-        /* 导航栏 */
-        .navbar { background: var(--dark-blue); z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        .navbar-brand, .nav-link { color: #fff !important; cursor: pointer; }
-        .nav-link:hover, .nav-link.active { color: #7FC4E8 !important; font-weight: 600; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .navbar-toggler { border-color: rgba(255, 255, 255, 0.5); }
-        .navbar-toggler-icon {
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 40px 16px 72px;
+    }
 
-        /* 页面区块 */
-        .page-section { display: none; animation: fadeIn 0.35s ease; min-height: calc(100vh - 300px); }
-        .page-section.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
 
-        /* 首屏 Banner */
-        .hero { background: linear-gradient(135deg, #1E3650, #2980B9); color: #fff; padding: 80px 0; text-align: center; position: relative; }
-        .hero h1 { font-size: 2.5rem; font-weight: bold; }
-        .hero p { font-size: 1.1rem; opacity: 0.9; margin-top: 15px; }
-        .hero .btn-download { background: #fff; color: var(--dark-blue); font-weight: bold; padding: 12px 36px; border-radius: 30px; margin-top: 28px; text-decoration: none; display: inline-block; cursor: pointer; transition: all 0.3s; }
-        .hero .btn-download:hover { background: #EAF4FB; transform: translateY(-2px); }
+    /* 頁首 */
+    .header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 32px;
+    }
 
-        /* 通用区块 */
-        .section-title { text-align: center; font-weight: bold; color: var(--dark-blue); margin-bottom: 36px; margin-top: 16px; }
-        .feature-card { border: 1px solid #EEF2F6; box-shadow: 0 4px 16px rgba(0,0,0,0.05); border-radius: 14px; padding: 32px 22px; height: 100%; background: #fff; text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
-        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 10px 24px rgba(0,0,0,0.08); }
-        .feature-icon { font-size: 2.4rem; color: var(--light-blue); margin-bottom: 14px; }
+    .badge-top {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      border: 1px solid #fecaca;
+    }
 
-        /* 卡片 */
-        .version-card { background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); height: 100%; display: flex; flex-direction: column; }
-        .icon-box { width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; margin-bottom: 15px; }
+    .header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
 
-        /* 截图展示专用样式 */
-        .app-screenshot {
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-            border: 1px solid #E2E8F0;
-            width: 100%;
-            max-width: 280px;
-            min-height: 54px;
-            background: #F1F5F9;
-            margin: 0 auto;
-            display: block;
-            object-fit: cover;
-        }
-        .compare-box {
-            background: #fff;
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
-            margin-bottom: 30px;
-        }
-        .compare-title {
-            font-size: 1.4rem;
-            font-weight: bold;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-        }
+    .header p {
+      color: var(--text-sub);
+      font-size: 15px;
+    }
 
-        /* 手机端模拟卡片（免费版 / Pro版 / 账单列表） */
-        .phone-bill-mock {
-            background: #0F172A;
-            border-radius: 28px;
-            padding: 10px;
-            max-width: 295px;
-            margin: 0 auto;
-            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
-        }
-        .phone-bill-screen {
-            background: #F4F6F9;
-            border-radius: 20px;
-            overflow: hidden;
-        }
-        .phone-bill-header {
-            background: linear-gradient(135deg, #2536A7, #3B49DF);
-            color: #fff;
-            padding: 14px 14px 20px;
-        }
-        .phone-free-header {
-            background: linear-gradient(135deg, #2589F5, #4EA3FF);
-            color: #fff;
-            padding: 14px 14px 18px;
-        }
-        .phone-pro-header {
-            background: linear-gradient(135deg, #1E3650, #2980B9);
-            color: #fff;
-            padding: 20px 14px 20px;
-        }
-        .phone-inner-card {
-            background: #fff;
-            border-radius: 10px;
-            padding: 9px 11px;
-            margin-bottom: 7px;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-            font-size: 0.75rem;
-        }
-        .phone-chart-bars {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            align-items: end;
-            gap: 4px;
-            height: 76px;
-            padding: 14px 4px 4px;
-            border-bottom: 1px solid #E2E8F0;
-        }
-        .phone-bar-col {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            height: 100%;
-        }
-        .phone-bar-val {
-            font-size: 0.56rem;
-            font-weight: 700;
-            color: #1E3650;
-            margin-bottom: 2px;
-            white-space: nowrap;
-        }
-        .phone-bar-fill {
-            width: 100%;
-            border-radius: 3px 3px 0 0;
-            background: linear-gradient(180deg, #2980B9, #1E3650);
-            min-height: 2px;
-        }
-        .phone-chart-months {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            text-align: center;
-            font-size: 0.56rem;
-            color: #64748B;
-            padding-top: 3px;
-        }
-        .phone-pro-btn {
-            background: linear-gradient(135deg, #1E3650, #2980B9);
-            color: #fff;
-            border-radius: 999px;
-            padding: 6px 12px;
-            font-size: 0.72rem;
-            font-weight: 600;
-            text-align: center;
-            margin-bottom: 8px;
-        }
-        .phone-bottom-nav {
-            background: #fff;
-            border-top: 1px solid #E2E8F0;
-            padding: 6px 4px;
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            text-align: center;
-            font-size: 0.65rem;
-            color: #64748B;
-        }
-        .phone-bottom-nav .active-tab {
-            color: #2589F5;
-            font-weight: 700;
-        }
-        .phone-bottom-nav .active-pro-tab {
-            color: #1E3650;
-            font-weight: 700;
-        }
-        .bill-row-card {
-            background: #fff;
-            border-radius: 8px;
-            padding: 8px 10px;
-            margin-bottom: 7px;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.78rem;
-        }
+    /* 頂部控制列：產品版本 Tab + 檔位切換 */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
 
-        /* 电脑端房租水电缴费管理明细表模拟卡片 */
-        .desktop-ledger-mock {
-            background: #fff;
-            border-radius: 14px;
-            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
-            border: 1px solid #CBD5E1;
-            overflow: hidden;
-        }
-        .desktop-ledger-topbar {
-            background: #F8FAFC;
-            border-bottom: 1px solid #E2E8F0;
-            padding: 8px 14px;
-            font-size: 0.78rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .desktop-ledger-sidebar {
-            background: #1E3650;
-            color: #CBD5E1;
-            padding: 12px 8px;
-            font-size: 0.78rem;
-        }
-        .desktop-ledger-sidebar .sidebar-brand {
-            color: #fff;
-            font-weight: bold;
-            font-size: 0.9rem;
-            padding: 4px 8px 12px;
-            border-bottom: 1px solid rgba(255,255,255,0.12);
-            margin-bottom: 8px;
-        }
-        .desktop-ledger-sidebar .menu-item {
-            padding: 6px 8px;
-            border-radius: 5px;
-            margin-bottom: 3px;
-            color: #CBD5E1;
-        }
-        .desktop-ledger-sidebar .menu-item.active {
-            background: #2980B9;
-            color: #fff;
-            font-weight: 600;
-        }
+    .tab-group {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+    }
 
-        /* 权益对比表 */
-        .compare-table th { background: #EEF4FA; color: var(--dark-blue); font-weight: bold; padding: 14px; }
-        .compare-table td { padding: 14px; vertical-align: middle; }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-        /* 价格卡片 */
-        .price-tag { font-size: 2rem; font-weight: bold; color: var(--dark-blue); margin: 12px 0; }
-        .price-tag small { font-size: 0.9rem; font-weight: normal; color: #64748B; }
-        .policy-card { background: #fff; border-radius: 16px; padding: 30px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); border-left: 5px solid #2980B9; }
+    .tab-btn.active {
+      background: var(--card-bg);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
 
-        /* 帮助中心专属样式 */
-        .help-banner {
-            background: #fff;
-            border-bottom: 1px solid #E2E8F0;
-            padding: 24px 0 18px;
-        }
-        .help-subnav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            border-bottom: 1px solid #E2E8F0;
-            padding-bottom: 14px;
-            margin-top: 16px;
-        }
-        .help-tab-btn {
-            border: 1px solid #CBD5E1;
-            background: #F8FAFC;
-            color: #334155;
-            border-radius: 20px;
-            padding: 6px 14px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .help-tab-btn:hover {
-            border-color: var(--light-blue);
-            color: var(--light-blue);
-            background: #EFF6FF;
-        }
-        .help-tab-btn.active {
-            background: var(--dark-blue);
-            border-color: var(--dark-blue);
-            color: #fff;
-            font-weight: 600;
-        }
-        .help-topic-card {
-            background: #fff;
-            border-radius: 14px;
-            padding: 24px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
-            margin-bottom: 24px;
-            border: 1px solid #E2E8F0;
-        }
-        .help-topic-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid #F1F5F9;
-            padding-bottom: 12px;
-            margin-bottom: 16px;
-        }
-        .help-topic-title {
-            font-size: 1.25rem;
-            font-weight: bold;
-            color: var(--dark-blue);
-            margin: 0;
-        }
-        .help-item-box {
-            background: #F8FAFC;
-            border-left: 4px solid var(--light-blue);
-            border-radius: 8px;
-            padding: 14px 18px;
-            margin-bottom: 14px;
-        }
-        .help-item-box:last-child { margin-bottom: 0; }
-        .help-item-title { font-weight: bold; color: #0F172A; margin-bottom: 6px; }
-        .help-item-text { color: #475569; font-size: 0.92rem; line-height: 1.7; white-space: pre-line; margin-bottom: 0; }
+    .mode-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
 
-        /* 免责声明横幅 */
-        .disclaimer-box {
-            background: #FFFBEB;
-            border: 1px solid #FDE68A;
-            border-radius: 10px;
-            padding: 14px 18px;
-            color: #78350F;
-            font-size: 0.88rem;
-            line-height: 1.6;
-        }
+    .mode-select-wrap select {
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+    }
 
-        /* 页脚 */
-        footer { background: var(--dark-blue); color: #fff; padding: 40px 0 28px; margin-top: 50px; }
-        footer a { color: #7FC4E8; text-decoration: none; }
+    /* 活動提示橫幅 */
+    .promo-banner {
+      background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
 
-        /* 区块与帮助条目分页器 */
-        .paged-block { display: none; }
-        .paged-block.active-page { display: block; }
-        .pagination-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            background: #fff;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 12px 16px;
-            margin: 20px 0;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-        }
-        .pagination-info {
-            font-size: 0.88rem;
-            color: #475569;
-            font-weight: 500;
-        }
-        .pagination-controls {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-        }
-        .page-num-btn {
-            min-width: 34px;
-            height: 34px;
-            padding: 0 10px;
-            border-radius: 8px;
-            border: 1px solid #CBD5E1;
-            background: #F8FAFC;
-            color: #1E293B;
-            font-size: 0.86rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-        .page-num-btn:hover:not(:disabled) {
-            border-color: var(--light-blue);
-            color: var(--light-blue);
-            background: #EFF6FF;
-        }
-        .page-num-btn.active {
-            background: var(--dark-blue);
-            border-color: var(--dark-blue);
-            color: #fff;
-        }
-        .page-num-btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
-    </style>
+    .promo-banner strong {
+      font-weight: 700;
+    }
+
+    .promo-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* 3 列價目卡片 */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 32px;
+    }
+
+    .price-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow-featured);
+    }
+
+    .card-ribbon {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .price-card.featured .card-ribbon {
+      background: var(--accent);
+    }
+
+    .plan-name {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .plan-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      min-height: 42px;
+      margin-bottom: 18px;
+    }
+
+    .price-box {
+      padding: 14px 0 18px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .current-price {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .price-card.featured .current-price {
+      color: var(--accent);
+    }
+
+    .original-price {
+      font-size: 15px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .save-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--success);
+      background: #f0fdf4;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #bbf7d0;
+    }
+
+    .price-unit {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .feature-list {
+      list-style: none;
+      flex: 1;
+      margin-bottom: 24px;
+    }
+
+    .feature-list li {
+      font-size: 14px;
+      padding: 6px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: var(--text-main);
+    }
+
+    .feature-list li.disabled {
+      color: var(--text-muted);
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--primary-soft);
+    }
+
+    .price-card.featured .cta-btn {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .price-card.featured .cta-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* 底部增購與服務條 */
+    .addons-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .addon-item h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .addon-item p {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .footnote {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    /* 平板與手機自適應：主推卡片排在最前 */
+    @media (max-width: 900px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .price-card.featured {
+        order: -1;
+      }
+      .header h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-    <div class="container">
-        <a class="navbar-brand fw-bold" onclick="switchPage('home')"><i class="bi bi-house-door-fill"></i> 房租水电抄表系统</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
-        <div class="collapse navbar-collapse justify-content-end" id="navMenu">
-            <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link active" id="nav-home" onclick="switchPage('home')">首页</a></li>
-                <li class="nav-item"><a class="nav-link" id="nav-features" onclick="switchPage('features')">功能对比</a></li>
-                <li class="nav-item"><a class="nav-link" id="nav-pricing" onclick="switchPage('pricing')">价格与售后</a></li>
-                <li class="nav-item"><a class="nav-link" id="nav-help-center" onclick="switchPage('help-center')">帮助中心</a></li>
-                <li class="nav-item"><a class="nav-link" id="nav-download" onclick="switchPage('download')">软件下载</a></li>
-                <li class="nav-item"><a class="nav-link" id="nav-contact" onclick="switchPage('contact')">联系我们</a></li>
-            </ul>
-        </div>
-    </div>
-</nav>
-
-<!-- ================= 页面 1：首页 ================= -->
-<div id="page-home" class="page-section active">
-    <section class="hero">
-        <div class="container">
-            <h1>让房租水电管理更轻松</h1>
-            <p>Windows 桌面版 · 移动端 APP · Excel 旗舰版，三种选择，总有一款适合你</p>
-            <div class="mt-4">
-                <a onclick="switchPage('download')" class="btn btn-download me-2">免费下载体验</a>
-                <a onclick="switchPage('pricing')" class="btn btn-outline-light px-4 py-2 rounded-pill fw-bold" style="margin-top:28px;">查看价格与售后</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-5">
-        <div class="container">
-            <h2 class="section-title">核心功能</h2>
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="bi bi-speedometer2"></i></div>
-                        <h5 class="fw-bold">水电抄表</h5>
-                        <p class="text-muted small mb-0">每月水电表读数快速录入，自动计算用量和费用。</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="bi bi-receipt"></i></div>
-                        <h5 class="fw-bold">房租计费</h5>
-                        <p class="text-muted small mb-0">支持月租、押金、水电费、滞纳金等多种费用项目。</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="bi bi-people"></i></div>
-                        <h5 class="fw-bold">租客档案</h5>
-                        <p class="text-muted small mb-0">完整记录租客信息、合同起止日期、联系方式。</p>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="bi bi-bar-chart-line-fill"></i></div>
-                        <h5 class="fw-bold">数据看板</h5>
-                        <p class="text-muted small mb-0">入住率、应收实收、欠租统计，收入趋势一目了然。</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="bi bi-cloud-check-fill"></i></div>
-                        <h5 class="fw-bold">加密同步</h5>
-                        <p class="text-muted small mb-0">快照数据库 AES 加密，通过坚果云 / OneDrive 安全同步。</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="bi bi-phone"></i></div>
-                        <h5 class="fw-bold">多端支持</h5>
-                        <p class="text-muted small mb-0">
-                            Windows 桌面端、Web 网页端已上线，MAUI 移动端
-                            <span class="badge bg-secondary-subtle text-secondary">开发中</span>。
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-5 bg-white">
-        <div class="container">
-            <h2 class="section-title">三种版本，任你选择</h2>
-            <div class="row g-4 justify-content-center">
-                <div class="col-md-4">
-                    <div class="version-card" style="border-top: 4px solid #2980B9;">
-                        <div class="icon-box" style="background:#EAF4FB; color:#2980B9;"><i class="bi bi-windows"></i></div>
-                        <h4 class="fw-bold">Windows 桌面版</h4>
-                        <p class="text-muted mb-3">独立运行，功能最全，适合长期使用、数据量大的房东。</p>
-                        <a onclick="switchPage('features')" class="text-primary fw-bold text-decoration-none mt-auto" style="cursor:pointer;">查看详细参数 <i class="bi bi-arrow-right"></i></a>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="version-card" style="border-top: 4px solid #8E44AD;">
-                        <div class="icon-box" style="background:#F4ECF7; color:#8E44AD;"><i class="bi bi-phone"></i></div>
-                        <h4 class="fw-bold">移动端 APP</h4>
-                        <p class="text-muted mb-3">现场抄表、随时查看，手机就是你的移动办公终端。</p>
-                        <a onclick="switchPage('features')" class="text-primary fw-bold text-decoration-none mt-auto" style="cursor:pointer;">查看详细参数 <i class="bi bi-arrow-right"></i></a>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="version-card" style="border-top: 4px solid #27AE60;">
-                        <div class="icon-box" style="background:#E8F8F0; color:#27AE60;"><i class="bi bi-file-earmark-excel"></i></div>
-                        <h4 class="fw-bold">Excel 旗舰版</h4>
-                        <p class="text-muted mb-3">零安装，直接在 Excel 里用，模板可自定义。</p>
-                        <a onclick="switchPage('features')" class="text-primary fw-bold text-decoration-none mt-auto" style="cursor:pointer;">查看详细参数 <i class="bi bi-arrow-right"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-</div>
-
-<!-- ================= 页面 2：功能介绍与详细对比 ================= -->
-<div id="page-features" class="page-section">
-    <div class="container py-5">
-        <h2 class="section-title">全平台软件详情与功能对比</h2>
-
-        <div id="featuresPagerTop" class="pagination-bar"></div>
-
-        <div class="paged-block active-page" data-feature-page="1">
-            <!-- 双端账单与财务明细展示 -->
-            <div class="compare-box">
-                <div class="row align-items-center g-4">
-                    <div class="col-lg-4 text-center">
-                        <div class="phone-bill-mock">
-                            <div class="phone-bill-screen">
-                                <div class="phone-bill-header text-start">
-                                    <div class="fw-bold"><i class="bi bi-coin me-1 text-warning"></i> 账单列表</div>
-                                    <div class="small opacity-75" style="font-size:0.72rem;">查看每月收租记录</div>
-                                </div>
-                                <div class="px-2 pt-2 text-start">
-                                    <div class="bg-white rounded-2 p-2 shadow-sm mb-2 d-flex justify-content-between align-items-center" style="font-size:0.72rem;">
-                                        <span class="fw-semibold text-dark">2026年10月份</span>
-                                        <span class="text-muted">全部房号</span>
-                                        <span class="badge" style="background:#2536A7;">刷新</span>
-                                    </div>
-                                    <div class="row g-1 mb-2 text-start" style="font-size:0.7rem;">
-                                        <div class="col-6">
-                                            <div class="bg-success-subtle text-success rounded-2 p-2">
-                                                <div>✓ 已支付</div>
-                                                <div class="fw-bold">¥ 7,799.00</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-6">
-                                            <div class="bg-warning-subtle text-warning-emphasis rounded-2 p-2">
-                                                <div>⏳ 未支付</div>
-                                                <div class="fw-bold">¥ 0.00</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="bill-row-card">
-                                        <div>
-                                            <div class="fw-bold text-primary">1-103 <span class="text-muted fw-normal">顾承泽</span></div>
-                                            <div class="text-muted" style="font-size:0.66rem;">[2026年10月份] 179016</div>
-                                        </div>
-                                        <div class="text-end">
-                                            <div class="fw-bold text-primary">¥1,264.00</div>
-                                            <span class="badge bg-success-subtle text-success" style="font-size:0.64rem;">已支付</span>
-                                        </div>
-                                    </div>
-                                    <div class="bill-row-card">
-                                        <div>
-                                            <div class="fw-bold text-primary">1-108 <span class="text-muted fw-normal">周景程</span></div>
-                                            <div class="text-muted" style="font-size:0.66rem;">[2026年10月份] 179013</div>
-                                        </div>
-                                        <div class="text-end">
-                                            <div class="fw-bold text-primary">¥1,655.40</div>
-                                            <span class="badge bg-success-subtle text-success" style="font-size:0.64rem;">已支付</span>
-                                        </div>
-                                    </div>
-                                    <div class="bill-row-card">
-                                        <div>
-                                            <div class="fw-bold text-primary">1-102 <span class="text-muted fw-normal">林晚晴</span></div>
-                                            <div class="text-muted" style="font-size:0.66rem;">[2026年10月份] 179012</div>
-                                        </div>
-                                        <div class="text-end">
-                                            <div class="fw-bold text-primary">¥875.50</div>
-                                            <span class="badge bg-success-subtle text-success" style="font-size:0.64rem;">已支付</span>
-                                        </div>
-                                    </div>
-                                    <div class="bill-row-card mb-1">
-                                        <div>
-                                            <div class="fw-bold text-primary">1-107 <span class="text-muted fw-normal">手机端</span></div>
-                                            <div class="text-muted" style="font-size:0.66rem;">[2026年10月份] M179006</div>
-                                        </div>
-                                        <div class="text-end">
-                                            <div class="fw-bold text-primary">¥1,510.50</div>
-                                            <span class="badge bg-success-subtle text-success" style="font-size:0.64rem;">已支付</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="small text-muted mt-2 fw-semibold">手机端：账单列表与收租汇总</div>
-                    </div>
-
-                    <div class="col-lg-8">
-                        <div class="desktop-ledger-mock">
-                            <div class="desktop-ledger-topbar">
-                                <span>2026年11月26日 星期四 <strong class="text-success ms-1">✓ 数据已同步</strong></span>
-                                <span>晚上好，房东！ · 入住率 <strong>77.8%</strong> (7/9) · <span class="text-warning fw-bold">2 吉房</span> · <span class="text-danger fw-bold">未抄表 4 间</span></span>
-                            </div>
-                            <div class="row g-0">
-                                <div class="col-4 col-sm-3 desktop-ledger-sidebar">
-                                    <div class="sidebar-brand">房租水电管理平台</div>
-                                    <div class="menu-item">主页界面</div>
-                                    <div class="menu-item">快捷报数</div>
-                                    <div class="menu-item">待收列表</div>
-                                    <div class="menu-item active">财务明细</div>
-                                    <div class="menu-item">租户档案</div>
-                                    <div class="menu-item">综合检索</div>
-                                    <div class="menu-item">数据看板</div>
-                                    <div class="menu-item">模板配置</div>
-                                    <div class="menu-item">水电总表对比</div>
-                                </div>
-                                <div class="col-8 col-sm-9 p-3 bg-white">
-                                    <div class="text-center fw-bold fs-6 mb-2" style="color: var(--dark-blue);">房租水电缴费管理明细表</div>
-                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2" style="font-size:0.72rem;">
-                                        <div class="text-muted">
-                                            年份: <span class="border rounded px-2 py-0.5 bg-light">全部</span>
-                                            月份: <span class="border rounded px-2 py-0.5 bg-light">全部</span>
-                                            房号: <span class="border rounded px-2 py-0.5 bg-light">全部</span>
-                                            <span class="btn btn-sm btn-outline-primary py-0 px-2 ms-1" style="font-size:0.7rem;">查询</span>
-                                        </div>
-                                        <div>
-                                            <span class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size:0.7rem;">导出Excel</span>
-                                            <span class="btn btn-sm btn-outline-danger py-0 px-2" style="font-size:0.7rem;">删除选中</span>
-                                        </div>
-                                    </div>
-                                    <div class="table-responsive">
-                                        <table class="table table-sm table-bordered mb-0" style="font-size:0.7rem;">
-                                            <thead class="table-primary">
-                                                <tr>
-                                                    <th>流水号</th>
-                                                    <th>房号</th>
-                                                    <th>租客姓名</th>
-                                                    <th>所属房租月份</th>
-                                                    <th>总金额</th>
-                                                    <th>状态</th>
-                                                    <th>日期</th>
-                                                    <th>上月/当月水表</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td>M179006</td>
-                                                    <td>1-107</td>
-                                                    <td>手机端</td>
-                                                    <td>2026年10月份</td>
-                                                    <td>1510.5</td>
-                                                    <td class="text-success fw-bold">已支付</td>
-                                                    <td>2026-11-06</td>
-                                                    <td>0 / 25</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>M179005</td>
-                                                    <td>1-201</td>
-                                                    <td>手机</td>
-                                                    <td>2026年10月份</td>
-                                                    <td>1469.1</td>
-                                                    <td class="text-success fw-bold">已支付</td>
-                                                    <td>2026-11-06</td>
-                                                    <td>0 / 25</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>179016</td>
-                                                    <td>1-103</td>
-                                                    <td>顾承泽</td>
-                                                    <td>2026年10月份</td>
-                                                    <td>1264</td>
-                                                    <td class="text-success fw-bold">已支付</td>
-                                                    <td>2026-11-26</td>
-                                                    <td>0 / 12</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>179013</td>
-                                                    <td>1-108</td>
-                                                    <td>周景程</td>
-                                                    <td>2026年10月份</td>
-                                                    <td>1655.4</td>
-                                                    <td class="text-success fw-bold">已支付</td>
-                                                    <td>2026-11-15</td>
-                                                    <td>33 / 55</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>179012</td>
-                                                    <td>1-102</td>
-                                                    <td>林晚晴</td>
-                                                    <td>2026年10月份</td>
-                                                    <td>875.5</td>
-                                                    <td class="text-success fw-bold">已支付</td>
-                                                    <td>2026-11-15</td>
-                                                    <td>50 / 53</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>179011</td>
-                                                    <td>1-101</td>
-                                                    <td>陆明轩</td>
-                                                    <td>2026年10月份</td>
-                                                    <td>1024.5</td>
-                                                    <td class="text-success fw-bold">已支付</td>
-                                                    <td>2026-11-15</td>
-                                                    <td>50 / 51</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="small text-muted mt-2 fw-semibold text-center">桌面端：房租水电缴费管理明细表（多条件检索、导出 Excel、多端流水核对）</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row g-4 mb-5">
-                <div class="col-md-4">
-                    <div class="version-card" style="border-top: 4px solid #2980B9;">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="icon-box me-3 mb-0" style="background:#EAF4FB; color:#2980B9;"><i class="bi bi-windows"></i></div>
-                            <div>
-                                <h5 class="fw-bold mb-0">Windows 桌面版</h5>
-                                <span class="badge bg-primary-subtle text-primary">主力旗舰端</span>
-                            </div>
-                        </div>
-                        <ul class="text-muted small ps-3 mb-3">
-                            <li class="mb-2"><strong>运行环境：</strong>Windows 10 / Windows 11（64位），本地独立数据库存储，无需联网即可全速运行。</li>
-                            <li class="mb-2"><strong>核心功能：</strong>批量建房、租客档案管理、快速抄表报数、待收房租列表、批量生成收据（导出 PDF/打印）、水电总表对比、年度财务看板。</li>
-                            <li class="mb-2"><strong>数据安全：</strong>内置本地自动备份（保留 15 份）+ 云端历史快照（保留 5 份），支持密码保护与操作日志审计。</li>
-                            <li><strong>多端互通：</strong>支持通过本地网盘同步文件夹与移动端 Pro 版双向同步快照。</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="version-card" style="border-top: 4px solid #8E44AD;">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="icon-box me-3 mb-0" style="background:#F4ECF7; color:#8E44AD;"><i class="bi bi-phone"></i></div>
-                            <div>
-                                <h5 class="fw-bold mb-0">移动端 APP（Android）</h5>
-                                <span class="badge text-dark" style="background:#F4ECF7;">免费版 / Pro版</span>
-                            </div>
-                        </div>
-                        <ul class="text-muted small ps-3 mb-3">
-                            <li class="mb-2"><strong>运行环境：</strong>Android 手机端，走楼栋现场抄表即录即算，告别纸笔二次录入。</li>
-                            <li class="mb-2"><strong>免费版（Free）：</strong>最多管理 3 套有效房源，试用期满后可通过激励广告获取每日操作配额，支持本地备份与账单预览。</li>
-                            <li class="mb-2"><strong>专业版（Pro）：</strong>无广告、无限套房源、无限次操作，支持账单导出高清图片/批量 PDF 打印及年度营收报表。</li>
-                            <li><strong>多端互通：</strong>Pro 版支持 WebDAV 快照同步，与电脑端数据无缝衔接。</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="version-card" style="border-top: 4px solid #27AE60;">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="icon-box me-3 mb-0" style="background:#E8F8F0; color:#27AE60;"><i class="bi bi-file-earmark-excel"></i></div>
-                            <div>
-                                <h5 class="fw-bold mb-0">Excel 旗舰版</h5>
-                                <span class="badge bg-success-subtle text-success">零安装轻量版</span>
-                            </div>
-                        </div>
-                        <ul class="text-muted small ps-3 mb-3">
-                            <li class="mb-2"><strong>运行环境：</strong>无需安装任何独立软件，电脑装有 Microsoft Excel 或 WPS 即可直接打开使用。</li>
-                            <li class="mb-2"><strong>核心功能：</strong>内置自动化公式与收费模板，录入水电表读数自动核算租金、水电费及合计金额。</li>
-                            <li class="mb-2"><strong>高度自由：</strong>表格样式、收据排版、收费项目均可按自身习惯灵活调整。</li>
-                            <li><strong>适用人群：</strong>习惯传统表格操作、希望零学习成本快速上手的中小型房东。</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="paged-block" data-feature-page="2">
-            <div class="compare-box">
-                <div class="compare-title text-dark-blue"><i class="bi bi-table me-2 text-primary"></i> 移动端 APP 权益对比一览表</div>
-                <div class="table-responsive">
-                    <table class="table table-bordered text-center compare-table mb-0">
-                        <thead>
-                            <tr>
-                                <th style="width: 28%;">功能权益</th>
-                                <th style="width: 36%;">免费版 (Free)</th>
-                                <th style="width: 36%;" class="text-primary">专业版 (Pro) <i class="bi bi-gem"></i></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="fw-bold">试用时间</td>
-                                <td>14 天完整基础体验</td>
-                                <td class="text-success fw-bold">永久使用</td>
-                            </tr>
-                            <tr>
-                                <td class="fw-bold">操作配额</td>
-                                <td>到期后看广告 +3~5 次/天</td>
-                                <td class="text-primary fw-bold">无限制</td>
-                            </tr>
-                            <tr>
-                                <td class="fw-bold">房屋套数</td>
-                                <td>最多 3 套</td>
-                                <td class="text-primary fw-bold">无限制</td>
-                            </tr>
-                            <tr>
-                                <td class="fw-bold">广告干扰</td>
-                                <td class="text-secondary"><i class="bi bi-info-circle-fill text-muted"></i> 有激励广告</td>
-                                <td class="text-success fw-bold"><i class="bi bi-check-circle-fill"></i> 纯净无广告</td>
-                            </tr>
-                            <tr>
-                                <td class="fw-bold">数据同步（如坚果云等 WebDAV）</td>
-                                <td class="text-secondary"><i class="bi bi-info-circle-fill text-muted"></i> 仅本地备份</td>
-                                <td class="text-success fw-bold"><i class="bi bi-check-circle-fill"></i> 支持 WebDAV 快照同步</td>
-                            </tr>
-                            <tr>
-                                <td class="fw-bold">账单导出 / 打印</td>
-                                <td>仅支持屏幕预览</td>
-                                <td class="text-primary fw-bold">导出高清图片 / 批量 PDF 打印</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- 免费版：零成本起步 -->
-            <div class="compare-box">
-                <div class="compare-title text-success"><i class="bi bi-gift-fill me-2"></i> 免费版：零成本起步</div>
-                <div class="row align-items-center mb-2">
-                    <div class="col-md-6 text-center mb-4 mb-md-0">
-                        <div class="phone-bill-mock">
-                            <div class="phone-bill-screen">
-                                <div class="phone-free-header text-start">
-                                    <div class="fw-bold"><i class="bi bi-house-door-fill me-1 text-warning"></i> 房租管理</div>
-                                    <div class="small opacity-90" style="font-size:0.72rem;">让收租更简单</div>
-                                </div>
-                                <div class="px-2 pt-2 text-start">
-                                    <div class="phone-inner-card">
-                                        <div class="text-muted" style="font-size:0.68rem;">📅 试用状态</div>
-                                        <div class="fw-bold text-success mt-1">✓ 试用中，剩余 9 天</div>
-                                    </div>
-                                    <div class="phone-inner-card">
-                                        <div class="fw-bold mb-1">⚡ 今日操作配额</div>
-                                        <div class="text-muted mb-2" style="font-size:0.68rem;">当前 5 次 | 今日可解锁 5 次</div>
-                                        <div class="btn btn-sm w-100 text-white fw-bold py-1" style="background:#F59E0B; font-size:0.72rem; border-radius:6px;">
-                                            📺 看广告 +3 次
-                                        </div>
-                                    </div>
-                                    <div class="phone-inner-card">
-                                        <div class="text-muted" style="font-size:0.68rem;">💰 2026年10月营收 (已支付)</div>
-                                        <div class="fw-bold fs-6 mt-1" style="color:#1D63ED;">¥ 1,374.40</div>
-                                    </div>
-                                    <div class="phone-inner-card mb-2 d-flex justify-content-between align-items-center">
-                                        <span class="text-muted" style="font-size:0.68rem;">🏠 房屋总数</span>
-                                        <span class="fw-bold" style="color:#1D63ED; font-size:0.7rem;">1 套 (免费版上限 3 套)</span>
-                                    </div>
-                                </div>
-                                <div class="phone-bottom-nav">
-                                    <div class="active-tab">首页</div>
-                                    <div>抄表</div>
-                                    <div>账单</div>
-                                    <div>租客</div>
-                                    <div>报表</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="small text-muted mt-2">免费版首页</div>
-                    </div>
-                    <div class="col-md-6">
-                        <h5 class="fw-bold">满足基础收租需求</h5>
-                        <ul class="text-muted">
-                            <li class="mb-2"><strong>免费试用 14 天：</strong>体验完整基础功能。</li>
-                            <li class="mb-2"><strong>看广告解锁配额：</strong>到期后可通过观看激励广告获取每日操作次数。</li>
-                            <li class="mb-2"><strong>基础功能限制：</strong>房屋总数最多支持 3 套，适合极小规模房东。</li>
-                            <li><strong>基础账单预览：</strong>可以查看生成的账单，但无法导出或打印。</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="paged-block" data-feature-page="3">
-            <!-- 专业版 (Pro)：高效无限制 -->
-            <div class="compare-box border border-primary" style="border-width: 2px !important;">
-                <div class="compare-title text-primary"><i class="bi bi-gem me-2"></i> 专业版 (Pro)：高效无限制</div>
-                <div class="row align-items-center flex-md-row-reverse mb-2">
-                    <div class="col-md-6 text-center mb-4 mb-md-0">
-                        <div class="phone-bill-mock">
-                            <div class="phone-bill-screen">
-                                <div class="phone-pro-header text-start">
-                                    <div class="fw-bold fs-6"><i class="bi bi-house-check-fill me-1 text-warning"></i> 房租管理 Pro</div>
-                                    <div class="small opacity-90" style="font-size:0.72rem;">专业版 · 无广告 · 无限制</div>
-                                </div>
-                                <div class="px-2 pt-2 text-start">
-                                    <div class="phone-inner-card">
-                                        <div class="text-muted" style="font-size:0.68rem;"><i class="bi bi-cash-coin text-warning me-1"></i>本月营收 (已支付)</div>
-                                        <div class="fw-bold fs-5 mt-1" style="color:#F59E0B;">¥ 7,799.00</div>
-                                    </div>
-                                    <div class="phone-inner-card d-flex justify-content-between align-items-center" style="font-size:0.72rem;">
-                                        <span class="fw-semibold text-dark"><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>未缴付账单</span>
-                                        <span class="fw-bold text-danger">0 笔 &gt;</span>
-                                    </div>
-                                    <div class="phone-inner-card">
-                                        <div class="fw-bold text-dark mb-1" style="font-size:0.74rem;"><i class="bi bi-graph-up-arrow text-primary me-1"></i>2026 年营收趋势</div>
-                                        <div class="phone-chart-bars">
-                                            <div class="phone-bar-col"><div class="phone-bar-fill" style="height:3%;"></div></div>
-                                            <div class="phone-bar-col"><div class="phone-bar-fill" style="height:3%;"></div></div>
-                                            <div class="phone-bar-col"><div class="phone-bar-fill" style="height:3%;"></div></div>
-                                            <div class="phone-bar-col"><div class="phone-bar-fill" style="height:3%;"></div></div>
-                                            <div class="phone-bar-col"><div class="phone-bar-fill" style="height:3%;"></div></div>
-                                            <div class="phone-bar-col"><div class="phone-bar-fill" style="height:3%;"></div></div>
-                                            <div class="phone-bar-col"><div class="phone-bar-fill" style="height:3%;"></div></div>
-                                            <div class="phone-bar-col">
-                                                <div class="phone-bar-val">5.9k</div>
-                                                <div class="phone-bar-fill" style="height:68%;"></div>
-                                            </div>
-                                            <div class="phone-bar-col">
-                                                <div class="phone-bar-val">4.9k</div>
-                                                <div class="phone-bar-fill" style="height:56%;"></div>
-                                            </div>
-                                            <div class="phone-bar-col">
-                                                <div class="phone-bar-val">7.8k</div>
-                                                <div class="phone-bar-fill" style="height:90%;"></div>
-                                            </div>
-                                            <div class="phone-bar-col">
-                                                <div class="phone-bar-val">1.5k</div>
-                                                <div class="phone-bar-fill" style="height:18%;"></div>
-                                            </div>
-                                            <div class="phone-bar-col"><div class="phone-bar-fill" style="height:3%;"></div></div>
-                                        </div>
-                                        <div class="phone-chart-months">
-                                            <span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span><span>6月</span>
-                                            <span>7月</span><span>8月</span><span>9月</span><span>10</span><span>11</span><span>12</span>
-                                        </div>
-                                        <div class="text-center text-muted mt-1" style="font-size:0.62rem;">柱高 = 该月已收金额</div>
-                                    </div>
-                                    <div class="phone-inner-card d-flex justify-content-between align-items-center">
-                                        <div>
-                                            <div class="fw-semibold text-dark" style="font-size:0.72rem;"><i class="bi bi-building text-primary me-1"></i>房屋总数</div>
-                                            <div class="text-muted" style="font-size:0.64rem;">专业版·无上限</div>
-                                        </div>
-                                        <div class="fw-bold" style="color:#1E3650; font-size:0.85rem;">9 套</div>
-                                    </div>
-                                    <div class="phone-pro-btn mb-2">
-                                        <i class="bi bi-gear-fill me-1"></i>设置与数据备份
-                                    </div>
-                                </div>
-                                <div class="phone-bottom-nav">
-                                    <div class="active-pro-tab"><i class="bi bi-house-door-fill d-block"></i>首页</div>
-                                    <div><i class="bi bi-speedometer2 d-block"></i>抄表</div>
-                                    <div><i class="bi bi-receipt d-block"></i>账单</div>
-                                    <div><i class="bi bi-people d-block"></i>租客</div>
-                                    <div><i class="bi bi-bar-chart-line d-block"></i>报表</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="small text-muted mt-2">Pro 版首页（顶部商務藍留白與主題）</div>
-                    </div>
-                    <div class="col-md-6">
-                        <h5 class="fw-bold">为专业房东打造的终极工具</h5>
-                        <ul class="text-muted">
-                            <li class="mb-2"><strong>无广告、无限制：</strong>彻底告别广告，操作次数无上限，支持无限套房源。</li>
-                            <li class="mb-2"><strong>WebDAV 云端数据同步：</strong>支持第三方网盘（测试演示以坚果云为例）快照同步，手机与电脑数据无缝衔接。</li>
-                            <li class="mb-2"><strong>专业级报表：</strong>更美观、详细的年度营收趋势图与月度明细。</li>
-                            <li><strong>账单导出与打印：</strong>支持将账单保存为高清图片、批量生成 PDF 并直接打印。</li>
-                        </ul>
-                        <button type="button" class="btn btn-primary mt-3" style="background:#2980B9; border:none;" onclick="switchPage('pricing')">
-                            <i class="bi bi-tag-fill"></i> 查看价格与授权政策
-                        </button>
-                        <button type="button" class="btn btn-outline-primary mt-3 ms-2" onclick="switchPage('help-center')">
-                            <i class="bi bi-book"></i> 帮助中心
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row g-4 mt-2 mb-4">
-                <div class="col-md-4 text-center">
-                    <img src="free-set.png" alt="设置" class="app-screenshot">
-                    <p class="text-muted mt-3 small">免费版：仅支持本地备份</p>
-                </div>
-                <div class="col-md-4 text-center">
-                    <img src="pro-set.png" alt="WebDAV同步设置" class="app-screenshot border-primary">
-                    <p class="text-muted mt-3 small">专业版：支持第三方 WebDAV 同步（以坚果云为例）</p>
-                </div>
-                <div class="col-md-4 text-center">
-                    <img src="free-bill.png" alt="免费版账单" class="app-screenshot">
-                    <p class="text-muted mt-3 small">免费版：账单仅支持预览</p>
-                </div>
-            </div>
-
-            <div class="disclaimer-box">
-                <strong><i class="bi bi-info-circle-fill"></i> 第三方云盘测试与版权免责声明：</strong>
-                本页面及教程中所提及及展示的“坚果云”（Nutstore）及相关界面仅作为第三方 WebDAV / 本地文件夹同步功能的<strong>测试与操作演示示例</strong>。本软件及开发团队与坚果云官方不存在任何商业合作、隶属、授权或官方背书关系，其商标及版权归原权利人所有（您亦可自行选用其他支持 WebDAV 或本地同步的网盘工具）。<strong>如相关文字或截图无意中侵犯了您的版权或相关权益，请及时通知我们，我们将第一时间配合删除或修改。</strong>
-            </div>
-        </div>
-
-        <div id="featuresPagerBottom" class="pagination-bar"></div>
-    </div>
-</div>
-
-<!-- ================= 页面 3：软件价格与售后服务政策 ================= -->
-<div id="page-pricing" class="page-section">
-    <div class="container py-5">
-        <h2 class="section-title">软件价格与售后服务政策</h2>
-
-        <div class="row g-4 mb-5">
-            <div class="col-md-6 col-lg-3">
-                <div class="version-card text-center" style="border-top: 4px solid #64748B;">
-                    <h5 class="fw-bold">APP 免费版</h5>
-                    <p class="text-muted small">适合 3 套以内微型房东</p>
-                    <div class="price-tag">¥ 0 <small>/ 永久</small></div>
-                    <ul class="text-muted small text-start ps-3 mb-4">
-                        <li class="mb-2">14 天完整基础试用</li>
-                        <li class="mb-2">最多管理 3 套房屋</li>
-                        <li class="mb-2">看激励广告获取每日配额</li>
-                        <li>仅支持本地备份与账单预览</li>
-                    </ul>
-                    <button class="btn btn-outline-secondary w-100 mt-auto" onclick="switchPage('download')">立即免费下载</button>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-3">
-                <div class="version-card text-center" style="border-top: 4px solid #8E44AD;">
-                    <h5 class="fw-bold text-primary">APP 专业版 (Pro)</h5>
-                    <p class="text-muted small">适合经常外出抄表的房东</p>
-                    <div class="price-tag">¥ 198 <small>/ 永久授权</small></div>
-                    <ul class="text-muted small text-start ps-3 mb-4">
-                        <li class="mb-2">纯净无广告，操作无限制</li>
-                        <li class="mb-2">支持无限套房源管理</li>
-                        <li class="mb-2">支持 WebDAV 云端同步</li>
-                        <li>支持高清图片/批量 PDF 导出</li>
-                    </ul>
-                    <a href="https://anzu.net.cn" target="_blank" class="btn text-white w-100 mt-auto" style="background:#8E44AD; border:none;">前往购买授权</a>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-3">
-                <div class="version-card text-center border border-primary" style="border-width: 2px !important; border-top: 4px solid #2980B9 !important;">
-                    <div class="mb-1"><span class="badge bg-primary">最受欢迎 · 买断制</span></div>
-                    <h5 class="fw-bold">Windows 桌面版</h5>
-                    <p class="text-muted small">适合中大型房东/二房东</p>
-                    <div class="price-tag">¥ 398 ~ 598 <small>  / 一机一码</small></div>
-                    <ul class="text-muted small text-start ps-3 mb-4">
-                        <li class="mb-2">永久授权，无按年订阅费</li>
-                        <li class="mb-2">支持无限房间、批量建房与导出</li>
-                        <li class="mb-2">内置 15 份本地 + 5 份云端备份</li>
-                        <li>支持与手机 Pro 版多端同步</li>
-                    </ul>
-                    <a href="https://anzu.net.cn" target="_blank" class="btn btn-primary w-100 mt-auto" style="background:#2980B9; border:none;">前往购买授权</a>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-3">
-                <div class="version-card text-center" style="border-top: 4px solid #27AE60;">
-                    <h5 class="fw-bold">Excel 旗舰版</h5>
-                    <p class="text-muted small">适合习惯表格办公的房东</p>
-                    <div class="price-tag">¥ 168 <small>/ 模板买断</small></div>
-                    <ul class="text-muted small text-start ps-3 mb-4">
-                        <li class="mb-2">无需安装，打开 Excel 即用</li>
-                        <li class="mb-2">内置自动计费与收据打印模板</li>
-                        <li class="mb-2">表头与收费项目可自由调整</li>
-                        <li>一次购买，永久离线使用</li>
-                    </ul>
-                    <a href="https://anzu.net.cn" target="_blank" class="btn btn-success w-100 mt-auto" style="background:#27AE60; border:none;">前往购买模板</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="policy-card mb-4">
-            <h4 class="fw-bold text-dark-blue mb-3">
-                <i class="bi bi-file-earmark-text-fill text-primary me-2"></i>【购前必读】软件授权与售后服务政策
-            </h4>
-            <p class="text-muted">
-                感谢您选择《房租水电管理系统》。为了保护您的数据安全及开发者的知识产权，桌面端软件采用<strong>“一机一码”硬件绑定防破解机制</strong>。请您在购买前仔细阅读以下售后政策：
-            </p>
-
-            <div class="row g-4 mt-1">
-                <div class="col-md-6">
-                    <div class="p-3 bg-light rounded-3 h-100">
-                        <h6 class="fw-bold text-primary"><i class="bi bi-cpu-fill me-1"></i> 1. 关于“一机一码”与数据隐私</h6>
-                        <p class="text-muted small mb-0">
-                            本软件一经激活，将与您当前电脑的硬件（主板 / 硬盘序列号）永久绑定。您的所有业务数据<strong>完全私有化保存在本地及您自己的云盘中</strong>，开发团队绝不触碰或上传您的任何隐私数据。
-                        </p>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="p-3 bg-light rounded-3 h-100">
-                        <h6 class="fw-bold text-danger"><i class="bi bi-arrow-repeat me-1"></i> 2. 关于新机更换与设备迁移</h6>
-                        <ul class="text-muted small mb-0 ps-3">
-                            <li class="mb-1">若您的电脑因损坏、丢失等原因需要更换新电脑，原电脑的授权码将无法直接在新电脑上使用。</li>
-                            <li class="mb-1"><strong>请勿直接将旧电脑的数据库文件（.db）直接拷贝覆盖至新电脑</strong>，否则会触发系统的“硬件防拷贝保护”，导致授权失效并被锁定。</li>
-                            <li class="mb-1"><strong>换机服务费：</strong>凭旧电脑损坏证明或旧机器码，每年享受 <strong>1 次免费换机机会</strong>；第 2 次起重新激活需缴纳 <strong>¥99 / 次</strong> 的设备重置及重新部署服务费（后台注销旧设备并生成新激活码）。</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="p-3 bg-light rounded-3 h-100">
-                        <h6 class="fw-bold text-success"><i class="bi bi-shield-check me-1"></i> 3. 关于数据备份与恢复（非常重要）</h6>
-                        <ul class="text-muted small mb-0 ps-3">
-                            <li class="mb-1">本软件内置<strong>“本地自动备份（保留 15 份）”</strong>及<strong>“云端历史快照（保留 5 份）”</strong>双重保护机制。</li>
-                            <li>换机时历史数据不会丢失！新电脑激活后，只需登录您的云盘账号，点击<strong>【导入快照】</strong>，即可将旧电脑的租客、账单等所有数据完整恢复。</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="p-3 bg-light rounded-3 h-100">
-                        <h6 class="fw-bold text-dark"><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i> 4. 系统兼容要求与售后退款规则</h6>
-                        <ul class="text-muted small mb-0 ps-3">
-                            <li class="mb-1"><strong>系统要求：</strong>请确保您的电脑系统为 <strong>Windows 10 / Windows 11（64位）</strong>，购买前如有疑问可先咨询客服确认兼容性。</li>
-                            <li class="mb-1"><strong>退款说明：</strong>因本商品属于虚拟软件及激活码，一经发货（发送激活码或远程安装完毕），非软件本身功能性重大 Bug，概不支持无理由退款。</li>
-                            <li><strong>技术支持：</strong>正版用户享有日常操作指导、版本升级与故障排查支持，可随时通过微信或邮件联系客服。</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="text-center mt-4 pt-2">
-                <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" class="btn btn-success me-2">
-                    <i class="bi bi-wechat"></i> 咨询售前/售后客服（微信：HXL20130101）
-                </a>
-                <button type="button" class="btn btn-outline-primary" onclick="switchPage('download')">
-                    <i class="bi bi-download"></i> 前往下载中心
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- ================= 页面 4：帮助中心 ================= -->
-<div id="page-help-center" class="page-section">
-    <div class="help-banner">
-        <div class="container">
-            <div class="row align-items-center g-3">
-                <div class="col-md-7">
-                    <h2 class="fw-bold mb-1" style="color: var(--dark-blue);">房租水电管理系统 · 帮助中心（v1.01.05）</h2>
-                    <p class="text-muted mb-0 small">按功能模块查阅操作说明、多机同步规范与常见排错指引</p>
-                </div>
-                <div class="col-md-5">
-                    <div class="input-group">
-                        <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
-                        <input type="text" id="helpSearchInput" class="form-control" placeholder="搜索功能或关键词（如：红灯、抄表、备份、流水号、更新）..." oninput="filterHelpContent()">
-                        <button class="btn btn-outline-secondary" type="button" onclick="resetHelpFilter()">重置</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="help-subnav" id="helpCategoryTabs">
-                <button type="button" class="help-tab-btn active" data-cat="all" onclick="selectHelpCategory('all', this)">全部功能</button>
-                <button type="button" class="help-tab-btn" data-cat="quickstart" onclick="selectHelpCategory('quickstart', this)">快速开始</button>
-                <button type="button" class="help-tab-btn" data-cat="home-overview" onclick="selectHelpCategory('home-overview', this)">主页概览</button>
-                <button type="button" class="help-tab-btn" data-cat="meter-billing" onclick="selectHelpCategory('meter-billing', this)">抄表与收款</button>
-                <button type="button" class="help-tab-btn" data-cat="archive-search" onclick="selectHelpCategory('archive-search', this)">档案与检索</button>
-                <button type="button" class="help-tab-btn" data-cat="backup-restore" onclick="selectHelpCategory('backup-restore', this)">备份与还原</button>
-                <button type="button" class="help-tab-btn" data-cat="sync-guide" onclick="selectHelpCategory('sync-guide', this)">多机同步与恢复</button>
-                <button type="button" class="help-tab-btn" data-cat="import-update" onclick="selectHelpCategory('import-update', this)">导入与更新</button>
-            </div>
-        </div>
+  <div class="container">
+    <div class="header">
+      <div class="badge-top" id="topBadge">🎄 雙旦限時特惠進行中</div>
+      <h1>房租水電管理系統價目表</h1>
+      <p>一次買斷、永久使用，資料存於你自己的裝置或私有雲空間，無隱藏月租綁架。</p>
     </div>
 
-    <div class="container py-4">
-        <div class="disclaimer-box mb-4">
-            <strong><i class="bi bi-info-circle-fill"></i> 免责与版权声明：</strong>
-            本帮助中心以第三方网盘“坚果云”为例演示多机本地文件夹同步配置，文中所涉名称及截图仅作<strong>测试与教学演示用途</strong>，其商标及版权归原权利人所有。本软件与坚果云官方无任何合作或关联关系，您亦可自行选用 OneDrive 等其他同步网盘。<strong>如相关内容或截图无意中侵犯了您的版权，请及时通知我们删除。</strong>
-        </div>
+    <!-- 頂部切換區 -->
+    <div class="controls-bar">
+      <div class="tab-group" role="tablist" aria-label="產品版本切換">
+        <button class="tab-btn active" data-edition="commercial" role="tab">商業版／私有雲聯機版</button>
+        <button class="tab-btn" data-edition="sync" role="tab">跨端同步版（RentSync）</button>
+      </div>
 
-        <div id="helpPagerTop" class="pagination-bar"></div>
-
-        <div id="helpSectionsContainer">
-            <div class="help-topic-card" data-category="quickstart">
-                <div class="help-topic-header">
-                    <h3 class="help-topic-title"><i class="bi bi-rocket-takeoff-fill text-primary me-2"></i>快速开始</h3>
-                    <span class="badge bg-light text-secondary border">基础设置</span>
-                </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">登录系统</div>
-                    <p class="help-item-text">1. 双击程序打开。
-2. 首次运行输入授权码。
-3. 默认账号 admin / 123456。</p>
-                </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">配置参数</div>
-                    <p class="help-item-text">1. 进入模板配置。
-2. 填写公司名称、开票人、收款人。
-3. 填写默认单价。
-4. 点击保存。</p>
-                </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">新建房间与录入租客</div>
-                    <p class="help-item-text">• 新建房间：进入【租户档案】→ 新建单房 或 批量建房（遵循“先部署房间，后录入租户”）。
-• 录入租客：双击房间行，填写租客信息后保存。</p>
-                </div>
-            </div>
-
-            <div class="help-topic-card" data-category="home-overview">
-                <div class="help-topic-header">
-                    <h3 class="help-topic-title"><i class="bi bi-house-check-fill text-info me-2"></i>主页概览功能</h3>
-                    <span class="badge bg-light text-secondary border">主界面看板</span>
-                </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">待付状况与交租状况</div>
-                    <p class="help-item-text">• 待付状况：显示所有已抄表但未支付的房号、租客、电话、总金额、所属月份、逾期天数。
-• 交租状况：显示所有存在未支付记录的房号及对应月份；若某月已支付则不显示；超过交租期显示“已过期”（仅限显示上一个月和本月的概况）。</p>
-                </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">抄表提醒、租约到期、备忘录与手动刷新</div>
-                    <p class="help-item-text">• 抄表提醒：显示上月未抄表或未入账的房号，双击某行可打开综合检索。
-• 租约到期状况：显示所有已入住租客的入住时间、到期日期、租约期、距到期天数。
-• 备忘录：显示所有租户的客户备忘录，可自动滚动。
-• 手动刷新：若数据未及时更新，可点击【🔄 刷新数据】按钮刷新所有主页数据。</p>
-                </div>
-            </div>
-
-            <div class="help-topic-card" data-category="meter-billing">
-                <div class="help-topic-header">
-                    <h3 class="help-topic-title"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>抄表与收款流程</h3>
-                    <span class="badge bg-light text-secondary border">日常核心</span>
-                </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">抄表录入与收款闭环</div>
-                    <p class="help-item-text">1. 抄表：进入【快速报数】→ 抄表录入，选择所属房租月份、抄表日期、房号，输入本月度数与上月度数（水量/电量），点击“提交读数”自动计算水电费（亦支持手机快速录入后导入）。
-2. 生成待收：进入【待收房租列表】，系统自动列出已抄表未支付租客，可按“5天内 / 10天内 / 全部”筛选。
-3. 收款：单户可双击行打开收据详情确认金额并点“确认交款”生成流水号、导出 PDF 收据；多户可勾选后点“批量生成”统一标记已支付。
-4. 查看结果：收款后该租客从待收列表消失；返回主页“交租状况”对应记录消失，【财务明细】可查到已支付记录。</p>
-                </div>
-            </div>
-
-            <div class="help-topic-card" data-category="archive-search">
-                <div class="help-topic-header">
-                    <h3 class="help-topic-title"><i class="bi bi-folder2-open text-success me-2"></i>租户档案、综合检索与系统配置</h3>
-                    <span class="badge bg-light text-secondary border">查询与配置</span>
-                </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">租户档案与财务明细</div>
-                    <p class="help-item-text">• 租户档案：支持新建单房、批量建房、全选/批量删除、点击“更多列”显示隐藏列，编辑姓名、电话、身份证、租金、押金、水电单价、管理费、网费、煤气费、充电桩、租约期限。
-• 财务明细：按年份、月份、房号、流水号、状态筛选历史收款记录（删除记录不可恢复，请谨慎操作）。
-• 其它功能：待分配名单、数据看板、水电总表对比、系统配置（收据抬头、默认收费参数、交租截止日默认每月5号、重置流水号、账务删除密码、系统登录账号/密码）。</p>
-                </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">综合检索快捷排查与历史交租区小技巧</div>
-                    <p class="help-item-text">• 快捷排查：左上角下拉框可一键切换“查没交租租客”（自动计算含水电的完整欠款）与“查没抄表租客”，右侧可保存备忘录；支持分页（每页 10 / 20 条）。
-• 历史交租区技巧：1) 点选“房号”查看该房间历史记录；2) 点选“所属房租月份”查看该月各租户数据；3) 双击其他栏打开收据板面查看或导出 PDF。</p>
-                </div>
-            </div>
-
-            <div class="help-topic-card" data-category="backup-restore">
-                <div class="help-topic-header">
-                    <h3 class="help-topic-title"><i class="bi bi-hdd-stack-fill text-secondary me-2"></i>数据备份与还原</h3>
-                    <span class="badge bg-light text-secondary border">数据安全</span>
-                </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">备份还原操作与注意事项</div>
-                    <p class="help-item-text">• 备份与还原：点击【模板配置】→【数据备份】选择路径保存 .db 文件（建议每周至少备份一次或每月抄表前备份，并存至U盘或网盘）；出错时点击【数据还原】恢复（注意密码设置也包含在备份内）。
-• 安全提醒：本系统数据存储在本地，请勿删除 租房数据.db；删除财务记录不可恢复，请谨慎操作。</p>
-                </div>
-            </div>
-
-            <div class="help-topic-card" data-category="sync-guide">
-                <div class="help-topic-header">
-                    <h3 class="help-topic-title"><i class="bi bi-arrow-left-right text-danger me-2"></i>多机同步操作红线与误覆盖恢复</h3>
-                    <span class="badge bg-danger-subtle text-danger">同步规范</span>
-                </div>
-                <p class="text-muted small mb-3">
-                    多端协同（手机与电脑 / 第三方网盘快照）时，请严格按<strong>导出快照（上传）</strong>、<strong>导入快照（下载）</strong>与<strong>误覆盖恢复</strong>流程操作，避免数据被旧版本覆盖。
-                </p>
-
-                <div class="text-center mb-4">
-                    <img src="sync-guide.jpg"
-                         alt="多机同步操作与误覆盖恢复决策指南【多机同步操作红线】"
-                         class="img-fluid rounded-3 border shadow-sm"
-                         style="max-width: 100%; cursor: zoom-in;"
-                         data-bs-toggle="modal"
-                         data-bs-target="#syncGuideModal" />
-                    <p class="text-muted small mt-2">点击图片可放大查看完整决策细节</p>
-                </div>
-
-                <div class="row g-3">
-                    <div class="col-md-4">
-                        <div class="p-3 rounded-3 bg-light h-100">
-                            <h6 class="fw-bold text-primary">一、导出快照（上传本地数据）</h6>
-                            <ul class="text-muted small mb-0 ps-3">
-                                <li>看顶部状态灯：红灯先点【导入快照】变绿灯再导出。</li>
-                                <li>严禁双端同时导出，错开约 1 分钟并核对一致。</li>
-                                <li>断网导出后联网务必确认云端数据未被覆盖。</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="p-3 rounded-3 bg-light h-100">
-                            <h6 class="fw-bold text-success">二、导入快照（下载云端数据）</h6>
-                            <ul class="text-muted small mb-0 ps-3">
-                                <li>另一台正在【快速报数】录入时，切勿点击【导入快照】。</li>
-                                <li>核对弹窗提示的【云端最新时间】，确认无误再点【是】。</li>
-                                <li>时间不对或不确定时，直接点【否】取消并核对。</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="p-3 rounded-3 bg-light h-100">
-                            <h6 class="fw-bold text-warning">三、误覆盖恢复（后悔药）</h6>
-                            <ul class="text-muted small mb-0 ps-3">
-                                <li>前往云盘同步文件夹，找 <code>snapshot_bak_</code> 开头文件。</li>
-                                <li>挑覆盖前时间最近的一份，复制并改名为 <code>snapshot.db</code>。</li>
-                                <li>回软件点【导入快照】恢复；有冲突副本请先保留核对。</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="help-topic-card" data-category="import-update">
-                <div class="help-topic-header">
-                    <h3 class="help-topic-title"><i class="bi bi-cloud-arrow-down-fill text-primary me-2"></i>Excel 导入与软件更新方式</h3>
-                    <span class="badge bg-light text-secondary border">导入与升级</span>
-                </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">Excel 数据导入</div>
-                    <p class="help-item-text">• 抄表导入与历史数据导入：请使用压缩包内的标准模板（手机抄表.xlsx、旧数据导入格式.xlsx）。
-• 注意事项：免费版最多支持 3 套有效房屋，导入前请核对房源数量与表格格式。</p>
-                </div>
-                <div class="help-item-box">
-                    <div class="help-item-title">在线检查更新与手动更新</div>
-                    <p class="help-item-text">• 在线检查更新：进入【模板配置】点击“检查更新”，发现新版本后点击“是”下载更新包。
-• 手动更新步骤：解压更新包 → 关闭正在运行的系统 → 复制所有文件到安装目录覆盖旧文件 → 若主程序名为 patch.exe 请重命名为 RentalSystem.exe → 双击 RentalSystem.exe 启动。</p>
-                </div>
-            </div>
-
-            <div id="helpPagerBottom" class="pagination-bar"></div>
-
-            <div id="helpNoResult" class="text-center py-5 text-muted d-none">
-                <i class="bi bi-inbox fs-2 d-block mb-2"></i>
-                未找到匹配的帮助条目，请尝试其他关键词或点击「重置」。
-            </div>
-        </div>
+      <div class="mode-select-wrap">
+        <label for="tierSelect">當前價格檔位：</label>
+        <select id="tierSelect">
+          <option value="christmas" selected>聖誕特惠價</option>
+          <option value="promo">推廣／早鳥價</option>
+          <option value="discount">常規優惠價</option>
+          <option value="standard">日常推薦價</option>
+        </select>
+      </div>
     </div>
-</div>
 
-<!-- 图片放大预览弹窗 -->
-<div class="modal fade" id="syncGuideModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title fw-bold">多机同步操作与误覆盖恢复决策指南【多机同步操作红线】</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
-            </div>
-            <div class="modal-body text-center bg-light">
-                <img src="sync-guide.jpg"
-                     alt="多机同步操作与误覆盖恢复决策指南大图"
-                     class="img-fluid rounded" />
-            </div>
-        </div>
+    <!-- 動態活動提示橫幅 -->
+    <div class="promo-banner" id="promoBanner">
+      <div id="promoText"><strong>聖誕狂歡特惠：</strong>12.20 - 12.27 限時 7 天，三端聯調終極版特惠並贈送 1 對 1 遠端安裝配置。</div>
+      <span class="promo-pill" id="promoTag">買斷永久有效</span>
     </div>
-</div>
 
-<!-- ================= 页面 5：软件下载与购买 ================= -->
-<div id="page-download" class="page-section">
-    <div class="container py-5">
-        <h3 class="mb-4 text-success fw-bold"><i class="bi bi-gift-fill"></i> APP 免费版下载</h3>
-        <div class="row mb-5">
-            <div class="col-md-8 mx-auto">
-                <div class="version-card text-center" style="border: 2px solid #27AE60;">
-                    <div class="icon-box mx-auto" style="background:#E8F8F0; color:#27AE60; width: 80px; height: 80px; font-size: 2.5rem;"><i class="bi bi-android2"></i></div>
-                    <h4 class="fw-bold">移动端 APP 免费版</h4>
-                    <p class="text-muted mb-4">支持基础抄表功能，永久免费使用（最多 3 套房源）</p>
+    <!-- 三張卡片容器 -->
+    <div class="pricing-grid" id="pricingGrid"></div>
 
-                    <a href="#" class="btn btn-success btn-lg mb-3 w-100" style="background:#27AE60; border:none;">
-                        <i class="bi bi-download"></i> 下载 Android 版 (.apk)
-                    </a>
+    <!-- 增購與換機補充說明 -->
+    <div class="addons-box" id="addonsBox"></div>
 
-                    <button class="btn btn-outline-secondary btn-lg w-100" disabled>
-                        <i class="bi bi-apple"></i> iOS 版暂未开放 (敬请期待)
-                    </button>
-                </div>
-            </div>
-        </div>
+    <p class="footnote">
+      * 支援正式授權開通與售後技術支援；具體活動檔期與贈送服務以當期公告為準。
+    </p>
+  </div>
 
-        <h3 class="mb-4 text-dark-blue fw-bold"><i class="bi bi-bag-check-fill text-primary"></i> 正版软件授权购买</h3>
-        <div class="row g-4 mb-5">
-            <div class="col-md-4">
-                <div class="version-card" style="border-top: 4px solid #2980B9;">
-                    <div class="d-flex align-items-center mb-3">
-                        <div class="icon-box me-3 mb-0" style="background:#EAF4FB; color:#2980B9;"><i class="bi bi-windows"></i></div>
-                        <h5 class="fw-bold mb-0">Windows 桌面版</h5>
-                    </div>
-                    <p class="text-muted small">适合长期使用、数据量大的房东，包含完整功能。</p>
-                    <div class="mt-auto">
-                        <button type="button" class="btn btn-outline-primary w-100 mb-2" onclick="switchPage('pricing')">查看价格与换机政策</button>
-                        <a href="https://www.13lm.com/login.html?redirect_url=http%3A%2F%2Fwww.13lm.com%2Fdeveloper%2Faction%2Findex.html" target="_blank" class="btn btn-primary w-100" style="background:#2980B9; border:none;">
-                            <i class="bi bi-cart-check"></i> 前往平台购买
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="version-card" style="border-top: 4px solid #27AE60;">
-                    <div class="d-flex align-items-center mb-3">
-                        <div class="icon-box me-3 mb-0" style="background:#E8F8F0; color:#27AE60;"><i class="bi bi-file-earmark-excel"></i></div>
-                        <h5 class="fw-bold mb-0">Excel 旗舰版</h5>
-                    </div>
-                    <p class="text-muted small">零安装，直接在 Excel 里使用，支持模板自定义。</p>
-                    <div class="mt-auto">
-                        <button type="button" class="btn btn-outline-success w-100 mb-2" onclick="switchPage('pricing')">查看价格详情</button>
-                        <a href="https://www.13lm.com/login.html?redirect_url=http%3A%2F%2Fwww.13lm.com%2Fdeveloper%2Faction%2Findex.html" target="_blank" class="btn btn-success w-100" style="background:#27AE60; border:none;">
-                            <i class="bi bi-cart-check"></i> 前往平台购买
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="version-card" style="border-top: 4px solid #8E44AD;">
-                    <div class="d-flex align-items-center mb-3">
-                        <div class="icon-box me-3 mb-0" style="background:#F4ECF7; color:#8E44AD;"><i class="bi bi-phone"></i></div>
-                        <h5 class="fw-bold mb-0">APP 高级版 (Pro)</h5>
-                    </div>
-                    <p class="text-muted small">解锁多端同步、无限房间、账单导出等高级功能。</p>
-                    <div class="mt-auto">
-                        <button type="button" class="btn btn-outline-secondary w-100 mb-2" onclick="switchPage('pricing')">查看价格详情</button>
-                        <a href="https://www.13lm.com/login.html?redirect_url=http%3A%2F%2Fwww.13lm.com%2Fdeveloper%2Faction%2Findex.html" target="_blank" class="btn text-white w-100" style="background:#8E44AD; border:none;">
-                            <i class="bi bi-cart-check"></i> 前往平台购买
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <h3 class="mb-4 text-dark-blue fw-bold"><i class="bi bi-book-half text-primary"></i> 配套教程</h3>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card shadow-sm border-0 p-4">
-                    <div class="d-flex justify-content-between align-items-center flex-wrap">
-                        <div>
-                            <h5 class="fw-bold mb-1">《房租水电系统用户操作手册》</h5>
-                            <p class="text-muted mb-0 small">PDF 格式，包含详细的使用说明和常见问题解答。</p>
-                        </div>
-                        <div class="mt-3 mt-md-0">
-                            <button type="button" class="btn btn-outline-primary me-2" onclick="switchPage('help-center')" style="white-space: nowrap;">
-                                <i class="bi bi-book"></i> 帮助中心
-                            </button>
-                            <a href="./tutorial.pdf" target="_blank" class="btn btn-outline-secondary" style="white-space: nowrap;">
-                                <i class="bi bi-file-earmark-pdf"></i> 阅读 / 下载教程
-                            </a>
-                        </div>
-                    </div>
-                    <hr class="mt-4 mb-3" style="border-color: #E2E8F0;">
-                    <div class="text-center text-muted small">
-                        <p class="mb-2">如需其他格式或遇到下载问题？</p>
-                        <a href="mailto:hui7up@msn.com" class="btn btn-sm btn-outline-secondary me-2">
-                            <i class="bi bi-envelope"></i> 发送 Email
-                        </a>
-                        <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" class="btn btn-sm btn-outline-success">
-                            <i class="bi bi-wechat"></i> 复制微信号联系我们
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- ================= 页面 6：联系我们 ================= -->
-<div id="page-contact" class="page-section">
-    <div class="container py-5">
-        <h2 class="section-title">联系我们</h2>
-        <div class="row justify-content-center">
-            <div class="col-md-6 text-center">
-                <div class="card p-5 shadow-sm border-0">
-                    <p class="mb-4">
-                        <a href="mailto:hui7up@msn.com" style="text-decoration: none; color: #2980B9; font-size: 1.2rem;">
-                            📧 发送邮件给我们（hui7up@msn.com）
-                        </a>
-                    </p>
-                    <p class="mb-4">
-                        <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" style="text-decoration: none; color: #27AE60; font-size: 1.2rem; cursor: pointer;">
-                            💬 微信：HXL20130101（点击复制）
-                        </a>
-                    </p>
-                    <p class="text-muted small mb-0">
-                        版权反馈 / 售前咨询 / 换机服务请通过以上方式联系我们
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- 统一的页脚 -->
-<footer>
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-md-7 mb-4 mb-md-0" style="text-align:right;">
-                <h5 class="fw-bold mb-3">房租水电抄表管理系统</h5>
-                <a href="mailto:hui7up@msn.com" title="点击发送邮件" style="text-decoration: none; font-size: 1.8rem; display: inline-block; margin-right: 15px;">📧</a>
-                <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" title="点击复制微信号" style="text-decoration: none; font-size: 1.8rem; display: inline-block; cursor: pointer;">💬</a>
-            </div>
-            <div class="col-md-5" style="text-align:right;">
-                <div style="display:inline-block; text-align:left;">
-                    <p class="mb-2 text-white-50 small">扫码加微信</p>
-                    <img src="qr.png" alt="微信二维码" style="width: 120px; height: 120px; background: #fff; border-radius: 8px; padding: 4px; object-fit: cover;">
-                </div>
-            </div>
-        </div>
-        <hr style="border-color: rgba(255,255,255,0.15); margin-top: 26px;" />
-        <p class="text-center text-white-50 small mb-2" style="line-height: 1.6;">
-            免责声明：网站及教程中提及的“坚果云”仅用于第三方同步功能测试与操作演示，并非官方合作方或关联方，相关商标归原权利人所有。如无意中侵犯您的版权，请通知我们（邮箱：hui7up@msn.com / 微信：HXL20130101），我们将第一时间配合删除。
-        </p>
-        <p class="text-center text-white-50 small mb-0">
-            © 2026 房租水电抄表系统 · 保留所有权利
-        </p>
-    </div>
-</footer>
-
-<script>
-    let currentHelpCategory = 'all';
-
-    function switchPage(pageId) {
-        document.querySelectorAll('.page-section').forEach(section => { section.classList.remove('active'); });
-        const targetSection = document.getElementById('page-' + pageId);
-        if (targetSection) targetSection.classList.add('active');
-
-        document.querySelectorAll('.nav-link').forEach(link => { link.classList.remove('active'); });
-        const targetNav = document.getElementById('nav-' + pageId);
-        if (targetNav) targetNav.classList.add('active');
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        var navbarCollapse = document.getElementById('navMenu');
-        if (navbarCollapse && navbarCollapse.classList.contains('show')) {
-            var bsCollapse = bootstrap.Collapse.getOrCreateInstance(navbarCollapse);
-            bsCollapse.hide();
-        }
-    }
-
-    function selectHelpCategory(category, btnEl) {
-        currentHelpCategory = category;
-        document.querySelectorAll('.help-tab-btn').forEach(btn => btn.classList.remove('active'));
-        if (btnEl) btnEl.classList.add('active');
-        filterHelpContent();
-    }
-
-    function filterHelpContent() {
-        const keyword = (document.getElementById('helpSearchInput')?.value || '').trim().toLowerCase();
-        const cards = document.querySelectorAll('#helpSectionsContainer .help-topic-card');
-        let visibleCount = 0;
-
-        cards.forEach(card => {
-            const cat = card.getAttribute('data-category');
-            const matchesCategory = (currentHelpCategory === 'all' || cat === currentHelpCategory);
-            const text = (card.innerText || '').toLowerCase();
-            const matchesKeyword = (!keyword || text.includes(keyword));
-
-            if (matchesCategory && matchesKeyword) {
-                card.classList.remove('d-none');
-                visibleCount++;
-            } else {
-                card.classList.add('d-none');
-            }
-        });
-
-        const noResultEl = document.getElementById('helpNoResult');
-        if (noResultEl) {
-            noResultEl.classList.toggle('d-none', visibleCount > 0);
-        }
-    }
-
-    function resetHelpFilter() {
-        currentHelpCategory = 'all';
-        const input = document.getElementById('helpSearchInput');
-        if (input) input.value = '';
-        document.querySelectorAll('.help-tab-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-cat') === 'all');
-        });
-        filterHelpContent();
-    }
-
-    function copyWechat(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(text).then(() => {
-                alert('✅ 微信号 ' + text + ' 已复制！\n请打开微信添加好友。');
-            }).catch(err => { fallbackCopyTextToClipboard(text); });
-        } else {
-            fallbackCopyTextToClipboard(text);
-        }
-    }
-
-    function fallbackCopyTextToClipboard(text) {
-        var textArea = document.createElement("textarea");
-        textArea.value = text;
-        textArea.style.position = "fixed";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        try {
-            var successful = document.execCommand('copy');
-            if (successful) { alert('✅ 微信号 ' + text + ' 已复制！'); }
-            else { alert('❌ 复制失败，请手动长按复制：' + text); }
-        } catch (err) {
-            alert('❌ 复制失败，请手动长按复制：' + text);
-        }
-        document.body.removeChild(textArea);
-    }
-
-    // ===== 功能对比分页（共 3 页） =====
-    let currentFeaturePage = 1;
-    const totalFeaturePages = 3;
-    const featurePageNames = {
-        1: '第 1/3 页：双端账单与三端版本概览',
-        2: '第 2/3 页：APP 权益对比与免费版说明',
-        3: '第 3/3 页：Pro 版详解、界面截图与声明'
+  <script>
+    const PRICING_DATA = {
+      commercial: {
+        banner: {
+          christmas: {
+            text: "<strong>聖誕狂歡特惠（12.20 - 12.27）：</strong>三端聯調終極版限時特惠 ¥599，加贈「1 對 1 遠端安裝配置服務」。",
+            tag: "限時 7 天 · 贈遠端配置"
+          },
+          promo: {
+            text: "<strong>首發／早鳥推廣價：</strong>前 30 名或首月購買享 ¥699 優惠，歡迎好評與社群分享。",
+            tag: "早鳥限量優惠"
+          },
+          discount: {
+            text: "<strong>常規活動優惠：</strong>節慶與換租季檔期特惠，享超值買斷折扣。",
+            tag: "活動檔期特惠"
+          },
+          standard: {
+            text: "<strong>日常推薦成交價：</strong>包含 1 台電腦 + 1 台手機授權，一次買斷永久使用。",
+            tag: "主力推薦方案"
+          }
+        },
+        cards: [
+          {
+            ribbon: "入門引流款",
+            featured: false,
+            name: "PC 單機版",
+            desc: "適合單台電腦固定辦公、暫不需要手機聯動的小型房東。",
+            prices: {
+              christmas: { current: "¥299", original: "¥599", save: "省 ¥300" },
+              promo:     { current: "¥299", original: "¥699", save: "省 ¥400" },
+              discount:  { current: "¥299", original: "¥699", save: "省 ¥400" },
+              standard:  { current: "¥299", original: "¥899", save: "省 ¥600" }
+            },
+            unit: "一次性買斷 / 1 台電腦授權",
+            features: [
+              { ok: true,  text: "1 台 Windows 電腦永久使用" },
+              { ok: true,  text: "完整房源、水電抄表與收據管理" },
+              { ok: true,  text: "支援隨時補差價 ¥400 升級聯機版" },
+              { ok: false, text: "不含手機端與跨端雲同步" }
+            ],
+            cta: "選擇單機版",
+            link: "#buy-commercial-standalone"
+          },
+          {
+            ribbon: "🔥 最多人選 · 主力聯機版",
+            featured: true,
+            name: "私有雲雙端聯機版",
+            desc: "包含 1 台電腦 + 1 台手機，資料加密同步，多場景管房更安心。",
+            prices: {
+              christmas: { current: "¥599", original: "¥1,980", save: "立省 ¥1,381" },
+              promo:     { current: "¥699", original: "¥1,980", save: "立省 ¥1,281" },
+              discount:  { current: "¥799", original: "¥1,980", save: "立省 ¥1,181" },
+              standard:  { current: "¥899", original: "¥1,980", save: "立省 ¥1,081" }
+            },
+            unit: "一次性買斷 / 1 台電腦 + 1 台手機",
+            features: [
+              { ok: true, text: "1 台電腦 + 1 台手機永久買斷授權" },
+              { ok: true, text: "私有雲快照加密同步，電腦與手機雙向流轉" },
+              { ok: true, text: "衝突檢測、歷史快照備份與防誤刪保護" },
+              { ok: true, text: "聖誕檔期加贈：1 對 1 遠端安裝配置服務" }
+            ],
+            cta: "立即獲取聯機版",
+            link: "#buy-commercial-pro"
+          },
+          {
+            ribbon: "多端擴充",
+            featured: false,
+            name: "老客戶增購設備",
+            desc: "已有聯機版授權後，需增加電腦或手機終端時的專屬擴充價格。",
+            prices: {
+              christmas: { current: "¥199", original: "¥299", save: "增購專享" },
+              promo:     { current: "¥199", original: "¥299", save: "增購專享" },
+              discount:  { current: "¥199", original: "¥299", save: "增購專享" },
+              standard:  { current: "¥199", original: "¥299", save: "增購專享" }
+            },
+            unit: "每新增 1 台設備（電腦或手機）",
+            features: [
+              { ok: true, text: "適用於已購買聯機版的老客戶" },
+              { ok: true, text: "新增電腦或手機接入同一套同步流程" },
+              { ok: true, text: "搭配雙機鎖與流水號防撞車機制" },
+              { ok: true, text: "換機服務：每年首台免費，第 2 台起 ¥99/次" }
+            ],
+            cta: "申請增購設備",
+            link: "#buy-commercial-addon"
+          }
+        ],
+        addons: [
+          {
+            title: "🏷️ 品牌原價參考：¥1,980 / 套",
+            desc: "商業級私有雲系統標準定價，各促銷階段提供不同力度優惠。"
+          },
+          {
+            title: "➕ 老客戶增購設備：¥199 / 設備",
+            desc: "可按需增加電腦或手機终端數量，擴充團隊或家人協作。"
+          },
+          {
+            title: "🔄 換機重置服務：¥99 / 次",
+            desc: "老客戶更換電腦時提供裝置重置支援；每年首台免費，第二台起收費。"
+          }
+        ]
+      },
+      sync: {
+        banner: {
+          christmas: {
+            text: "<strong>雙旦年末衝量特惠：</strong>RentSync 跨端同步版聖誕＋元旦特惠 ¥128（約原價 4.3 折），PC＋手機＋WebDAV 同步一次擁有。",
+            tag: "雙旦特惠 · 約 4.3 折"
+          },
+          promo: {
+            text: "<strong>早鳥／社群渠道專屬價：</strong>面向早期支持者與房東社群的限時限量推廣價 ¥168。",
+            tag: "限時限量推廣"
+          },
+          discount: {
+            text: "<strong>常規節慶優惠價：</strong>雙十一、週年慶、換租季等常規活動價 ¥148（約 5 折）。",
+            tag: "常規活動優惠"
+          },
+          standard: {
+            text: "<strong>日常主推價格：</strong>RentSync 跨端同步版日常成交價 ¥198，高性價比终身買斷。",
+            tag: "日常主推方案"
+          }
+        },
+        cards: [
+          {
+            ribbon: "免費體驗",
+            featured: false,
+            name: "免費體驗版（Free）",
+            desc: "先試用核心記帳與抄表流程，適合房源較少或初次體驗的用戶。",
+            prices: {
+              christmas: { current: "¥0", original: "¥128", save: "免費體驗" },
+              promo:     { current: "¥0", original: "¥168", save: "免費體驗" },
+              discount:  { current: "¥0", original: "¥148", save: "免費體驗" },
+              standard:  { current: "¥0", original: "¥198", save: "免費體驗" }
+            },
+            unit: "免費使用 / 基礎功能",
+            features: [
+              { ok: true,  text: "基礎房源與水電抄表帳單管理" },
+              { ok: true,  text: "可透過激勵廣告解鎖部分臨時額度" },
+              { ok: false, text: "房源數量與跨端同步功能受限" },
+              { ok: false, text: "包含廣告提示" }
+            ],
+            cta: "免費下載體驗",
+            link: "#download-sync-free"
+          },
+          {
+            ribbon: "⭐ 推薦主推 · 終身買斷",
+            featured: true,
+            name: "RentSync 跨端同步版",
+            desc: "PC 端 + 手機端 + WebDAV 同步，無限房源且無廣告，一次買斷终身使用。",
+            prices: {
+              christmas: { current: "¥128", original: "¥298", save: "立省 ¥170" },
+              promo:     { current: "¥168", original: "¥298", save: "立省 ¥130" },
+              discount:  { current: "¥148", original: "¥298", save: "立省 ¥150" },
+              standard:  { current: "¥198", original: "¥298", save: "立省 ¥100" }
+            },
+            unit: "一次性買斷 / 跨端同步完整版",
+            features: [
+              { ok: true, text: "PC 端 + 手機端跨端協作使用" },
+              { ok: true, text: "支援 WebDAV 雲端同步，資料自主掌控" },
+              { ok: true, text: "無限房源數量，全程無廣告干擾" },
+              { ok: true, text: "一次付費终身有效，無需按年續費" }
+            ],
+            cta: "立即搶購跨端版",
+            link: "#buy-sync-pro"
+          },
+          {
+            ribbon: "高性價比對標",
+            featured: false,
+            name: "個人房東長期方案",
+            desc: "對標同類工具終身版定價的一半左右，專為個人與家庭房東打造。",
+            prices: {
+              christmas: { current: "¥128", original: "¥298", save: "雙旦特惠" },
+              promo:     { current: "¥168", original: "¥298", save: "早鳥渠道價" },
+              discount:  { current: "¥148", original: "¥298", save: "常規活動價" },
+              standard:  { current: "¥198", original: "¥298", save: "日常推薦價" }
+            },
+            unit: "一次性買斷 / 個人房東首選",
+            features: [
+              { ok: true, text: "外出抄表、收租與回端對帳一站搞定" },
+              { ok: true, text: "本地＋雲端雙重保障，帳目清晰可查" },
+              { ok: true, text: "免除逐年訂閱費，長期持有成本更低" },
+              { ok: true, text: "支援後續版本常規更新" }
+            ],
+            cta: "查看詳細說明",
+            link: "#detail-sync-plan"
+          }
+        ],
+        addons: [
+          {
+            title: "🏷️ 價值錨點原價：¥298",
+            desc: "涵蓋 PC 端 + 手機端 + WebDAV 同步 + 無限房源／無廣告的完整價值標尺。"
+          },
+          {
+            title: "📅 多階段價格透明",
+            desc: "提供聖誕特惠（¥128）、常規活動（¥148）、早鳥推廣（¥168）與日常推薦（¥198）四種檔位。"
+          },
+          {
+            title: "🔒 資料自主權",
+            desc: "依托 WebDAV 等方式同步，帳務資料歸屬用戶自身，不綁定封閉平台。"
+          }
+        ]
+      }
     };
 
-    function goFeaturePage(pageNum) {
-        currentFeaturePage = Math.max(1, Math.min(totalFeaturePages, pageNum));
-        document.querySelectorAll('#page-features .paged-block').forEach(block => {
-            const p = parseInt(block.getAttribute('data-feature-page'), 10);
-            block.classList.toggle('active-page', p === currentFeaturePage);
-        });
-        renderFeaturePagination();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    let currentEdition = "commercial";
+    let currentTier = "christmas";
 
-    function renderFeaturePagination() {
-        const html = `
-            <div class="pagination-info">${featurePageNames[currentFeaturePage]}</div>
-            <div class="pagination-controls">
-                <button type="button" class="page-num-btn" ${currentFeaturePage === 1 ? 'disabled' : ''} onclick="goFeaturePage(${currentFeaturePage - 1})">上一页</button>
-                <button type="button" class="page-num-btn ${currentFeaturePage === 1 ? 'active' : ''}" onclick="goFeaturePage(1)">1</button>
-                <button type="button" class="page-num-btn ${currentFeaturePage === 2 ? 'active' : ''}" onclick="goFeaturePage(2)">2</button>
-                <button type="button" class="page-num-btn ${currentFeaturePage === 3 ? 'active' : ''}" onclick="goFeaturePage(3)">3</button>
-                <button type="button" class="page-num-btn" ${currentFeaturePage === totalFeaturePages ? 'disabled' : ''} onclick="goFeaturePage(${currentFeaturePage + 1})">下一页</button>
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tierSelect = document.getElementById("tierSelect");
+    const promoBanner = document.getElementById("promoBanner");
+    const promoText = document.getElementById("promoText");
+    const promoTag = document.getElementById("promoTag");
+    const pricingGrid = document.getElementById("pricingGrid");
+    const addonsBox = document.getElementById("addonsBox");
+    const topBadge = document.getElementById("topBadge");
+
+    function render() {
+      const editionData = PRICING_DATA[currentEdition];
+      const bannerInfo = editionData.banner[currentTier];
+
+      const badgeMap = {
+        christmas: "🎄 雙旦限時特惠進行中",
+        promo: "🚀 早鳥／推廣專屬優惠",
+        discount: "🎯 常規節慶活動優惠",
+        standard: "💎 日常推薦買斷方案"
+      };
+      topBadge.textContent = badgeMap[currentTier] || "版本與價目表";
+
+      promoText.innerHTML = bannerInfo.text;
+      promoTag.textContent = bannerInfo.tag;
+
+      pricingGrid.innerHTML = editionData.cards.map((card) => {
+        const p = card.prices[currentTier];
+        const featuresHtml = card.features.map((f) => `
+          <li class="${f.ok ? "" : "disabled"}">
+            <span>${f.ok ? "✅" : "➖"}</span>
+            <span>${f.text}</span>
+          </li>
+        `).join("");
+
+        return `
+          <div class="price-card ${card.featured ? "featured" : ""}">
+            <div class="card-ribbon">${card.ribbon}</div>
+            <div class="plan-name">${card.name}</div>
+            <div class="plan-desc">${card.desc}</div>
+            <div class="price-box">
+              <div class="price-row">
+                <span class="current-price">${p.current}</span>
+                <span class="original-price">${p.original}</span>
+                <span class="save-tag">${p.save}</span>
+              </div>
+              <div class="price-unit">${card.unit}</div>
             </div>
+            <ul class="feature-list">${featuresHtml}</ul>
+            <a class="cta-btn" href="${card.link}">${card.cta}</a>
+          </div>
         `;
-        ['featuresPagerTop', 'featuresPagerBottom'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.innerHTML = html;
-        });
+      }).join("");
+
+      addonsBox.innerHTML = editionData.addons.map((item) => `
+        <div class="addon-item">
+          <h4>${item.title}</h4>
+          <p>${item.desc}</p>
+        </div>
+      `).join("");
     }
 
-    // ===== 帮助中心分页（每页显示 3 个主题卡片，筛选/搜索时自动回到第 1 页） =====
-    let currentHelpPage = 1;
-    const helpPageSize = 3;
-
-    function goHelpPage(pageNum) {
-        currentHelpPage = Math.max(1, pageNum);
-        applyHelpPagination(true);
-    }
-
-    function applyHelpPagination(shouldScroll) {
-        const keyword = (document.getElementById('helpSearchInput')?.value || '').trim().toLowerCase();
-        const allCards = Array.from(document.querySelectorAll('#helpSectionsContainer .help-topic-card'));
-
-        const matchedCards = allCards.filter(card => {
-            const cat = card.getAttribute('data-category');
-            const matchesCategory = (currentHelpCategory === 'all' || cat === currentHelpCategory);
-            const text = (card.innerText || '').toLowerCase();
-            const matchesKeyword = (!keyword || text.includes(keyword));
-            return matchesCategory && matchesKeyword;
-        });
-
-        const totalMatched = matchedCards.length;
-        const totalPages = Math.max(1, Math.ceil(totalMatched / helpPageSize));
-        if (currentHelpPage > totalPages) currentHelpPage = totalPages;
-
-        const startIdx = (currentHelpPage - 1) * helpPageSize;
-        const endIdx = startIdx + helpPageSize;
-
-        allCards.forEach(card => card.classList.add('d-none'));
-        matchedCards.slice(startIdx, endIdx).forEach(card => card.classList.remove('d-none'));
-
-        const noResultEl = document.getElementById('helpNoResult');
-        if (noResultEl) {
-            noResultEl.classList.toggle('d-none', totalMatched > 0);
-        }
-
-        renderHelpPagination(totalMatched, totalPages);
-
-        if (shouldScroll) {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    }
-
-    function renderHelpPagination(totalMatched, totalPages) {
-        const pagerHtml = totalMatched === 0 ? '' : `
-            <div class="pagination-info">共 ${totalMatched} 个主题 · 第 ${currentHelpPage} / ${totalPages} 页</div>
-            <div class="pagination-controls">
-                <button type="button" class="page-num-btn" ${currentHelpPage === 1 ? 'disabled' : ''} onclick="goHelpPage(${currentHelpPage - 1})">上一页</button>
-                ${Array.from({ length: totalPages }, (_, idx) => idx + 1).map(p =>
-                    `<button type="button" class="page-num-btn ${p === currentHelpPage ? 'active' : ''}" onclick="goHelpPage(${p})">${p}</button>`
-                ).join('')}
-                <button type="button" class="page-num-btn" ${currentHelpPage === totalPages ? 'disabled' : ''} onclick="goHelpPage(${currentHelpPage + 1})">下一页</button>
-            </div>
-        `;
-        ['helpPagerTop', 'helpPagerBottom'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.innerHTML = html = pagerHtml;
-        });
-    }
-
-    selectHelpCategory = function(category, btnEl) {
-        currentHelpCategory = category;
-        currentHelpPage = 1;
-        document.querySelectorAll('.help-tab-btn').forEach(btn => btn.classList.remove('active'));
-        if (btnEl) btnEl.classList.add('active');
-        applyHelpPagination(false);
-    };
-
-    filterHelpContent = function() {
-        currentHelpPage = 1;
-        applyHelpPagination(false);
-    };
-
-    resetHelpFilter = function() {
-        currentHelpCategory = 'all';
-        currentHelpPage = 1;
-        const input = document.getElementById('helpSearchInput');
-        if (input) input.value = '';
-        document.querySelectorAll('.help-tab-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-cat') === 'all');
-        });
-        applyHelpPagination(false);
-    };
-
-    document.addEventListener('DOMContentLoaded', function() {
-        renderFeaturePagination();
-        applyHelpPagination(false);
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentEdition = btn.dataset.edition;
+        render();
+      });
     });
-</script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    tierSelect.addEventListener("change", (e) => {
+      currentTier = e.target.value;
+      render();
+    });
+
+    render();
+  </script>
 </body>
 </html>
