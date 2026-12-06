@@ -451,15 +451,15 @@
   </div>
 
   <script>
-    const PRICING_DATA = {
+        const PRICING_DATA = {
       commercial: {
         banner: {
           christmas: {
-            text: "<strong>圣诞狂欢特惠（12.20 - 12.27）：</strong>三端联调终极版限时特惠 ¥599，加赠「1 对 1 远程安装配置服务」。",
-            tag: "限时 7 天 · 赠远程配置"
+            text: "<strong>🎄 双旦限时特惠：</strong>多机同步版直降 100 元！加赠「1 对 1 远程安装配置服务」（价值 99 元）。",
+            tag: "限时特惠"
           },
           promo: {
-            text: "<strong>首发／早鸟推广价：</strong>前 30 名或首月购买享 ¥699 优惠，欢迎好评与社群分享。",
+            text: "<strong>首发／早鸟推广价：</strong>前 30 名购买多机同步版享专属优惠，欢迎好评与分享。",
             tag: "早鸟限量优惠"
           },
           discount: {
@@ -467,186 +467,185 @@
             tag: "活动档期特惠"
           },
           standard: {
-            text: "<strong>日常推荐成交价：</strong>包含 1 台电脑 + 1 台手机授权，一次买断永久使用。",
-            tag: "主力推荐方案"
+            text: "<strong>日常推荐成交价：</strong>包含多端授权，一次买断永久使用，无年费。",
+            tag: "官方推荐方案"
           }
         },
         cards: [
           {
             ribbon: "入门引流款",
             featured: false,
-            name: "PC 单机版",
-            desc: "适合单台电脑固定办公、暂不需要手机联动的小型房东。",
+            name: "手机单机版",
+            desc: "适合仅使用一台手机记账的房东，数据纯本地保存。",
             prices: {
-              christmas: { current: "¥299", original: "¥599", save: "省 ¥300" },
-              promo:     { current: "¥299", original: "¥699", save: "省 ¥400" },
-              discount:  { current: "¥299", original: "¥699", save: "省 ¥400" },
-              standard:  { current: "¥299", original: "¥899", save: "省 ¥600" }
+              christmas: { current: "¥199", original: "¥299", save: "省 ¥100" },
+              promo:     { current: "¥199", original: "¥299", save: "省 ¥100" },
+              discount:  { current: "¥199", original: "¥299", save: "省 ¥100" },
+              standard:  { current: "¥199", original: "¥299", save: "省 ¥100" }
             },
-            unit: "一次性买断 / 1 台电脑授权",
+            unit: "一次性买断 / 1 台手机授权",
             features: [
-              { ok: true,  text: "1 台 Windows 电脑永久使用" },
-              { ok: true,  text: "完整房源、水电抄表与收据管理" },
-              { ok: true,  text: "支持随时补差价 ¥400 升级联机版" },
-              { ok: false, text: "不含手机端与跨端云同步" }
+              { ok: true,  text: "1 台安卓手机永久使用" },
+              { ok: true,  text: "支持抄表、记账、收据管理" },
+              { ok: false, text: "不含电脑端与跨端云同步" },
+              { ok: false, text: "限制最多 10 套房源" }
             ],
-            cta: "选择单机版",
-            link: "#buy-commercial-standalone"
+            cta: "选择手机版",
+            link: "#buy-mobile",
+            tbUrl: "https://item.taobao.com/item.htm?ft=t&id=你的淘宝ID"
           },
           {
-            ribbon: "🔥 最多人选 · 主力联机版",
+            ribbon: "🔥 最多人选 · 主力推荐",
             featured: true,
-            name: "私有云双端联机版",
-            desc: "包含 1 台电脑 + 1 台手机，资料加密同步，多场景管房更安心。",
+            name: "多机同步版",
+            desc: "包含 1 台电脑 + 1 台手机（或双电脑），资料加密同步。",
             prices: {
-              christmas: { current: "¥599", original: "¥1,980", save: "立省 ¥1,381" },
-              promo:     { current: "¥699", original: "¥1,980", save: "立省 ¥1,281" },
-              discount:  { current: "¥799", original: "¥1,980", save: "立省 ¥1,181" },
-              standard:  { current: "¥899", original: "¥1,980", save: "立省 ¥1,081" }
+              christmas: { current: "¥499", original: "¥599", save: "立省 ¥100" },
+              promo:     { current: "¥549", original: "¥599", save: "立省 ¥50" },
+              discount:  { current: "¥569", original: "¥599", save: "省 ¥30" },
+              standard:  { current: "¥599", original: "¥599", save: "买断无年费" }
             },
-            unit: "一次性买断 / 1 台电脑 + 1 台手机",
+            unit: "一次性买断 / 任选 2 台设备",
             features: [
-              { ok: true, text: "1 台电脑 + 1 台手机永久买断授权" },
-              { ok: true, text: "私有云快照加密同步，电脑与手机双向流转" },
-              { ok: true, text: "冲突检测、历史快照备份与防误删保护" },
-              { ok: true, text: "圣诞档期加赠：1 对 1 远程安装配置服务" }
+              { ok: true, text: "电脑 + 手机跨端协作使用" },
+              { ok: true, text: "私有云快照加密同步，防丢失防覆盖" },
+              { ok: true, text: "无限房源数量，无广告干扰" },
+              { ok: true, text: "圣诞档期加赠：1 对 1 远程配置服务" }
             ],
-            cta: "立即获取联机版",
-            link: "#buy-commercial-pro"
+            cta: "立即获取同步版",
+            link: "#buy-pro",
+            tbUrl: "https://item.taobao.com/item.htm?ft=t&id=你的淘宝ID"
           },
           {
             ribbon: "多端扩充",
             featured: false,
-            name: "老客户增购设备",
-            desc: "已有联机版授权后，需增加电脑或手机终端时的专属扩充价格。",
+            name: "全家桶版",
+            desc: "任选 3 台设备（如 2 台手机+1 台电脑），适合夫妻档。",
             prices: {
-              christmas: { current: "¥199", original: "¥299", save: "增购专享" },
-              promo:     { current: "¥199", original: "¥299", save: "增购专享" },
-              discount:  { current: "¥199", original: "¥299", save: "增购专享" },
-              standard:  { current: "¥199", original: "¥299", save: "增购专享" }
+              christmas: { current: "¥799", original: "¥899", save: "立省 ¥100" },
+              promo:     { current: "¥849", original: "¥899", save: "省 ¥50" },
+              discount:  { current: "¥869", original: "¥899", save: "省 ¥30" },
+              standard:  { current: "¥899", original: "¥899", save: "买断无年费" }
             },
-            unit: "每新增 1 台设备（电脑或手机）",
+            unit: "一次性买断 / 任选 3 台设备",
             features: [
-              { ok: true, text: "适用于已购买联机版的老客户" },
-              { ok: true, text: "新增电脑或手机接入同一套同步流程" },
-              { ok: true, text: "搭配双机锁与流水号防撞车机制" },
-              { ok: true, text: "换机服务：每套授权终生享 1 次免费换机迁移，第 2 次起 ¥99/次" }
+              { ok: true, text: "支持多人、多设备同时在线协同" },
+              { ok: true, text: "多端修改冲突智能合并" },
+              { ok: true, text: "无限房源，支持打印与导出 PDF" },
+              { ok: true, text: "一次买断，终身免费使用" }
             ],
-            cta: "申请增购设备",
-            link: "#buy-commercial-addon"
+            cta: "选择全家桶版",
+            link: "#buy-family",
+            tbUrl: "https://item.taobao.com/item.htm?ft=t&id=你的淘宝ID"
           }
         ],
         addons: [
           {
-            title: "🏷️ 品牌原价参考：¥1,980 / 套",
-            desc: "商业级私有云系统标准定价，各促销阶段提供不同力度优惠。"
+            title: "🏷️ 官方价值锚点：买断制无年费",
+            desc: "对比市面按年收费软件，每年为您节省数百元运营成本。"
           },
           {
-            title: "➕ 老客户增购设备：¥199 / 设备",
-            desc: "可按需增加电脑或手机终端数量，扩充团队或家人协作。"
+            title: "🔄 换机重置服务：首年首次免费",
+            desc: "电脑损坏或更换新机时提供授权迁移，第 2 次起收取 99 元/次人工服务费。"
           },
           {
-            title: "🔄 换机重置服务：¥99 / 次",
-            desc: "电脑损坏或更换新机时提供授权迁移（需提供旧机器码/损坏证明；每套授权终生含 1 次免费换机，第 2 次起收人工重置费）。"
+            title: "📦 实体收据本赠送",
+            desc: "购买双端版或全家桶版，联系客服即赠送配套二联手写收据本。"
           }
         ]
       },
-      sync: {
+      sync: { // 这里重构成“老客户专拍区”
         banner: {
           christmas: {
-            text: "<strong>双旦年末冲量特惠：</strong>RentSync 跨端同步版圣诞＋元旦特惠 ¥128（约原价 4.3 折），PC＋手机＋WebDAV 同步一次拥有。",
-            tag: "双旦特惠 · 约 4.3 折"
+            text: "<strong>⚠️ 老客户专属通道：</strong>仅限已购买过安租软件的用户办理升级、增购或换机业务。",
+            tag: "新客户请勿下单"
           },
           promo: {
-            text: "<strong>早鸟／社群渠道专属价：</strong>面向早期支持者与房东社群的限时限量推广价 ¥168。",
-            tag: "限时限量推广"
+            text: "<strong>⚠️ 老客户专属通道：</strong>请先联系客服核对原订单号和机器码，再进行补差价。",
+            tag: "明码标价"
           },
           discount: {
-            text: "<strong>常规节庆优惠价：</strong>双十一、周年庆、换租季等常规活动价 ¥148（约 5 折）。",
-            tag: "常规活动优惠"
+            text: "<strong>⚠️ 老客户专属通道：</strong>升级/换机前请务必联系客服，切勿直接拍下付款。",
+            tag: "先联系客服"
           },
           standard: {
-            text: "<strong>日常主推价格：</strong>RentSync 跨端同步版日常成交价 ¥198，高性价比终身买断。",
-            tag: "日常主推方案"
+            text: "<strong>⚠️ 老客户专属通道：</strong>您的专属售后升级服务，补差价即可享受新功能。",
+            tag: "售后专拍"
           }
         },
         cards: [
           {
-            ribbon: "免费体验",
+            ribbon: "升级服务",
             featured: false,
-            name: "免费体验版（Free）",
-            desc: "先试用核心记账与抄表流程，适合房源较少或初次体验的用户。",
+            name: "单机版升同步版",
+            desc: "从单设备升级为多设备云同步。",
             prices: {
-              christmas: { current: "¥0", original: "¥128", save: "免费体验" },
-              promo:     { current: "¥0", original: "¥168", save: "免费体验" },
-              discount:  { current: "¥0", original: "¥148", save: "免费体验" },
-              standard:  { current: "¥0", original: "¥198", save: "免费体验" }
+              christmas: { current: "¥300", original: "¥300", save: "PC版补差" },
+              promo:     { current: "¥300", original: "¥300", save: "PC版补差" },
+              discount:  { current: "¥400", original: "¥400", save: "手机版补差" },
+              standard:  { current: "¥300", original: "¥300", save: "PC版补差" }
             },
-            unit: "免费使用 / 基础功能",
+            unit: "联系客服改价",
             features: [
-              { ok: true,  text: "基础房源与水电抄表账单管理" },
-              { ok: true,  text: "可通过激励广告解锁部分临时额度" },
-              { ok: false, text: "房源数量与跨端同步功能受限" },
-              { ok: false, text: "包含广告提示" }
+              { ok: true,  text: "原299元PC单机补差 300 元" },
+              { ok: true,  text: "原199元手机单机补差 400 元" },
+              { ok: false, text: "新客户请勿拍此选项" }
             ],
-            cta: "免费下载体验",
-            link: "#download-sync-free"
+            cta: "联系客服办理",
+            link: "#upgrade-1",
+            tbUrl: "https://item.taobao.com/item.htm?ft=t&id=售后专拍ID"
           },
           {
-            ribbon: "⭐ 推荐主推 · 终身买断",
+            ribbon: "增购服务",
             featured: true,
-            name: "RentSync 跨端同步版",
-            desc: "PC 端 + 手机端 + WebDAV 同步，无限房源且无广告，一次买断终身使用。",
+            name: "增加单台设备名额",
+            desc: "在原有同步版授权基础上，增加设备。",
             prices: {
-              christmas: { current: "¥128", original: "¥298", save: "立省 ¥170" },
-              promo:     { current: "¥168", original: "¥298", save: "立省 ¥130" },
-              discount:  { current: "¥148", original: "¥298", save: "立省 ¥150" },
-              standard:  { current: "¥198", original: "¥298", save: "立省 ¥100" }
+              christmas: { current: "¥99", original: "¥199", save: "加手机 99" },
+              promo:     { current: "¥99", original: "¥199", save: "加手机 99" },
+              discount:  { current: "¥99", original: "¥199", save: "加手机 99" },
+              standard:  { current: "¥99", original: "¥199", save: "加电脑 199" }
             },
-            unit: "一次性买断 / 跨端同步完整版",
+            unit: "联系客服核对机器码",
             features: [
-              { ok: true, text: "PC 端 + 手机端跨端协作使用" },
-              { ok: true, text: "支持 WebDAV 云端同步，资料自主掌控" },
-              { ok: true, text: "无限房源数量，全程无广告干扰" },
-              { ok: true, text: "一次付费终身有效，无需按年续费" }
+              { ok: true, text: "额外增加 1 台手机授权：99 元" },
+              { ok: true, text: "额外增加 1 台电脑授权：199 元" },
+              { ok: false, text: "不支持跨套餐使用" }
             ],
-            cta: "立即抢购跨端版",
-            link: "#buy-sync-pro"
+            cta: "联系客服增购",
+            link: "#upgrade-2",
+            tbUrl: "https://item.taobao.com/item.htm?ft=t&id=售后专拍ID"
           },
           {
-            ribbon: "高性价比对标",
+            ribbon: "解绑服务",
             featured: false,
-            name: "个人房东长期方案",
-            desc: "对标同类工具终身版定价的一半左右，专为个人与家庭房东打造。",
+            name: "换新机/解绑",
+            desc: "旧设备淘汰，需解绑并授权给新设备。",
             prices: {
-              christmas: { current: "¥128", original: "¥298", save: "双旦特惠" },
-              promo:     { current: "¥168", original: "¥298", save: "早鸟渠道价" },
-              discount:  { current: "¥148", original: "¥298", save: "常规活动价" },
-              standard:  { current: "¥198", original: "¥298", save: "日常推荐价" }
+              christmas: { current: "¥99", original: "¥99", save: "人工服务费" },
+              promo:     { current: "¥99", original: "¥99", save: "人工服务费" },
+              discount:  { current: "¥99", original: "¥99", save: "人工服务费" },
+              standard:  { current: "¥99", original: "¥99", save: "人工服务费" }
             },
-            unit: "一次性买断 / 个人房东首选",
+            unit: "首年首次可免费",
             features: [
-              { ok: true, text: "外出抄表、收租与回端对账一站搞定" },
-              { ok: true, text: "本地＋云端双重保障，账目清晰可查" },
-              { ok: true, text: "免除逐年订阅费，长期持有成本更低" },
-              { ok: true, text: "支持后续版本常规更新" }
+              { ok: true, text: "需提供旧设备报废/损毁证明" },
+              { ok: true, text: "联系客服作废旧激活码，发送新码" },
+              { ok: false, text: "恶意频繁换机将被拒绝" }
             ],
-            cta: "查看详细说明",
-            link: "#detail-sync-plan"
+            cta: "申请换机解绑",
+            link: "#upgrade-3",
+            tbUrl: "https://item.taobao.com/item.htm?ft=t&id=售后专拍ID"
           }
         ],
         addons: [
           {
-            title: "🏷️ 价值锚点原价：¥298",
-            desc: "涵盖 PC 端 + 手机端 + WebDAV 同步 + 无限房源／无广告的完整价值标尺。"
+            title: "⚠️ 购买须知",
+            desc: "升级和增购涉及底层设备绑定，请务必先联系客服说明情况，切勿自行拍下付款。"
           },
           {
-            title: "📅 多阶段价格透明",
-            desc: "提供圣诞特惠（¥128）、常规活动（¥148）、早鸟推广（¥168）与日常推荐（¥198）四种档位。"
-          },
-          {
-            title: "🔒 资料自主权",
-            desc: "依托 WebDAV 等方式同步，账务资料归属用户自身，不绑定封闭平台。"
+            title: "🛡️ 数据安全保障",
+            desc: "换机前，请务必确保旧设备已完成数据备份至坚果云，以免数据丢失。"
           }
         ]
       }
