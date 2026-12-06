@@ -491,7 +491,7 @@
               { ok: false, text: "限制最多 10 套房源" }
             ],
             cta: "选择手机版",
-            
+            link: "#buy-mobile",
             tbUrl: "https://item.taobao.com/item.htm?ft=t&id=1103693143019"
           },
           {
@@ -701,7 +701,7 @@
               <div class="price-unit">${card.unit}</div>
             </div>
             <ul class="feature-list">${featuresHtml}</ul>
-            <a class="cta-btn" href="${card.link}">${card.cta}</a>
+            <a class="cta-btn" href="${card.tbUrl ? card.tbUrl : card.link}" target="_blank">${card.cta}</a>
           </div>
         `;
       }).join("");
