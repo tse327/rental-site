@@ -20,19 +20,21 @@
         /* 专业版高亮列 */
         .compare-table-custom th.th-pro { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; position: relative; border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-color: #1d4ed8; }
         .compare-table-custom th.th-pro .col-desc { color: #dbeafe; }
-.compare-table-custom .badge-hot { 
-    position: relative; /* 改为相对定位，不再超出边界 */
-    display: inline-block; 
-    margin-bottom: 6px; /* 给下面留点空隙 */
-    background: linear-gradient(90deg, #ef4444, #dc2626); 
-    color: #ffffff; 
-    font-size: 11.5px; 
-    font-weight: 700; 
-    padding: 3px 12px; 
-    border-radius: 999px; 
-    white-space: nowrap; 
-    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3); 
-}
+        
+        /* 修复红色标签被裁切的问题 */
+        .compare-table-custom .badge-hot { 
+            position: relative; 
+            display: inline-block; 
+            margin-bottom: 6px; 
+            background: linear-gradient(90deg, #ef4444, #dc2626); 
+            color: #ffffff; 
+            font-size: 11.5px; 
+            font-weight: 700; 
+            padding: 3px 12px; 
+            border-radius: 999px; 
+            white-space: nowrap; 
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3); 
+        }
         
         .compare-table-custom td { padding: 13px 12px; border-bottom: 1px solid #eef2f6; color: #475569; vertical-align: middle; }
         .compare-table-custom td.module-name { background: #f8fafc !important; font-weight: 700; font-size: 13.5px; color: #1e293b; text-align: left !important; padding-left: 24px !important; border-right: 1px solid #e2e8f0; position: sticky; left: 0; z-index: 2; }
@@ -112,16 +114,6 @@
                                     </div>
                                     <div class="text-end">
                                         <div class="fw-bold text-primary">¥1,264.00</div>
-                                        <span class="badge bg-success-subtle text-success" style="font-size:0.64rem;">已支付</span>
-                                    </div>
-                                </div>
-                                <div class="bill-row-card">
-                                    <div>
-                                        <div class="fw-bold text-primary">1-108 <span class="text-muted fw-normal">周景程</span></div>
-                                        <div class="text-muted" style="font-size:0.66rem;">[2026年10月份] 179013</div>
-                                    </div>
-                                    <div class="text-end">
-                                        <div class="fw-bold text-primary">¥1,655.40</div>
                                         <span class="badge bg-success-subtle text-success" style="font-size:0.64rem;">已支付</span>
                                     </div>
                                 </div>
@@ -240,7 +232,8 @@
             </div>
         </div>
 
-        <!-- 移动端 APP 权益对比一览表 (重点修改区) -->
+
+        <!-- 1. 移动端 APP 权益对比一览表 (独立折叠区) -->
         <div class="compare-box">
             <!-- 默认收起的触发标题 -->
             <div class="compare-title text-dark-blue" style="cursor: pointer; user-select: none;" data-bs-toggle="collapse" data-bs-target="#collapseTable" aria-expanded="false" aria-controls="collapseTable">
@@ -249,9 +242,9 @@
                 <i class="bi bi-chevron-down ms-2 text-primary float-end" style="transition: transform 0.3s; margin-top: 4px;"></i>
             </div>
 
-            <!-- 展开的表格区域 -->
+            <!-- 只有这里是折叠的 -->
             <div class="collapse" id="collapseTable">
-                <div class="table-shell mt-3">
+                <div class="table-shell mt-3 mb-1">
                     <div class="mobile-table-wrap">
                         <table class="compare-table-custom">
                           <thead>
@@ -378,7 +371,9 @@
                     </div>
                 </div>
             </div>
-  <!-- 独立出来的：免费版卡片 -->
+        </div> <!-- 折叠区结束 -->
+
+        <!-- 2. 独立出来的：免费版卡片 -->
         <div class="compare-box mt-4">
             <div class="compare-title text-success"><i class="bi bi-gift-fill me-2"></i> 免费版：零成本起步</div>
             <div class="row align-items-center mb-2">
@@ -421,8 +416,8 @@
                 </div>
             </div>
         </div>
-            
-        <!-- 专业版 (Pro)：高效无限制 -->
+
+        <!-- 3. 独立出来的：专业版 (Pro) 卡片 -->
         <div class="compare-box border border-primary" style="border-width: 2px !important;">
             <div class="compare-title text-primary"><i class="bi bi-gem me-2"></i> 专业版 (Pro)：高效无限制</div>
             <div class="row align-items-center flex-md-row-reverse mb-2">
@@ -465,6 +460,7 @@
             </div>
         </div>
 
+        <!-- 免责声明 -->
         <div class="disclaimer-box mt-4">
             <strong><i class="bi bi-info-circle-fill"></i> 第三方云盘测试与版权免责声明：</strong>
             本页面及教程中所提及及展示的“坚果云”（Nutstore）及相关界面仅作为第三方 WebDAV / 本地文件夹同步功能的<strong>测试与操作演示示例</strong>。本软件及开发团队与坚果云官方不存在任何商业合作、隶属、授权或官方背书关系，其商标及版权归原权利人所有。<strong>如相关文字或截图无意中侵犯了您的版权或相关权益，请及时通知我们，我们将第一时间配合删除或修改。</strong>
@@ -492,7 +488,7 @@
             免责声明：网站及教程中提及的“坚果云”仅用于第三方同步功能测试与操作演示，并非官方合作方或关联方，相关商标归原权利人所有。如无意中侵犯您的版权，请通知我们（邮箱：hui7up@msn.com / 微信：HXL20130101），我们将第一时间配合删除。
         </p>
         <p class="text-center text-white-50 small mb-0">
-            © 2026 房租水电抄表系统 · 保留所有权利
+            © 2026 房租水电抄表管理系统 · 保留所有权利
         </p>
     </div>
 </footer>
