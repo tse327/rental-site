@@ -20,7 +20,19 @@
         /* 专业版高亮列 */
         .compare-table-custom th.th-pro { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; position: relative; border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-color: #1d4ed8; }
         .compare-table-custom th.th-pro .col-desc { color: #dbeafe; }
-        .compare-table-custom .badge-hot { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, #ef4444, #dc2626); color: #ffffff; font-size: 11.5px; font-weight: 700; padding: 3px 12px; border-radius: 999px; white-space: nowrap; box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3); }
+.compare-table-custom .badge-hot { 
+    position: relative; /* 改为相对定位，不再超出边界 */
+    display: inline-block; 
+    margin-bottom: 6px; /* 给下面留点空隙 */
+    background: linear-gradient(90deg, #ef4444, #dc2626); 
+    color: #ffffff; 
+    font-size: 11.5px; 
+    font-weight: 700; 
+    padding: 3px 12px; 
+    border-radius: 999px; 
+    white-space: nowrap; 
+    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3); 
+}
         
         .compare-table-custom td { padding: 13px 12px; border-bottom: 1px solid #eef2f6; color: #475569; vertical-align: middle; }
         .compare-table-custom td.module-name { background: #f8fafc !important; font-weight: 700; font-size: 13.5px; color: #1e293b; text-align: left !important; padding-left: 24px !important; border-right: 1px solid #e2e8f0; position: sticky; left: 0; z-index: 2; }
