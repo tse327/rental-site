@@ -73,6 +73,160 @@
             border-color: #1E3650;
             color: #fff;
         }
+
+        /* 更新记录胶囊切换与时间轴样式 */
+        .changelog-switch-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 14px 0 26px;
+        }
+        .changelog-switch {
+            display: inline-flex;
+            background: #e9eef3;
+            padding: 4px;
+            border-radius: 14px;
+            border: 1px solid #e1e8ed;
+        }
+        .changelog-platform-btn {
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .changelog-platform-btn.active {
+            background: #ffffff;
+            color: #2563eb;
+            box-shadow: 0 3px 10px rgba(30, 54, 75, 0.12);
+        }
+        .changelog-panel { display: none; }
+        .changelog-panel.active {
+            display: block;
+            animation: changelogFadeIn 0.25s ease;
+        }
+        .changelog-timeline { position: relative; }
+        .changelog-timeline::before {
+            content: '';
+            position: absolute;
+            left: 16px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: #e1e8ed;
+        }
+        .changelog-version-card {
+            position: relative;
+            margin-left: 44px;
+            margin-bottom: 22px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 18px 22px;
+        }
+        .changelog-version-card::before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 22px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid #cbd5e1;
+        }
+        .changelog-version-card.current::before {
+            border-color: #2563eb;
+            background: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
+        }
+        .changelog-version-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+        .changelog-version-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1e364b;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .changelog-current-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #2563eb;
+            color: #fff;
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+        .changelog-version-date {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        .changelog-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .changelog-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+        .changelog-list li:last-child { margin-bottom: 0; }
+        .changelog-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #27ae60;
+            font-weight: 700;
+        }
+        .changelog-old-wrap { display: none; }
+        .changelog-old-wrap.show {
+            display: block;
+            animation: changelogFadeIn 0.25s ease;
+        }
+        .changelog-toggle-btn {
+            display: inline-block;
+            padding: 7px 20px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #2563eb;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .changelog-toggle-btn:hover {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+        @keyframes changelogFadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 600px) {
+            .changelog-platform-btn { padding: 7px 14px; font-size: 0.85rem; }
+            .changelog-timeline::before { left: 10px; }
+            .changelog-version-card { margin-left: 28px; padding: 14px 16px; }
+            .changelog-version-card::before { left: -24px; top: 18px; width: 10px; height: 10px; }
+        }
     </style>
 </head>
 <body>
@@ -93,12 +247,12 @@
             <div class="row align-items-center g-3">
                 <div class="col-md-7">
                     <h2 class="fw-bold mb-1" style="color: var(--dark-blue);">房租水电管理系统 · 帮助中心（v1.01.05）</h2>
-                    <p class="text-muted mb-0 small">按功能模块与适用版本（PC端 / 移动版 / 免费版 / 全版本）查阅操作说明与排错指引</p>
+                    <p class="text-muted mb-0 small">按功能模块与适用版本（PC端 / 移动版 / 免费版 / 全版本）查阅操作说明、更新记录与排错指引</p>
                 </div>
                 <div class="col-md-5">
                     <div class="input-group">
                         <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
-                        <input type="text" id="helpSearchInput" class="form-control" placeholder="搜索功能或关键词（如：红灯、抄表、备份、流水号、更新）..." oninput="filterHelpAll()">
+                        <input type="text" id="helpSearchInput" class="form-control" placeholder="搜索功能或关键词（如：红灯、抄表、备份、更新记录、盈亏）..." oninput="filterHelpAll()">
                         <button class="btn btn-outline-secondary" type="button" onclick="resetHelpAll()">重置</button>
                     </div>
                 </div>
@@ -113,6 +267,7 @@
                 <button type="button" class="help-tab-btn" data-cat="backup-restore" onclick="selectHelpCategory('backup-restore', this)">备份与还原</button>
                 <button type="button" class="help-tab-btn" data-cat="sync-guide" onclick="selectHelpCategory('sync-guide', this)">多机同步与恢复</button>
                 <button type="button" class="help-tab-btn" data-cat="import-update" onclick="selectHelpCategory('import-update', this)">导入与更新</button>
+                <button type="button" class="help-tab-btn" data-cat="changelog" onclick="selectHelpCategory('changelog', this)">更新记录</button>
             </div>
 
             <div class="edition-filter-bar" id="helpEditionTabs">
@@ -322,6 +477,207 @@
                 </div>
             </div>
 
+            <!-- 8. 更新记录（PC端 / 移动端 胶囊切换） -->
+            <div class="help-topic-card" data-category="changelog" data-edition="pc mobile">
+                <div class="help-topic-header">
+                    <h3 class="help-topic-title"><i class="bi bi-clock-history text-primary me-2"></i>版本更新记录</h3>
+                    <div class="d-flex flex-wrap gap-1 align-items-center">
+                        <span class="edition-badge badge-pc"><i class="bi bi-pc-display"></i> 电脑端（PC）</span>
+                        <span class="edition-badge badge-mobile"><i class="bi bi-phone"></i> 移动端（手机）</span>
+                        <span class="badge bg-light text-secondary border">双端版本说明</span>
+                    </div>
+                </div>
+                <p class="text-muted small mb-2">
+                    每一次迭代，都是为了您的账单更清晰、数据更安全。请点击下方切换按钮查看「电脑端」或「移动端」各版本更新内容：
+                </p>
+
+                <!-- 胶囊切换器 -->
+                <div class="changelog-switch-wrap">
+                    <div class="changelog-switch" role="tablist" aria-label="更新记录端别切换">
+                        <button type="button" class="changelog-platform-btn active" id="cl-tab-pc" role="tab" aria-selected="true" onclick="switchChangelogPlatform('pc')">
+                            💻 电脑端（PC）
+                        </button>
+                        <button type="button" class="changelog-platform-btn" id="cl-tab-mobile" role="tab" aria-selected="false" onclick="switchChangelogPlatform('mobile')">
+                            📱 移动端（手机）
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 电脑端更新记录 -->
+                <div class="changelog-panel active" id="cl-panel-pc" role="tabpanel" aria-labelledby="cl-tab-pc">
+                    <div class="changelog-timeline">
+                        <div class="changelog-version-card current">
+                            <div class="changelog-version-header">
+                                <div class="changelog-version-title">
+                                    v1.07.01
+                                    <span class="changelog-current-badge">当前版本</span>
+                                </div>
+                                <div class="changelog-version-date">2026-12-15</div>
+                            </div>
+                            <ul class="changelog-list">
+                                <li><strong>多端同步闭环：</strong>电脑端与手机端同步机制进一步完善，支持状态保护、防误覆盖、删除记录保护与历史快照恢复。</li>
+                                <li><strong>水电总表升级：</strong>新增「水总表用量」「电总表用量」「备注」字段，移动端可正常读取并进行盈亏对比。</li>
+                                <li><strong>旧库无损兼容：</strong>自动检测并补齐缺失字段，历史「读数」数据自动迁移到「用量」字段。</li>
+                                <li><strong>盈亏对比优化：</strong>统一为「租户合计 − 总表金额」，正数为盈利、负数为亏损，电脑与手机口径一致。</li>
+                                <li><strong>财务明细增强：</strong>明细表新增「浏览」按钮，可直接打开收据详情；保留双击打开方式。</li>
+                                <li><strong>稳定性与安全加固：</strong>优化数据初始化与存储保护机制，提升运行稳定性与整体安全性。</li>
+                                <li><strong>升级体验优化：</strong>支持在线检测与更新，安装与升级流程更顺畅。</li>
+                            </ul>
+                        </div>
+
+                        <div class="text-center my-3">
+                            <a class="changelog-toggle-btn" onclick="toggleChangelogHistory('pc')" id="cl-toggle-pc">▼ 展开历史版本</a>
+                        </div>
+
+                        <div class="changelog-old-wrap" id="cl-old-pc">
+                            <div class="changelog-version-card">
+                                <div class="changelog-version-header">
+                                    <div class="changelog-version-title">v1.06.38</div>
+                                    <div class="changelog-version-date">2026-12-13</div>
+                                </div>
+                                <ul class="changelog-list">
+                                    <li><strong>在线更新功能上线：</strong>支持检查新版本、下载进度提示、取消下载、自动更新并重启。</li>
+                                    <li>备份与同步文件增加安全保护与完整性校验，支持异常拦截，防止误覆盖。</li>
+                                    <li>导入备份时保留本机授权状态与已删记录保护，避免掉授权或误恢复已删数据。</li>
+                                    <li>自动备份与手动备份/还原流程优化，操作记录更完整。</li>
+                                </ul>
+                            </div>
+
+                            <div class="changelog-version-card">
+                                <div class="changelog-version-header">
+                                    <div class="changelog-version-title">v1.06.30</div>
+                                    <div class="changelog-version-date">2026-12-13</div>
+                                </div>
+                                <ul class="changelog-list">
+                                    <li>水电局总表兼容升级：自动补齐用量字段并兼容旧数据。</li>
+                                    <li>优化备注保存逻辑：避免提示文字误写入账本。</li>
+                                    <li>修复数据初始化流程中的状态异常问题，提升启动可靠性。</li>
+                                    <li>完善发布与安装流程，降低部署与使用门槛。</li>
+                                </ul>
+                            </div>
+
+                            <div class="changelog-version-card">
+                                <div class="changelog-version-header">
+                                    <div class="changelog-version-title">v1.06.29</div>
+                                    <div class="changelog-version-date">2026-12-12</div>
+                                </div>
+                                <ul class="changelog-list">
+                                    <li>水电总表对比界面升级：展示水/电实际用量、总表金额、租户汇总、损耗率及金额差额。</li>
+                                    <li>租户明细表增加应付水费/应付电费自动计算与格式化显示。</li>
+                                    <li>移动端同步读取水电总表数据，完成盈亏对比联调。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 移动端更新记录 -->
+                <div class="changelog-panel" id="cl-panel-mobile" role="tabpanel" aria-labelledby="cl-tab-mobile">
+                    <div class="changelog-timeline">
+                        <div class="changelog-version-card current">
+                            <div class="changelog-version-header">
+                                <div class="changelog-version-title">
+                                    v1.3.8 / 1.2.9
+                                    <span class="changelog-current-badge">当前发布版</span>
+                                </div>
+                                <div class="changelog-version-date">移动端</div>
+                            </div>
+                            <ul class="changelog-list">
+                                <li><strong>新增【水电盈亏分析】页面：</strong>支持按月份对比“水电局总表支出”与“租客分表收入”，自动计算盈亏结余。</li>
+                                <li><strong>总表录入支持：</strong>新增手机端录入水电局总表数据（用量 + 金额）并支持保存。</li>
+                                <li><strong>新增【年度报表】导出：</strong>支持区分“已收流水”“已收押金”“水电总表支出”“净收入”。</li>
+                                <li><strong>报表顶部统计优化：</strong>本年已收、本年净收入、本年未收一目了然。</li>
+                                <li><strong>导出兼容性提升：</strong>修复部分历史账单在“全部月份导出”时可能报错的问题。</li>
+                                <li><strong>界面排版修复：</strong>优化水电盈亏页面按钮逻辑与输入框排版，修复文字重叠问题。</li>
+                                <li><strong>多端同步说明优化：</strong>采用更通用的多端同步说明，兼容坚果云、OneDrive、群晖等标准网盘服务。</li>
+                            </ul>
+                        </div>
+
+                        <div class="text-center my-3">
+                            <a class="changelog-toggle-btn" onclick="toggleChangelogHistory('mobile')" id="cl-toggle-mobile">▼ 展开历史版本</a>
+                        </div>
+
+                        <div class="changelog-old-wrap" id="cl-old-mobile">
+                            <div class="changelog-version-card">
+                                <div class="changelog-version-header">
+                                    <div class="changelog-version-title">v1.3.6 / 1.2.7</div>
+                                    <div class="changelog-version-date">移动端</div>
+                                </div>
+                                <ul class="changelog-list">
+                                    <li><strong>账单修改更完整：</strong>支持回填押金、水电读数、二次加压费、电力设备损耗费等完整字段。</li>
+                                    <li><strong>小票预览修复：</strong>修复修改未支付账单后，小票预览不显示押金的问题。</li>
+                                    <li><strong>防重复开单：</strong>修复抄表页重复开单拦截逻辑，已结清账单禁止再次修改。</li>
+                                    <li><strong>多人/多端防覆盖：</strong>优化保存时的多端录入状态提示，发现其他设备正在录入时及时提醒。</li>
+                                </ul>
+                            </div>
+
+                            <div class="changelog-version-card">
+                                <div class="changelog-version-header">
+                                    <div class="changelog-version-title">v1.3.4 / 1.2.5</div>
+                                    <div class="changelog-version-date">移动端</div>
+                                </div>
+                                <ul class="changelog-list">
+                                    <li><strong>空库防呆拦截：</strong>导入异常或空数据时自动阻止，防止误覆盖本地账本。</li>
+                                    <li><strong>同步文件保护：</strong>强化同步文件安全保护与损坏拦截，格式异常或损坏文件直接拒绝导入。</li>
+                                    <li><strong>同步状态恢复：</strong>优化异常断连或长时间空闲后的同步状态恢复，减少卡住情况。</li>
+                                    <li><strong>资源释放优化：</strong>修复新设备同步后的数据连接占用与残留清理，运行更稳定。</li>
+                                </ul>
+                            </div>
+
+                            <div class="changelog-version-card">
+                                <div class="changelog-version-header">
+                                    <div class="changelog-version-title">v1.3.2 / 1.2.3</div>
+                                    <div class="changelog-version-date">移动端</div>
+                                </div>
+                                <ul class="changelog-list">
+                                    <li><strong>双端字段对齐：</strong>新增二次加压费、电力设备损耗费字段，手机端与电脑端字段完全对齐。</li>
+                                    <li><strong>收据明细更齐全：</strong>支持小票展示押金、管理费、煤气费、卫生费、充电桩、二次加压费、电力设备损耗费等明细。</li>
+                                    <li><strong>高清收据分享：</strong>优化小票预览与导出图片功能，支持一键保存高清收据分享给租客。</li>
+                                    <li><strong>金额显示修复：</strong>修复账单列表和报表页部分金额显示格式异常的问题。</li>
+                                </ul>
+                            </div>
+
+                            <div class="changelog-version-card">
+                                <div class="changelog-version-header">
+                                    <div class="changelog-version-title">v1.3.0 / 1.2.0</div>
+                                    <div class="changelog-version-date">移动端</div>
+                                </div>
+                                <ul class="changelog-list">
+                                    <li><strong>Pro 专业版上线：</strong>支持多端同步、防冲突保护、历史快照恢复、无限房源、纯净无广告。</li>
+                                    <li><strong>自动备份：</strong>新增本地自动备份（保留最近 15 份）。</li>
+                                    <li><strong>表格导出：</strong>支持 Excel / CSV 账单明细导出。</li>
+                                    <li><strong>卡片式界面升级：</strong>优化抄表页与账单页整体界面，采用卡片式布局，操作更流畅。</li>
+                                    <li><strong>弹窗体验修复：</strong>修复首次启动免责声明重复弹窗问题。</li>
+                                </ul>
+                            </div>
+
+                            <div class="changelog-version-card">
+                                <div class="changelog-version-header">
+                                    <div class="changelog-version-title">v1.1.0</div>
+                                    <div class="changelog-version-date">移动端</div>
+                                </div>
+                                <ul class="changelog-list">
+                                    <li>新增租客档案管理、押金状态管理、未收账单提醒。</li>
+                                    <li>新增按月营收统计与年度趋势。</li>
+                                    <li>优化离线使用体验，本地账本数据完全可用。</li>
+                                </ul>
+                            </div>
+
+                            <div class="changelog-version-card">
+                                <div class="changelog-version-header">
+                                    <div class="changelog-version-title">v1.0.0</div>
+                                    <div class="changelog-version-date">移动端</div>
+                                </div>
+                                <ul class="changelog-list">
+                                    <li>首个正式版本发布：支持房源管理、抄表录入、账单生成、租客档案、基础报表。</li>
+                                    <li>本地数据存储，安全可靠。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div id="helpNoResult" class="text-center py-5 text-muted d-none">
                 <i class="bi bi-inbox fs-2 d-block mb-2"></i>
                 未找到匹配的帮助条目，请尝试其他关键词或点击「重置」。
@@ -425,6 +781,31 @@
         document.querySelectorAll('#helpCategoryTabs .help-tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
         document.querySelectorAll('#helpEditionTabs .edition-filter-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
         filterHelpAll();
+    }
+
+    function switchChangelogPlatform(platform) {
+        const isPc = platform === 'pc';
+        const pcTab = document.getElementById('cl-tab-pc');
+        const mobileTab = document.getElementById('cl-tab-mobile');
+        const pcPanel = document.getElementById('cl-panel-pc');
+        const mobilePanel = document.getElementById('cl-panel-mobile');
+
+        if (pcTab && mobileTab && pcPanel && mobilePanel) {
+            pcTab.classList.toggle('active', isPc);
+            mobileTab.classList.toggle('active', !isPc);
+            pcTab.setAttribute('aria-selected', isPc ? 'true' : 'false');
+            mobileTab.setAttribute('aria-selected', !isPc ? 'true' : 'false');
+            pcPanel.classList.toggle('active', isPc);
+            mobilePanel.classList.toggle('active', !isPc);
+        }
+    }
+
+    function toggleChangelogHistory(platform) {
+        const oldWrap = document.getElementById('cl-old-' + platform);
+        const btn = document.getElementById('cl-toggle-' + platform);
+        if (!oldWrap || !btn) return;
+        oldWrap.classList.toggle('show');
+        btn.innerHTML = oldWrap.classList.contains('show') ? '▲ 收起历史版本' : '▼ 展开历史版本';
     }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
