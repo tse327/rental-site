@@ -1,4 +1,4 @@
 版本号=1.07.02
 更新日期=2026-12-21 20:45
-下载地址=https://dl.anzu.net.cn/RentalSystem_v1.07.02.zip|https://gitee.com/kftse/rental-update/releases/download/Ver1.07.02/RentalSystem_v1.07.02.zip|https://00raw.githubusercontent.com/tse327/rental-site/main/RentalSystem_v1.07.02.zip
+下载地址=https://dl.anzu.net.cn/RentalSystem_v1.07.02.zip|https://gitee.com/kftse/rental-update/releases/download/Ver1.07.02/RentalSystem_v1.07.02.zip|https://raw.githubusercontent.com/tse327/rental-site/main/RentalSystem_v1.07.02.zip
 更新说明=Bug fixed & 美观优化
