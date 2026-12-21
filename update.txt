@@ -1,0 +1,4 @@
+版本号=1.07.01
+更新日期=2026-12-14 22：57
+下载地址=https://gitee.com/kftse/rental-update/releases/download/Ver1.07.01/RentalSystem_v1.07.01.zip
+更新说明=Bug fixed & 美观优化
