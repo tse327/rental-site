@@ -1,9 +1,6 @@
 {
-  "revoked_sync_codes": [
-    "0AB8E99C"
-  ],
-  "revoked_machine_codes": [
-    "5C8423E3_WORKSTATION-PC"
-  ],
-  "updated_at": "2026-12-23"
+"version": "1.0.1",
+  "updated_at": "2026-12-23 20:00:00",
+  "revoked_sync_codes": ["0AB8E99C"],
+  "revoked_machine_codes": ["5C8423E3_WORKSTATION-PC"]
 }
