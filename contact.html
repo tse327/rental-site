@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>联系我们 - 房租水电抄表系统</title>
   <style>
-    /* 页面基础样式 */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -238,7 +237,6 @@
 </head>
 <body>
 
-  <!-- 顶部导航 -->
   <header>
     <div class="nav-container">
       <div class="logo">房租水电抄表系统</div>
@@ -255,11 +253,9 @@
     </div>
   </header>
 
-  <!-- 主体内容 -->
   <main>
     <h1>联系我们</h1>
     <div class="contact-cards">
-      <!-- 点击直接弹出仿必应反馈框 -->
       <button type="button" class="contact-btn primary" onclick="openFeedbackModal()">
         📝 在线提交反馈 / 咨询（直接发送）
       </button>
@@ -280,19 +276,17 @@
     </div>
   </main>
 
-  <!-- 页脚 -->
   <footer>
     <p>免责声明：网站及教程中提及的“坚果云”仅用于第三方同步功能测试与操作演示，并非官方合作方或关联方，相关商标归原权利人所有。如无意中侵犯您的版权，请通知我们（邮箱：hui7up@msn.com / 微信：HXL20130101），我们将第一时间配合删除。</p>
     <p>© 2026 房租水电抄表系统 · 保留所有权利</p>
   </footer>
 
-  <!-- ================= 仿必应底部抽屉反馈弹窗 ================= -->
+  <!-- 仿必应底部抽屉反馈弹窗 -->
   <div id="fb-overlay" class="fb-overlay" onclick="closeFeedbackModal()">
     <div class="fb-sheet" onclick="event.stopPropagation()">
       <div class="fb-handle"></div>
       <h2 class="fb-title">有关房租水电抄表系统的反馈</h2>
 
-      <!-- 分类标签 -->
       <div class="fb-tags">
         <button type="button" class="fb-tag active" data-val="建议" onclick="selectTag(this)">✓ 建议</button>
         <button type="button" class="fb-tag" data-val="喜欢" onclick="selectTag(this)">喜欢</button>
@@ -300,11 +294,9 @@
       </div>
 
       <form id="fb-form" onsubmit="submitFeedback(event)">
-        <!-- 必填反馈内容 -->
         <label class="fb-label" for="fb-content">输入反馈 <span>(必填)</span></label>
         <textarea id="fb-content" class="fb-textarea" required placeholder="请包含详细信息，例如遇到的问题、功能建议或换机需求。"></textarea>
 
-        <!-- 模拟图一：提供截图选项 -->
         <label class="fb-check-row">
           <input type="checkbox" id="fb-has-img" checked onchange="toggleImageUpload()">
           <span>提供截图</span>
@@ -316,7 +308,6 @@
           </button>
         </div>
 
-        <!-- 模拟图一：希望收到回复选项 -->
         <label class="fb-check-row">
           <input type="checkbox" id="fb-need-reply" onchange="toggleReplyInput()">
           <span>希望收到对于我的反馈的回复</span>
@@ -327,7 +318,6 @@
           <input type="text" id="fb-contact" class="fb-input" placeholder="请输入您的微信号或电子邮箱">
         </div>
 
-        <!-- 底部双按钮 -->
         <div class="fb-actions">
           <button type="submit" id="fb-submit-btn" class="fb-btn-submit">发送</button>
           <button type="button" class="fb-btn-cancel" onclick="closeFeedbackModal()">取消</button>
@@ -339,7 +329,6 @@
   <script>
     let selectedCategory = '建议';
 
-    // 复制微信号
     function copyWechat() {
       navigator.clipboard.writeText('HXL20130101').then(() => {
         alert('微信号 HXL20130101 已复制到剪贴板！');
@@ -348,45 +337,30 @@
       });
     }
 
-    // 打开/关闭弹窗
+    function openFeedbackModal() {
+      document.getElementById('fb-overlay').style.display = 'flex';
+    }
 
-      function openFeedbackModal() {
-document.getElementById('fb-overlay').style.display = 'flex';
-}
-function closeFeedbackModal() {
-document.getElementById('fb-overlay').style.display = 'none';
-}
-// 切换胶囊标签
-function selectTag(btn) {
-document.querySelectorAll('.fb-tag').forEach(el => {
-el.classList.remove('active');
-el.textContent = el.dataset.val;
-});
-btn.classList.add('active');
-selectedCategory = btn.dataset.val;
-btn.textContent = '✓ ' + selectedCategory;
-}
-// 切换截图上传显示
-function toggleImageUpload() {
-const checked = document.getElementById('fb-has-img').checked;
-document.getElementById('fb-img-box').style.display = checked ? 'block' : 'none';
+    function closeFeedbackModal() {
+      document.getElementById('fb-overlay').style.display = 'none';
+    }
+
+    function selectTag(btn) {
+      document.querySelectorAll('.fb-tag').forEach(el => {'none';
 if (!checked) {
 document.getElementById('fb-file').value = '';
 document.getElementById('fb-file-label').textContent = '选择相关截图文件';
 }
 }
-// 显示已选截图文件名
 function handleFileSelect(input) {
 if (input.files && input.files[0]) {
 document.getElementById('fb-file-label').textContent = '已选择：' + input.files[0].name;
 }
 }
-// 切换联系方式输入框
 function toggleReplyInput() {
 const checked = document.getElementById('fb-need-reply').checked;
 document.getElementById('fb-reply-box').style.display = checked ? 'block' : 'none';
 }
-// 提交表单到邮箱（使用 FormSubmit 免注册接口，首次提交需去邮箱点一次确认激活）
 async function submitFeedback(e) {
 e.preventDefault();
 const btn = document.getElementById('fb-submit-btn');
@@ -396,7 +370,7 @@ const fileInput = document.getElementById('fb-file');
 btn.disabled = true;
 btn.textContent = '发送中...';
 const formData = new FormData();
-formData.append('_subject', 【房租水电系统反馈】${selectedCategory});
+formData.append('_subject', '【房租水电系统反馈】' + selectedCategory);
 formData.append('_captcha', 'false');
 formData.append('反馈类型', selectedCategory);
 formData.append('反馈内容', content);
@@ -405,9 +379,9 @@ if (document.getElementById('fb-has-img').checked && fileInput.files[0]) {
 formData.append('attachment', fileInput.files[0]);
 }
 try {
-// 直接发送到你的邮箱 hui7up@msn.com
 const response = await fetch('formsubmit.co', {
 method: 'POST',
+headers: { 'Accept': 'application/json' },
 body: formData
 });
 if (response.ok) {
@@ -417,10 +391,10 @@ document.getElementById('fb-file-label').textContent = '选择相关截图文件
 toggleReplyInput();
 closeFeedbackModal();
 } else {
-alert('发送失败，请稍后重试或直接添加微信 HXL20130101 联系。');
+alert('发送失败，请检查是否已去邮箱激活或稍后重试。');
 }
 } catch (error) {
-alert('网络异常，请检查网络后再试。');
+alert('网络异常，请检查网络后再试（注意：部分浏览器直接双击本地 HTML 文件测试跨域请求可能会被拦截，部署到网站域名后即可正常发送）。');
 } finally {
 btn.disabled = false;
 btn.textContent = '发送';
