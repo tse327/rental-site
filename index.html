@@ -18,16 +18,32 @@
     <link rel="stylesheet" href="assets/style.css" />
     <style>
         .park-edition-card {
-            padding-top: 24px !important;
+            padding: 28px 20px 24px !important;
         }
         .park-edition-badge {
             display: inline-block;
             margin-top: 4px;
             margin-bottom: 12px;
-            padding: 6px 12px;
-            font-size: 0.85rem;
+            padding: 6px 14px;
+            font-size: 0.9rem;
             font-weight: 600;
             border-radius: 999px;
+        }
+        .footer-contact-btns .btn {
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .footer-email-btn {
+            background: #ffffff;
+            color: #495057;
+            border: 1px solid #ced4da;
+        }
+        .footer-email-btn:hover {
+            background: #f8f9fa;
+            color: #212529;
         }
     </style>
 </head>
@@ -105,8 +121,8 @@
                         <div class="feature-icon"><i class="bi bi-phone"></i></div>
                         <h5 class="fw-bold">多端支持</h5>
                         <p class="text-muted small mb-0">
-                            Windows 桌面端、Web 网页端已上线，MAUI 移动端
-                            <span class="badge bg-secondary-subtle text-secondary">已上线</span>。
+                            Windows 桌面端、Web 网页端及 MAUI 移动端均
+                            <span class="badge bg-success-subtle text-success">已上线</span>。
                         </p>
                     </div>
                 </div>
@@ -172,8 +188,14 @@
         <div class="row align-items-center">
             <div class="col-md-7 mb-4 mb-md-0" style="text-align:right;">
                 <h5 class="fw-bold mb-3">安租 · 房租水电抄表管理系统</h5>
-                <a href="mailto:hui7up@msn.com" title="点击发送邮件" style="text-decoration: none; font-size: 1.8rem; display: inline-block; margin-right: 15px;">📧</a>
-                <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" title="点击复制微信号" style="text-decoration: none; font-size: 1.8rem; display: inline-block; cursor: pointer;">💬</a>
+                <div class="footer-contact-btns d-inline-flex flex-wrap justify-content-end gap-2">
+                    <a href="mailto:hui7up@msn.com" class="btn footer-email-btn">
+                        <i class="bi bi-envelope me-1"></i> 发送 Email
+                    </a>
+                    <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" class="btn btn-success">
+                        <i class="bi bi-wechat me-1"></i> 复制微信号联系我们
+                    </a>
+                </div>
             </div>
             <div class="col-md-5" style="text-align:right;">
                 <div style="display:inline-block; text-align:left;">
