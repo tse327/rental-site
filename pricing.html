@@ -7,11 +7,11 @@
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zu96h7m8y5");
-</script>
+  </script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>安租 — 官方版本与价目表</title>
+  <title>安租 · 房租水电管理系统 — 官方版本与价目表</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
   <style>
@@ -39,7 +39,7 @@
       background-color: var(--bg);
       color: var(--text-main);
       line-height: 1.6;
-      padding: 80px 16px 72px;
+      padding-top: 80px;
     }
 
     /* 顶部导航栏 */
@@ -129,10 +129,10 @@
       padding: 4px 14px; border-radius: 999px; white-space: nowrap;
     }
     .price-card.featured .card-ribbon { background: var(--accent); }
-    
+
     .plan-name { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
     .plan-desc { font-size: 13.5px; color: var(--text-sub); min-height: 42px; margin-bottom: 18px; }
-    
+
     .price-box {
       padding: 14px 0 18px; border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border); margin-bottom: 20px;
@@ -172,7 +172,39 @@
     .addon-item h4 { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; }
     .addon-item p { font-size: 13px; color: var(--text-sub); }
 
-    .footnote { text-align: center; font-size: 12.5px; color: var(--text-sub); }
+    .footnote { text-align: center; font-size: 12.5px; color: var(--text-sub); margin-bottom: 56px; }
+
+    /* 统一页尾 */
+    footer {
+      background: #1E3650;
+      color: #ffffff;
+      padding: 40px 16px 32px;
+    }
+    .footer-contact-btns .btn {
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .footer-email-btn {
+      background: #eaf4fb;
+      color: #16324f;
+      border: 1px solid #d6e8f7;
+    }
+    .footer-email-btn:hover {
+      background: #ffffff;
+      color: #0f253b;
+    }
+    .footer-wechat-btn {
+      background: rgba(99, 179, 237, 0.16);
+      color: #e6f4ff;
+      border: 1px solid rgba(130, 204, 255, 0.65);
+    }
+    .footer-wechat-btn:hover {
+      background: rgba(99, 179, 237, 0.28);
+      color: #ffffff;
+    }
 
     /* 手机自适应 */
     @media (max-width: 900px) {
@@ -186,7 +218,7 @@
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top site-navbar">
     <div class="container">
       <a class="navbar-brand fw-bold" href="index.html">
-        <i class="bi bi-house-door-fill"></i> 安租 - 房租水电管理系统
+        <i class="bi bi-house-door-fill"></i> 安租 · 房租水电管理系统
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="切换导航">
         <span class="navbar-toggler-icon"></span>
@@ -243,9 +275,26 @@
 
     <p class="footnote" style="color: #dc2626; background-color: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 14px 18px; font-size: 15px; font-weight: 600; line-height: 1.7; text-align: left;">
       * 支持正式授权开通与售后技术支持；注意！具体活动档期与价格以购买平台为准
-</p>
-
+    </p>
   </div>
+
+  <footer>
+    <div class="container text-center">
+      <h5 class="fw-bold mb-3">安租 · 房租水电管理系统</h5>
+      <div class="footer-contact-btns d-inline-flex flex-wrap justify-content-center gap-3">
+        <a href="mailto:hui7up@msn.com" class="btn footer-email-btn">
+          <i class="bi bi-envelope me-1"></i> 发送 Email
+        </a>
+        <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" class="btn footer-wechat-btn">
+          <i class="bi bi-wechat me-1"></i> 复制微信号联系我们
+        </a>
+      </div>
+      <hr style="border-color: rgba(255,255,255,0.15); margin-top: 26px;" />
+      <p class="text-center text-white-50 small mb-0">
+        © 2026 安租 · 房租水电抄表系统 · 保留所有权利
+      </p>
+    </div>
+  </footer>
 
   <script>
     const PRICING_DATA = {
@@ -285,7 +334,7 @@
               { ok: true,  text: "1 台安卓手机永久使用" },
               { ok: true,  text: "支持抄表、记账、收据管理" },
               { ok: false, text: "不含电脑端与跨端云同步" },
-              { ok: false, text: "无限制房源" }
+              { ok: false, text: "暂不提供安装包下载（版权审核中）" }
             ],
             cta: "选择手机版",
             link: "#buy-mobile",
@@ -328,7 +377,7 @@
             features: [
               { ok: true, text: "支持多人、多设备同时在线协同" },
               { ok: true, text: "多端修改冲突智能合并" },
-              { ok: true, text: "无限房源，支持打印与导出 PDF(电脑端" },
+              { ok: true, text: "无限房源，支持打印与导出 PDF（电脑端）" },
               { ok: true, text: "一次买断，终身免费使用" }
             ],
             cta: "选择全家桶版",
@@ -457,7 +506,6 @@
 
     const tabBtns = document.querySelectorAll(".tab-btn");
     const tierSelect = document.getElementById("tierSelect");
-    const promoBanner = document.getElementById("promoBanner");
     const promoText = document.getElementById("promoText");
     const promoTag = document.getElementById("promoTag");
     const pricingGrid = document.getElementById("pricingGrid");
@@ -488,7 +536,6 @@
           </li>
         `).join("");
 
-        // 支持外部淘宝链接跳转
         const finalLink = card.tbUrl ? card.tbUrl : card.link;
         const targetAttr = card.tbUrl ? 'target="_blank"' : '';
 
@@ -535,6 +582,7 @@
 
     render();
   </script>
+  <script src="assets/app.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
