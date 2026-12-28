@@ -1,78 +1,148 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>联系我们 - 房租水电抄表系统</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
-    <link rel="stylesheet" href="assets/style.css" />
-</head>
-<body>
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-house-door-fill"></i> 房租水电抄表系统</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
-        <div class="collapse navbar-collapse justify-content-end" id="navMenu">
-            <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="features.html">功能对比</a></li><li class="nav-item"><a class="nav-link" href="pricing.html">价格与售后</a></li><li class="nav-item"><a class="nav-link" href="help.html">帮助中心</a></li><li class="nav-item"><a class="nav-link" href="download.html">软件下载</a></li><li class="nav-item"><a class="nav-link active" href="contact.html">联系我们</a></li>
-            </ul>
-        </div>
+<!-- 1. 触发按钮（可替换你原有的“发送邮件给我们”按钮） -->
+<button onclick="openFeedbackModal()" style="padding: 10px 20px; background: #164e87; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 16px;">
+  📝 在线提交反馈 / 咨询
+</button>
+
+<!-- 2. 仿必应风格底部抽屉弹窗 -->
+<div id="fb-overlay" class="fb-overlay" onclick="closeFeedbackModal(event)">
+  <div class="fb-sheet" onclick="event.stopPropagation()">
+    <!-- 顶部小横条 -->
+    <div class="fb-handle"></div>
+    <h3 class="fb-title">意见与咨询反馈</h3>
+
+    <!-- 类型选择胶囊按钮 -->
+    <div class="fb-tags">
+      <button type="button" class="fb-tag active" data-val="建议" onclick="selectTag(this)">✓ 建议</button>
+      <button type="button" class="fb-tag" data-val="售前咨询" onclick="selectTag(this)">售前咨询</button>
+      <button type="button" class="fb-tag" data-val="问题/换机" onclick="selectTag(this)">问题/换机</button>
     </div>
-</nav>
-<div id="page-contact" class="page-section">
-    <div class="container py-5">
-        <h2 class="section-title">联系我们</h2>
-        <div class="row justify-content-center">
-            <div class="col-md-6 text-center">
-                <div class="card p-5 shadow-sm border-0">
-                    <p class="mb-4">
-                        <a href="mailto:hui7up@msn.com" style="text-decoration: none; color: #2980B9; font-size: 1.2rem;">
-                            📧 发送邮件给我们
-                        </a>
-                    </p>
-                    <p class="mb-4">
-                        <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" style="text-decoration: none; color: #27AE60; font-size: 1.2rem; cursor: pointer;">
-                            💬 微信：HXL20130101（点击复制）
-                        </a>
-                    </p>
-                    <p class="text-muted small mb-0">
-                        版权反馈 / 售前咨询 / 换机服务请通过以上方式联系我们
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
+
+    <form id="fb-form" onsubmit="submitFeedback(event)">
+      <!-- 必填输入框 -->
+      <label class="fb-label">输入反馈 <span>(必填)</span></label>
+      <textarea id="fb-content" class="fb-textarea" required placeholder="请包含详细信息，例如遇到的问题或换机需求。"></textarea>
+
+      <!-- 勾选框：是否需要回复 -->
+      <label class="fb-checkbox">
+        <input type="checkbox" id="fb-need-reply" onchange="toggleContactInput()">
+        <span>希望收到对于我的反馈的回复</span>
+      </label>
+
+      <!-- 勾选后展开联系方式输入框 -->
+      <div id="fb-contact-box" style="display: none; margin-top: 8px;">
+        <input type="text" id="fb-contact" class="fb-input" placeholder="请留下您的微信号或邮箱，方便我们联系您">
+      </div>
+
+      <!-- 底部双按钮 -->
+      <div class="fb-actions">
+        <button type="submit" id="fb-submit-btn" class="fb-btn-primary">发送</button>
+        <button type="button" class="fb-btn-secondary" onclick="closeFeedbackModal()">取消</button>
+      </div>
+    </form>
+  </div>
 </div>
 
+<!-- 3. 样式表 -->
+<style>
+  .fb-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45);
+    z-index: 9999; justify-content: center; align-items: flex-end;
+  }
+  .fb-sheet {
+    background: #fff; width: 100%; max-width: 540px; border-radius: 16px 16px 0 0;
+    padding: 12px 20px 24px; box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    animation: slideUp 0.25s ease-out;
+  }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .fb-handle { width: 36px; height: 4px; background: #d1d5db; border-radius: 2px; margin: 0 auto 14px; }
+  .fb-title { margin: 0 0 14px; font-size: 20px; font-weight: 600; color: #111; }
+  .fb-tags { display: flex; gap: 10px; margin-bottom: 18px; }
+  .fb-tag {
+    padding: 6px 16px; border-radius: 20px; border: none; background: #eef1f6;
+    color: #333; font-size: 14px; cursor: pointer; transition: 0.2s;
+  }
+  .fb-tag.active { background: #dbe7f8; color: #0f4c81; font-weight: 600; }
+  .fb-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #222; }
+  .fb-label span { color: #d93025; font-weight: normal; }
+  .fb-textarea, .fb-input {
+    width: 100%; box-sizing: border-box; border: 1px solid #ccc; border-radius: 8px;
+    padding: 10px 12px; font-size: 14px; outline: none; font-family: inherit;
+  }
+  .fb-textarea { height: 100px; resize: vertical; margin-bottom: 14px; }
+  .fb-textarea:focus, .fb-input:focus { border-color: #164e87; }
+  .fb-checkbox { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #333; cursor: pointer; }
+  .fb-checkbox input { width: 16px; height: 16px; accent-color: #164e87; }
+  .fb-actions { display: flex; gap: 12px; margin-top: 20px; }
+  .fb-actions button { flex: 1; padding: 11px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .fb-btn-primary { background: #164e87; color: #fff; border: none; }
+  .fb-btn-primary:disabled { background: #8faac7; }
+  .fb-btn-secondary { background: #fff; color: #333; border: 1px solid #d1d5db; }
+</style>
 
-<footer>
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-md-7 mb-4 mb-md-0" style="text-align:right;">
-                <h5 class="fw-bold mb-3">房租水电抄表管理系统</h5>
-                <a href="mailto:hui7up@msn.com" title="点击发送邮件" style="text-decoration: none; font-size: 1.8rem; display: inline-block; margin-right: 15px;">📧</a>
-                <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" title="点击复制微信号" style="text-decoration: none; font-size: 1.8rem; display: inline-block; cursor: pointer;">💬</a>
-            </div>
-            <div class="col-md-5" style="text-align:right;">
-                <div style="display:inline-block; text-align:left;">
-                    <p class="mb-2 text-white-50 small">扫码加微信</p>
-                    <img src="qr.png" alt="微信二维码" style="width: 120px; height: 120px; background: #fff; border-radius: 8px; padding: 4px; object-fit: cover;">
-                </div>
-            </div>
-        </div>
-        <hr style="border-color: rgba(255,255,255,0.15); margin-top: 26px;" />
-        <p class="text-center text-white-50 small mb-2" style="line-height: 1.6;">
-            免责声明：网站及教程中提及的“坚果云”仅用于第三方同步功能测试与操作演示，并非官方合作方或关联方，相关商标归原权利人所有。如无意中侵犯您的版权，请通知我们（邮箱：hui7up@msn.com / 微信：HXL20130101），我们将第一时间配合删除。
-        </p>
-        <p class="text-center text-white-50 small mb-0">
-            © 2026 房租水电抄表系统 · 保留所有权利
-        </p>
-    </div>
-</footer>
+<!-- 4. 交互与发送逻辑 -->
+<script>
+  let selectedCategory = '建议';
 
-</footer>
-<script src="assets/app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+  function openFeedbackModal() {
+    document.getElementById('fb-overlay').style.display = 'flex';
+  }
+
+  function closeFeedbackModal() {
+    document.getElementById('fb-overlay').style.display = 'none';
+  }
+
+  function selectTag(btn) {
+    document.querySelectorAll('.fb-tag').forEach(el => {
+      el.classList.remove('active');
+      el.textContent = el.dataset.val;
+    });
+    btn.classList.add('active');
+    selectedCategory = btn.dataset.val;
+    btn.textContent = '✓ ' + selectedCategory;
+  }
+
+  function toggleContactInput() {
+    const checked = document.getElementById('fb-need-reply').checked;
+    document.getElementById('fb-contact-box').style.display = checked ? 'block' : 'none';
+  }
+
+  async function submitFeedback(e) {
+    e.preventDefault();
+    const btn = document.getElementById('fb-submit-btn');
+    const content = document.getElementById('fb-content').value;
+    const contact = document.getElementById('fb-contact').value;
+
+    btn.disabled = true;
+    btn.textContent = '发送中...';
+
+    try {
+      // 替换为你申请的 Web3Forms Access Key
+      const response = await fetch('https://web3forms.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: '你的_WEB3FORMS_ACCESS_KEY', 
+          subject: `【房租水电系统反馈】${selectedCategory}`,
+          类型: selectedCategory,
+          反馈内容: content,
+          联系方式: contact || '用户未留联系方式'
+        })
+      });
+
+      if (response.ok) {
+        alert('发送成功！感谢您的反馈。');
+        document.getElementById('fb-form').reset();
+        toggleContactInput();
+        closeFeedbackModal();
+      } else {
+        alert('发送失败，请稍后重试或直接添加微信联系。');
+      }
+    } catch (err) {
+      alert('网络异常，请检查网络后再试。');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '发送';
+    }
+  }
+</script>
