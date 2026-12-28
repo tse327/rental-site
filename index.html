@@ -161,7 +161,6 @@
             </div>
         </div>
     </section>
-
     <section class="py-5 bg-light">
         <div class="container">
             <h2 class="section-title">产品演进与规划</h2>
@@ -182,18 +181,44 @@
         </div>
     </section>
 </div>
+    <style>
+    .footer-contact-btns .btn {
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+    .footer-email-btn {
+        background: #ffffff;
+        color: #1e3650;
+        border: 1px solid #ffffff;
+    }
+    .footer-email-btn:hover {
+        background: #e9f2fb;
+        color: #16293e;
+    }
+    .footer-wechat-btn {
+        background: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .footer-wechat-btn:hover {
+        background: rgba(255, 255, 255, 0.24);
+        color: #ffffff;
+    }
+</style>
 <footer>
     <div class="container text-center">
         <h5 class="fw-bold mb-3">安租 · 房租水电抄表管理系统</h5>
-        <div class="footer-contact-btns d-inline-flex flex-wrap justify-content-center gap-2 mb-4">
+        <div class="footer-contact-btns d-inline-flex flex-wrap justify-content-center gap-2">
             <a href="mailto:hui7up@msn.com" class="btn footer-email-btn">
                 <i class="bi bi-envelope me-1"></i> 发送 Email
             </a>
-            <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" class="btn btn-success">
+            <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" class="btn footer-wechat-btn">
                 <i class="bi bi-wechat me-1"></i> 复制微信号联系我们
             </a>
         </div>
-        
         <hr style="border-color: rgba(255,255,255,0.15); margin-top: 26px;" />
         <p class="text-center text-white-50 small mb-0">
             © 2026 安租 · 房租水电抄表系统 · 保留所有权利
