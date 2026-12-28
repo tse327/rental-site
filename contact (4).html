@@ -1,0 +1,439 @@
+y<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系我们 - 安租 · 房租水电抄表系统</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #111;
+      background-color: #f8fafc;
+      line-height: 1.5;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ================= 顶部导航 ================= */
+    header {
+      background: #173753;
+      color: #ffffff;
+      position: relative;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      letter-spacing: 0.3px;
+    }
+    .menu-toggle {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      width: 40px;
+      height: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: #ffffff;
+      border-radius: 1px;
+    }
+    nav ul {
+      display: none;
+      list-style: none;
+      flex-direction: column;
+      background: #122c44;
+      padding: 8px 20px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    nav ul.show {
+      display: flex;
+    }
+    nav ul li a {
+      display: block;
+      padding: 10px 0;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    nav ul li:last-child a {
+      border-bottom: none;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #ffffff;
+      font-weight: 600;
+    }
+    @media (min-width: 768px) {
+      .menu-toggle { display: none; }
+      header { display: flex; justify-content: center; }
+      .nav-container { width: 100%; }
+      nav { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); }
+      nav ul {
+        display: flex !important;
+        flex-direction: row;
+        background: transparent;
+        border: none;
+        padding: 0;
+        gap: 22px;
+      }
+      nav ul li a {
+        padding: 4px 0;
+        border: none;
+        font-size: 14px;
+      }
+    }
+
+    /* 主体内容 */
+    main {
+      max-width: 760px;
+      margin: 36px auto;
+      padding: 36px 24px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      text-align: center;
+    }
+    h1 { font-size: 24px; color: #0f172a; margin-bottom: 24px; }
+    .contact-cards { display: flex; flex-direction: column; gap: 14px; max-width: 400px; margin: 0 auto 22px; }
+    .contact-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #1e293b; transition: 0.15s; }
+    .contact-btn:hover { background: #f8fafc; }
+    .contact-btn.primary { background: #0a4275; color: #fff; border-color: #0a4275; }
+    .contact-btn.primary:hover { background: #08355e; }
+    .sub-tip { font-size: 13px; color: #64748b; }
+
+    footer {
+      max-width: 1000px;
+      margin: 28px auto;
+      padding: 0 24px;
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    /* ================= 1:1 仿必应反馈弹窗样式 ================= */
+    .bing-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 9999;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .bing-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 20px 20px 0 0;
+      padding: 10px 20px 24px;
+      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.18);
+      text-align: left;
+      animation: sheetUp 0.22s ease-out;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    @media (min-width: 640px) {
+      .bing-overlay { align-items: center; }
+      .bing-sheet { border-radius: 18px; }
+    }
+    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+    .bing-handle { width: 32px; height: 4px; background: #d1d5db; border-radius: 2px; margin: 0 auto 18px; }
+    .bing-title { font-size: 22px; font-weight: 700; color: #111111; margin-bottom: 18px; letter-spacing: -0.3px; }
+    .bing-tags { display: flex; gap: 10px; margin-bottom: 24px; }
+    .bing-tag {
+      padding: 8px 18px; border-radius: 999px; border: none; background: #eef1f6;
+      color: #1f2328; font-size: 15px; font-weight: 500; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .bing-tag.active { background: #e5ebf3; color: #111111; font-weight: 600; }
+
+    .bing-label { display: block; font-size: 15px; font-weight: 600; color: #111111; margin-bottom: 10px; }
+    .bing-label span { color: #c92a2a; font-weight: 400; }
+
+    .bing-textarea {
+      width: 100%; height: 112px; border: 1px solid #d0d7de; border-radius: 8px;
+      padding: 12px; font-size: 15px; color: #111; font-family: inherit;
+      resize: vertical; outline: none; margin-bottom: 20px; line-height: 1.5;
+    }
+    .bing-textarea::placeholder { color: #767676; }
+    .bing-textarea:focus { border-color: #0a4275; }
+
+    .bing-check-label { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #111111; cursor: pointer; user-select: none; }
+    .bing-checkbox {
+      appearance: none; -webkit-appearance: none; width: 18px; height: 18px;
+      border: 1.5px solid #9ca3af; border-radius: 4px; background: #fff;
+      cursor: pointer; position: relative; flex-shrink: 0;
+    }
+    .bing-checkbox:checked { background: #111111; border-color: #111111; }
+    .bing-checkbox:checked::after {
+      content: ""; position: absolute; left: 5px; top: 1.5px; width: 4px; height: 9px;
+      border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+    }
+
+    .bing-shot-btn {
+      width: 100%; margin-top: 12px; margin-bottom: 20px; padding: 11px 16px;
+      background: #ffffff; border: 1px solid #8c959f; border-radius: 6px;
+      font-size: 15px; font-weight: 500; color: #111111;
+      display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+    }
+
+    .bing-reply-desc { font-size: 14px; color: #4b5563; margin: 6px 0 12px 28px; line-height: 1.5; }
+    .bing-reply-desc a { color: #0a4275; text-decoration: underline; }
+    .bing-contact-input {
+      width: calc(100% - 28px); margin-left: 28px; margin-bottom: 14px;
+      padding: 9px 12px; border: 1px solid #d0d7de; border-radius: 6px; font-size: 14px; outline: none;
+    }
+
+    .bing-legal { font-size: 14px; color: #111111; margin: 14px 0 22px; }
+    .bing-legal a { color: #0a4275; text-decoration: underline; }
+
+    .bing-actions { display: flex; gap: 12px; }
+    .bing-btn-send { flex: 1; padding: 12px; background: #083d6e; color: #ffffff; border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; }
+    .bing-btn-send:disabled { background: #8da6bd; }
+    .bing-btn-cancel { flex: 1; padding: 12px; background: #ffffff; color: #111111; border: 1px solid #8c959f; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <!-- 深蓝顶部导航 -->
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+        </svg>
+        <span>安租 · 房租水电抄表系统</span>
+      </a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开导航菜单">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <nav>
+      <ul id="navMenu">
+        <li><a href="/">首页</a></li>
+        <li><a href="/compare">功能对比</a></li>
+        <li><a href="/pricing">价格与售后</a></li>
+        <li><a href="/help">帮助中心</a></li>
+        <li><a href="/download">软件下载</a></li>
+        <li><a href="/contact" class="active">联系我们</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 精简主体内容 -->
+  <main>
+    <h1>联系我们</h1>
+    <div class="contact-cards">
+      <button type="button" class="contact-btn primary" id="openBtn">
+        📝 在线提交反馈 / 咨询（直接发送）
+      </button>
+      <a href="mailto:470515235@qq.com" class="contact-btn">
+        📧 发送邮件给我们（470515235@qq.com）
+      </a>
+      <button type="button" class="contact-btn" id="copyBtn">
+        💬 微信：HXL20130101（点击复制）
+      </button>
+    </div>
+
+    <p class="sub-tip">版权反馈 / 售前咨询 / 换机服务请通过以上方式联系我们</p>
+  </main>
+
+  <footer>
+    <p>© 2026 安租 · 房租水电抄表系统 · 保留所有权利</p>
+  </footer>
+
+  <!-- 1:1 仿必应反馈弹窗 -->
+  <div id="bingOverlay" class="bing-overlay">
+    <div class="bing-sheet" id="bingSheet">
+      <div class="bing-handle"></div>
+      <div class="bing-title">有关安租 · 房租水电抄表系统的反馈</div>
+
+      <div class="bing-tags">
+        <button type="button" class="bing-tag active" data-val="建议">✓ 建议</button>
+        <button type="button" class="bing-tag" data-val="喜欢">喜欢</button>
+        <button type="button" class="bing-tag" data-val="不喜欢">不喜欢</button>
+      </div>
+
+      <form id="feedbackForm">
+        <label class="bing-label" for="fbContent">输入反馈 <span>(必填)</span></label>
+        <textarea id="fbContent" class="bing-textarea" required placeholder="请包含详细信息，例如软件问题、功能建议或换机需求。请勿在公开反馈中包含敏感密码信息。"></textarea>
+
+        <label class="bing-check-label">
+          <input type="checkbox" id="chkShot" class="bing-checkbox" checked>
+          <span>提供截图</span>
+        </label>
+        <div id="shotBox">
+          <input type="file" id="fileInput" accept="image/*" style="display: none;">
+          <button type="button" class="bing-shot-btn" id="selectShotBtn">
+            🖼️ <span id="shotBtnText">选择相关截图</span>
+          </button>
+        </div>
+
+        <label class="bing-check-label">
+          <input type="checkbox" id="chkReply" class="bing-checkbox">
+          <span>希望收到对于我的反馈的回复</span>
+        </label>
+        <p class="bing-reply-desc">
+          同意收到我们的回复，即表示你同意接收房租水电抄表系统发送的有关你的反馈的回复消息。
+          <a href="javascript:void(0)" onclick="alert('我们仅会使用您留下的联系方式回复本次反馈，绝不用于其他商业用途。')">隐私声明</a>
+        </p>
+
+        <div id="replyInputBox" style="display: none;">
+          <input type="text" id="fbContact" class="bing-contact-input" placeholder="请输入您的微信号或电子邮箱">
+        </div>
+
+        <p class="bing-legal">
+          有版权或售后问题？<a href="mailto:470515235@qq.com">联系官方邮箱处理</a>
+        </p>
+
+        <div class="bing-actions">
+          <button type="submit" id="sendBtn" class="bing-btn-send">发送</button>
+          <button type="button" id="cancelBtn" class="bing-btn-cancel">取消</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var selectedTag = '建议';
+      var menuToggle = document.getElementById('menuToggle');
+      var navMenu = document.getElementById('navMenu');
+      var overlay = document.getElementById('bingOverlay');
+      var openBtn = document.getElementById('openBtn');
+      var cancelBtn = document.getElementById('cancelBtn');
+      var copyBtn = document.getElementById('copyBtn');
+      var chkShot = document.getElementById('chkShot');
+      var shotBox = document.getElementById('shotBox');
+      var selectShotBtn = document.getElementById('selectShotBtn');
+      var fileInput = document.getElementById('fileInput');
+      var shotBtnText = document.getElementById('shotBtnText');
+      var chkReply = document.getElementById('chkReply');
+      var replyInputBox = document.getElementById('replyInputBox');
+      var form = document.getElementById('feedbackForm');
+      var sendBtn = document.getElementById('sendBtn');
+
+      menuToggle.addEventListener('click', function () {
+        navMenu.classList.toggle('show');
+      });
+
+      openBtn.addEventListener('click', function () { overlay.style.display = 'flex'; });
+      cancelBtn.addEventListener('click', function () { overlay.style.display = 'none'; });
+      overlay.addEventListener('click', function (e) { if (e.target === overlay) overlay.style.display = 'none'; });
+
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText('HXL20130101').then(function () {
+            alert('微信号 HXL20130101 已复制到剪贴板！');
+          });
+        } else {
+          alert('微信号：HXL20130101');
+        }
+      });
+
+      var tags = document.querySelectorAll('.bing-tag');
+      tags.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tags.forEach(function (t) {
+            t.classList.remove('active');
+            t.textContent = t.getAttribute('data-val');
+          });
+          btn.classList.add('active');
+          selectedTag = btn.getAttribute('data-val');
+          btn.textContent = '✓ ' + selectedTag;
+        });
+      });
+
+      chkShot.addEventListener('change', function () {
+        shotBox.style.display = chkShot.checked ? 'block' : 'none';
+        if (!chkShot.checked) {
+          fileInput.value = '';
+          shotBtnText.textContent = '选择相关截图';
+        }
+      });
+
+      selectShotBtn.addEventListener('click', function () { fileInput.click(); });
+      fileInput.addEventListener('change', function () {
+        if (fileInput.files && fileInput.files.length > 0) {
+          shotBtnText.textContent = '已选截图：' + fileInput.files[0].name;
+        }
+      });
+
+      chkReply.addEventListener('change', function () {
+        replyInputBox.style.display = chkReply.checked ? 'block' : 'none';
+      });
+
+      // 使用 Web3Forms 接口（国内 QQ / MSN 邮箱送达率更高）
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var content = document.getElementById('fbContent').value;
+        var contact = document.getElementById('fbContact').value;
+
+        sendBtn.disabled = true;
+        sendBtn.textContent = '发送中...';
+
+        var payload = {
+          access_key: '请替换为你申请的WEB3FORMS_KEY',
+          subject: '【安租·房租水电系统反馈】' + selectedTag,
+          from_name: '安租网站反馈系统',
+          反馈类型: selectedTag,
+          反馈内容: content,
+          用户联系方式: contact || '未填写'
+        };
+
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (data.success) {
+            alert('发送成功！感谢您的反馈。');
+            form.reset();
+            shotBtnText.textContent = '选择相关截图';
+            replyInputBox.style.display = 'none';
+            overlay.style.display = 'none';
+          } else {
+            alert('发送失败：' + (data.message || '请检查 Access Key 是否正确填写'));
+          }
+        })
+        .catch(function () {
+          alert('网络异常，请稍后再试。');
+        })
+        .finally(function () {
+          sendBtn.disabled = false;
+          sendBtn.textContent = '发送';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
