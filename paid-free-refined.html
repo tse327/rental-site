@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>移动端 APP (Paid &amp; Free) - 安租 · 房租水电抄表系统</title>
+    <meta name="description" content="安租移动端 APP 双版本同屏对比：Pro 专业版与免费版真实界面实拍、版本差异说明与权益对比。" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <style>
+        body { background: #f8fafc; }
+        .hero-app {
+            background: linear-gradient(135deg, #1E3650 0%, #6D28D9 100%);
+            color: #ffffff;
+            padding: 96px 0 56px;
+        }
+        .hero-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.92);
+            color: #4c1d95;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+        .hero-spec-box {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 14px;
+            padding: 20px 18px;
+            text-align: center;
+        }
+        .compare-panel {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            height: 100%;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        }
+        .compare-panel.pro-panel { border-top: 4px solid #2563eb; }
+        .compare-panel.free-panel { border-top: 4px solid #16a34a; }
+        .shot-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 8px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .shot-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+        }
+        .shot-media {
+            aspect-ratio: 9 / 19.5;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 9px;
+            border: 1px solid #e2e8f0;
+            background: #eef2f6;
+        }
+        .shot-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+        .shot-caption {
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px dashed #e2e8f0;
+            font-size: 0.78rem;
+            color: #475569;
+            text-align: center;
+            line-height: 1.35;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .edition-detail-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+        }
+        .edition-detail-card.free-card { border-left: 5px solid #16a34a; }
+        .edition-detail-card.pro-card { border-left: 5px solid #2563eb; }
+        .phone-frame {
+            background: #ffffff;
+            border: 3px solid #1e293b;
+            border-radius: 20px;
+            padding: 8px;
+            max-width: 220px;
+            margin: 0 auto;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+        }
+        .phone-frame .shot-media {
+            aspect-ratio: 9 / 19.5;
+            border-radius: 13px;
+            border: none;
+        }
+        .bullet-list { list-style: none; padding-left: 0; margin-bottom: 0; }
+        .bullet-list li {
+            position: relative;
+            padding-left: 16px;
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 0.92rem;
+        }
+        .bullet-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: #2563eb;
+        }
+        .free-card .bullet-list li::before { color: #16a34a; }
+        .disclaimer-box {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+        .table-shell {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        .compare-table-custom {
+            width: 100%;
+            min-width: 820px;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 13.5px;
+            text-align: center;
+        }
+        .compare-table-custom th {
+            background: #f8fafc;
+            padding: 14px 10px;
+            font-weight: 700;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .compare-table-custom th.th-pro {
+            background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+        }
+        .compare-table-custom td {
+            padding: 11px 10px;
+            border-bottom: 1px solid #eef2f6;
+            color: #475569;
+            vertical-align: middle;
+        }
+        .compare-table-custom td.td-pro {
+            background: #eff6ff;
+            color: #0f172a;
+        }
+        .mobile-table-wrap { overflow-x: auto; }
+        .footer-contact-btns .btn {
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .footer-email-btn {
+            background: #eaf4fb;
+            color: #16324f;
+            border: 1px solid #d6e8f7;
+        }
+        .footer-email-btn:hover { background: #ffffff; color: #0f253b; }
+        .footer-wechat-btn {
+            background: rgba(99, 179, 237, 0.16);
+            color: #e6f4ff;
+            border: 1px solid rgba(130, 204, 255, 0.65);
+        }
+        .footer-wechat-btn:hover { background: rgba(99, 179, 237, 0.28); color: #ffffff; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-house-door-fill"></i> 安租 · 房租水电抄表系统</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link active" href="features.html">功能对比</a></li>
+                <li class="nav-item"><a class="nav-link" href="pricing.html">价格与售后</a></li>
+                <li class="nav-item"><a class="nav-link" href="help.html">帮助中心</a></li>
+                <li class="nav-item"><a class="nav-link" href="download.html">软件下载</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">联系我们</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-app">
+    <div class="container">
+        <span class="hero-pill">移动端 APP · Paid &amp; Free</span>
+        <h1 class="fw-bold mb-2">Pro 版 vs 免费版</h1>
+        <p class="opacity-90 mb-4" style="max-width: 720px;">
+            现场抄表与随时查账。统一比例展示 Pro 专业版（5 张实拍）与免费版（4 张实拍）；Android 安装包暂因版权审核中暂停下载。
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            <a href="pricing.html" class="btn btn-light fw-bold px-4 rounded-pill" style="color:#4c1d95;">查看价格与授权</a>
+            <a href="download.html" class="btn btn-outline-light fw-bold px-4 rounded-pill">下载说明</a>
+        </div>
+        <div class="hero-spec-box">
+            <i class="bi bi-phone fs-1 d-block mb-2"></i>
+            <div class="fw-bold">Android · 实机双版对照</div>
+            <div class="small opacity-75 mt-1">统一 9:19.5 比例 · Pro vs Free</div>
+        </div>
+    </div>
+</section>
+
+<div class="container py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <h3 class="fw-bold mb-0">实拍对比与说明</h3>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="pc.html" class="btn btn-sm btn-outline-primary rounded-pill">查看 PC 桌面端</a>
+            <a href="excel.html" class="btn btn-sm btn-outline-success rounded-pill">查看 Excel 旗舰版</a>
+        </div>
+    </div>
+
+    <!-- 统一比例实拍墙（Pro 5张 + Free 4张） -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+            <div class="compare-panel pro-panel">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <div>
+                        <span class="badge bg-primary mb-1">Paid · Pro 专业版</span>
+                        <h5 class="fw-bold mb-0">房租管理 Pro（5 张实拍）</h5>
+                    </div>
+                    <small class="text-muted">无广告 · 无限房源 · WebDAV</small>
+                </div>
+                <div class="row row-cols-2 row-cols-sm-3 g-3">
+                    <div class="col">
+                        <div class="shot-card">
+                            <div class="shot-media"><img src="assets/images/app/1000068951.jpg" alt="Pro 版首页" loading="lazy"></div>
+                            <div class="shot-caption">首页与营收趋势</div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="shot-card">
+                            <div class="shot-media"><img src="assets/images/app/1000068952.jpg" alt="Pro 版账单列表" loading="lazy"></div>
+                            <div class="shot-caption">账单列表汇总</div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="shot-card">
+                            <div class="shot-media"><img src="assets/images/app/1000068953.jpg" alt="Pro 版租客查询" loading="lazy"></div>
+                            <div class="shot-caption">租客查询与建房</div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="shot-card">
+                            <div class="shot-media"><img src="assets/images/app/1000068954.jpg" alt="Pro 版营收报表" loading="lazy"></div>
+                            <div class="shot-caption">营收报表与导出</div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="shot-card">
+                            <div class="shot-media"><img src="assets/images/app/1000068958.jpg" alt="Pro 版 WebDAV 同步" loading="lazy"></div>
+                            <div class="shot-caption">WebDAV 与历史备份</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="compare-panel free-panel">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <div>
+                        <span class="badge bg-success mb-1">Free · 免费体验版</span>
+                        <h5 class="fw-bold mb-0">房租管理 免费版（4 张实拍）</h5>
+                    </div>
+                    <small class="text-muted">上限 3 套 · 激励配额</small>
+                </div>
+                <div class="row row-cols-2 g-3">
+                    <div class="col">
+                        <div class="shot-card">
+                            <div class="shot-media"><img src="assets/images/app/1000068959.jpg" alt="免费版首页" loading="lazy"></div>
+                            <div class="shot-caption">首页与看广告配额</div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="shot-card">
+                            <div class="shot-media"><img src="assets/images/app/1000068960.jpg" alt="免费版账单" loading="lazy"></div>
+                            <div class="shot-caption">账单与历史欠费</div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="shot-card">
+                            <div class="shot-media"><img src="assets/images/app/1000068961.jpg" alt="免费版租客" loading="lazy"></div>
+                            <div class="shot-caption">租客查询（3 套上限）</div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="shot-card">
+                            <div class="shot-media"><img src="assets/images/app/1000068964.jpg" alt="免费版设置与数据" loading="lazy"></div>
+                            <div class="shot-caption">本地备份与激活入口</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 免费版与专业版深度说明卡 -->
+    <div class="row g-4 mb-4">
+        <div class="col-12">
+            <div class="edition-detail-card free-card">
+                <div class="row align-items-center g-4">
+                    <div class="col-md-4">
+                        <div class="phone-frame"><div class="shot-media"><img src="assets/images/app/1000068959.jpg" alt="免费版首页" loading="lazy"></div></div>
+                        <div class="small text-center text-muted mt-2">免费版首页</div>
+                    </div>
+                    <div class="col-md-8">
+                        <h4 class="fw-bold text-success mb-2"><i class="bi bi-gift me-1"></i> 免费版：零成本起步</h4>
+                        <h6 class="fw-bold text-dark mb-3">满足基础收租需求</h6>
+                        <ul class="bullet-list">
+                            <li><strong>免费试用 14 天：</strong>体验完整基础功能。</li>
+                            <li><strong>看广告解锁配额：</strong>到期后可通过观看激励广告获取每日操作次数。</li>
+                            <li><strong>基础功能限制：</strong>房屋总数最多支持 3 套。</li>
+                            <li><strong>基础账单预览：</strong>可以查看生成的账单，但无法导出或打印。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="edition-detail-card pro-card">
+                <div class="row align-items-center g-4">
+                    <div class="col-md-7 order-2 order-md-1">
+                        <h4 class="fw-bold text-primary mb-2"><i class="bi bi-gem me-1"></i> 专业版 (Pro)：高效无限制</h4>
+                        <h6 class="fw-bold text-dark mb-3">为专业房东打造的终极工具</h6>
+                        <ul class="bullet-list mb-4">
+                            <li><strong>无广告、无限制：</strong>彻底告别广告，操作次数无上限，支持无限套房源。</li>
+                            <li><strong>WebDAV 云端数据同步：</strong>支持第三方网盘（如坚果云）快照同步。</li>
+                            <li><strong>专业级报表：</strong>更美观、详细的年度营收趋势图与月度明细。</li>
+                            <li><strong>账单导出与打印：</strong>支持将账单保存为高清图片并直接打印。</li>
+                        </ul>
+                        <a href="pricing.html" class="btn btn-primary rounded-pill px-4">
+                            <i class="bi bi-tag me-1"></i> 查看价格与授权政策
+                        </a>
+                    </div>
+                    <div class="col-md-5 order-1 order-md-2">
+                        <div class="phone-frame"><div class="shot-media"><img src="assets/images/app/1000068951.jpg" alt="Pro 版首页" loading="lazy"></div></div>
+                        <div class="small text-center text-muted mt-2">Pro 版首页（顶部商务蓝留白主题）</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="disclaimer-box">
+                <i class="bi bi-info-circle-fill me-1 text-secondary"></i>
+                <strong>第三方云盘测试与版权免责声明：</strong>本页面及教程中所提及及展示的“坚果云”（Nutstore）及相关界面仅作为第三方 WebDAV / 本地文件夹同步功能的测试与操作演示示例。本软件及开发团队与坚果云官方不存在任何商业合作、隶属、授权或官方背书关系，其商标及版权归原权利人所有。
+            </div>
+        </div>
+    </div>
+
+    <!-- 权益对比表 -->
+    <div class="compare-box">
+        <div class="compare-title text-dark-blue" style="cursor:pointer;" data-bs-toggle="collapse" data-bs-target="#collapseTable">
+            <i class="bi bi-table me-2 text-primary"></i> 移动端 APP 权益对比一览表
+            <span class="badge bg-primary ms-2" style="font-size:12px;">点击展开/收起</span>
+        </div>
+        <div class="collapse show" id="collapseTable">
+            <div class="table-shell mt-3">
+                <div class="mobile-table-wrap">
+                    <table class="compare-table-custom">
+                        <thead>
+                            <tr>
+                                <th>功能项目</th>
+                                <th>免费版（上限 3 套）</th>
+                                <th>手机单机版 (¥199)</th>
+                                <th>PC 单机版 (¥299)</th>
+                                <th class="th-pro">Pro 版 多机同步 (¥599)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>房源容量</td><td>最多 3 套</td><td>无限套数</td><td>无限套数</td><td class="td-pro"><strong>无限套数</strong></td></tr>
+                            <tr><td>操作配额与广告</td><td>试用 / 看广告解锁</td><td>无广告</td><td>无广告</td><td class="td-pro"><strong>纯净无广告</strong></td></tr>
+                            <tr><td>备份与同步</td><td>本地备份 / 导出</td><td>仅本地</td><td>仅本地</td><td class="td-pro"><strong>WebDAV 快照 + 历史恢复</strong></td></tr>
+                            <tr><td>报表与导出</td><td>基础查看</td><td>高清收据图</td><td>Excel / PDF</td><td class="td-pro"><strong>全端支持</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container text-center">
+        <h5 class="fw-bold mb-3">安租 · 房租水电抄表管理系统</h5>
+        <div class="footer-contact-btns d-inline-flex flex-wrap justify-content-center gap-3">
+            <a href="mailto:hui7up@msn.com" class="btn footer-email-btn">
+                <i class="bi bi-envelope me-1"></i> 发送 Email
+            </a>
+            <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" class="btn footer-wechat-btn">
+                <i class="bi bi-wechat me-1"></i> 复制微信号联系我们
+            </a>
+        </div>
+        <hr style="border-color: rgba(255,255,255,0.15); margin-top: 26px;" />
+        <p class="text-center text-white-50 small mb-0">
+            © 2026 安租 · 房租水电抄表系统 · 保留所有权利
+        </p>
+    </div>
+</footer>
+<script src="assets/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
