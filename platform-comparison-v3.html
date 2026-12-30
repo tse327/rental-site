@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>全平台软件详情与功能对比 - 安租 · 房租水电抄表系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <style>
+        body {
+            background: #f4f7fb;
+            color: #1e293b;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        .page-wrap { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
+        .section-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+        }
+        .phone-frame {
+            background: #ffffff;
+            border: 4px solid #0f172a;
+            border-radius: 22px;
+            padding: 10px;
+            max-width: 260px;
+            margin: 0 auto;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+        }
+        .media-img {
+            max-width: 100%;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+            border: 1px solid #e2e8f0;
+        }
+        .tech-card {
+            background: #f8fafc;
+            border: 1px solid #dbeafe;
+            border-left: 4px solid #2563eb;
+            border-radius: 12px;
+            padding: 18px;
+            height: 100%;
+        }
+        .tech-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #1d4ed8;
+            background: #dbeafe;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        .spec-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .spec-table { min-width: 640px; }
+        .spec-table th {
+            background: #0f172a;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        .spec-table td { font-size: 0.9rem; vertical-align: middle; }
+        .pro-card {
+            border: 1px solid #bfdbfe;
+            border-left: 5px solid #2563eb;
+            border-radius: 16px;
+            padding: 22px;
+            background: #ffffff;
+        }
+        .disclaimer-box {
+            background: #fefce8;
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 0.85rem;
+            color: #713f12;
+        }
+        .site-footer {
+            background: #172b42;
+            color: #e2e8f0;
+            padding: 32px 20px;
+            border-radius: 18px;
+            margin-top: 28px;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+    <h2 class="text-center fw-bold mb-4">全平台软件详情与功能对比</h2>
+
+    <!-- 1. 顶部双端截图展示（移动端窄屏上下排列，桌面端并排） -->
+    <div class="section-card">
+        <div class="row g-4 align-items-center">
+            <div class="col-12 col-md-5 text-center">
+                <div class="phone-frame">
+                    <img src="assets/images/app/1000068952.jpg" alt="移动端账单列表" class="media-img" />
+                </div>
+                <div class="small text-muted mt-2">移动端：账单列表与收款状态</div>
+            </div>
+            <div class="col-12 col-md-7 text-center">
+                <img src="assets/images/pc/data-sync.png" alt="PC端数据同步界面" class="media-img" />
+                <div class="small text-muted mt-2">PC 端：房租水电收据管理平台</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 跨端同步架构说明 -->
+    <div class="section-card">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <h5 class="fw-bold mb-0"><i class="bi bi-arrow-left-right text-primary me-2"></i>跨端同步运作说明（PC 桌面端 ↔ 自备网盘 ↔ 手机移动端）</h5>
+            <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">已上线 · 支持多端同步</span>
+        </div>
+        <img src="assets/images/sync/architecture.png" alt="跨端同步架构图" class="media-img mb-4" />
+        <h6 class="fw-bold">本地数据自主可控 · 安全结果优先</h6>
+        <ul class="text-muted small mb-0">
+            <li><strong>PC 桌面端：</strong>本地主库管理、批量建房、财务明细、PDF 收据导出与打印、Excel 导出。</li>
+            <li><strong>自备加密网盘：</strong>通过自备网盘（如坚果云、OneDrive、WebDAV）进行端侧加密后同步，云端只保存加密文件，软件不托管客户服务器数据。</li>
+            <li><strong>手机移动端：</strong>已上线并支持多端协同抄表与查账，同步过程具备完整性校验与版本保护。</li>
+        </ul>
+    </div>
+
+    <!-- 3. 多机同步与存储技术架构（通用安全表述 + 多机锁/只读/接管） -->
+    <div class="section-card">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <div>
+                <h5 class="fw-bold mb-1"><i class="bi bi-cpu text-primary me-2"></i>多机同步与存储架构</h5>
+                <p class="text-muted small mb-0">快照加密存储、完整性校验与多机并发保护</p>
+            </div>
+            <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">本地数据自主可控</span>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-md-6">
+                <div class="tech-card">
+                    <span class="tech-badge">快照导出</span>
+                    <h6 class="fw-bold mb-2">SQLite 一致性快照导出</h6>
+                    <p class="text-muted small mb-0">
+                        导出前先生成完整快照，避免云盘读到半写文件；同步过程中保持本地读写稳定，断网亦可正常录单。
+                    </p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="tech-card">
+                    <span class="tech-badge">安全传输</span>
+                    <h6 class="fw-bold mb-2">端侧加密后同步与完整性校验</h6>
+                    <p class="text-muted small mb-0">
+                        采用快照加密存储机制，在客户端完成加密与完整性校验后再上传，云端只保存加密文件，支持可选本地库加密。
+                    </p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="tech-card">
+                    <span class="tech-badge">多机锁与接管</span>
+                    <h6 class="fw-bold mb-2">多机并发保护 · 只读与接管</h6>
+                    <p class="text-muted small mb-0">
+                        同一时间只允许一台电脑录入，另一台电脑自动进入只读模式；支持申请接管（30 秒确认），异常断线心跳超时自动解锁，避免两机同时录单、互相覆盖。
+                    </p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="tech-card">
+                    <span class="tech-badge">灾备回滚</span>
+                    <h6 class="fw-bold mb-2">多代历史备份与恢复</h6>
+                    <p class="text-muted small mb-0">
+                        结合本地自动备份与远端加密快照历史，误操作或同步异常时可按时间点恢复，数据由客户自行备份并承担备份责任。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="spec-table-wrap">
+            <table class="table table-bordered spec-table mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 22%;">能力维度</th>
+                        <th style="width: 34%;">PC 桌面端</th>
+                        <th style="width: 34%;">移动端</th>
+                        <th style="width: 10%;">状态</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>主数据存储</strong></td>
+                        <td>本地库 + 可选本地库加密</td>
+                        <td>本地库 + 同步缓存</td>
+                        <td>已上线</td>
+                    </tr>
+                    <tr>
+                        <td><strong>同步方式</strong></td>
+                        <td>自备网盘 / WebDAV 快照同步</td>
+                        <td>支持多端同步（按授权版本）</td>
+                        <td>已上线</td>
+                    </tr>
+                    <tr>
+                        <td><strong>并发保护</strong></td>
+                        <td>单机录入锁 / 只读模式 / 30 秒接管</td>
+                        <td>快照校验与冲突提示</td>
+                        <td>已上线</td>
+                    </tr>
+                    <tr>
+                        <td><strong>报表与导出</strong></td>
+                        <td>PDF 收据导出与打印 / Excel 导出</td>
+                        <td>账单预览与收据查看</td>
+                        <td>已上线</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 4. 专业版 (Pro) 卡片（去绝对化误导文案） -->
+    <div class="pro-card mb-4">
+        <div class="row g-4 align-items-center">
+            <div class="col-12 col-md-7">
+                <h5 class="fw-bold text-primary mb-2"><i class="bi bi-gem me-1"></i>专业版 (Pro)：多端协同与完整报表</h5>
+                <p class="fw-semibold small text-dark mb-2">房源数量按授权版本说明，适合多端管理与高频对账</p>
+                <ul class="text-muted small mb-3">
+                    <li><strong>专业版解锁能力：</strong>解锁多机同步、完整报表、批量导出与打印等高级能力。</li>
+                    <li><strong>自备网盘同步：</strong>支持坚果云 / OneDrive / WebDAV 快照加密同步。</li>
+                    <li><strong>账单导出与打印：</strong>支持 PDF 收据导出与打印、Excel 导出。</li>
+                </ul>
+                <a href="pricing.html" class="btn btn-primary btn-sm rounded-pill px-3">查看授权与备份说明</a>
+            </div>
+            <div class="col-12 col-md-5 text-center">
+                <div class="phone-frame">
+                    <img src="assets/images/app/1000068951.jpg" alt="Pro 版首页" class="media-img" />
+                </div>
+                <div class="small text-muted mt-2">Pro 版首页（顶部商务蓝留白主题）</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. 免责声明 -->
+    <div class="disclaimer-box">
+        <strong>第三方云盘测试与版权免责声明：</strong>本页面及教程中所提及及展示的“坚果云”（Nutstore）及相关界面仅作为第三方 WebDAV / 本地文件夹同步功能的测试与操作演示示例，与坚果云官方不存在任何商业合作、隶属、授权或官方背书关系。客户使用自备网盘同步，软件不托管客户服务器数据，数据备份责任由客户自行承担。
+    </div>
+
+    <!-- 6. 底部页尾 -->
+    <footer class="site-footer">
+        <div class="row align-items-center g-3">
+            <div class="col-12 col-md-8">
+                <h6 class="fw-bold mb-2">房租水电抄表管理系统</h6>
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                    <a href="mailto:hui7up@msn.com" class="btn btn-sm btn-light">发送 Email</a>
+                    <button type="button" class="btn btn-sm btn-outline-light" onclick="copyWechat('HXL20130101')">复制微信号</button>
+                </div>
+                <div class="small text-white-50">联系邮箱：hui7up@msn.com · 微信号：HXL20130101（客服号）</div>
+            </div>
+            <div class="col-12 col-md-4 text-md-end">
+                <img src="assets/images/wechat-qr.png" alt="客服微信二维码" class="media-img d-inline-block" style="width: 88px; height: 88px; background:#fff; padding:4px;" />
+            </div>
+        </div>
+    </footer>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
