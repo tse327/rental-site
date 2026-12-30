@@ -3,7 +3,10 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 搜索引擎站长验证：请将 content 替换为各平台后台生成的验证码 -->
     <meta name="baidu-site-verification" content="codeva-DB2EHs68Co" />
+    <meta name="google-site-verification" content="你的_GOOGLE_验证码" />
+    <meta name="msvalidate.01" content="你的_BING_验证码" />
     <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -29,6 +32,22 @@
             font-weight: 600;
             border-radius: 999px;
         }
+        .edition-board {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+        }
+        .edition-board.board-pc { border-left: 5px solid #2980B9; }
+        .edition-board.board-app { border-left: 5px solid #8E44AD; }
+        .edition-board.board-excel { border-left: 5px solid #27AE60; }
+        .mini-shot {
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            width: 100%;
+            display: block;
+        }
         .footer-contact-btns .btn {
             border-radius: 8px;
             padding: 8px 14px;
@@ -37,13 +56,22 @@
             white-space: nowrap;
         }
         .footer-email-btn {
-            background: #ffffff;
-            color: #495057;
-            border: 1px solid #ced4da;
+            background: #eaf4fb;
+            color: #16324f;
+            border: 1px solid #d6e8f7;
         }
         .footer-email-btn:hover {
-            background: #f8f9fa;
-            color: #212529;
+            background: #ffffff;
+            color: #0f253b;
+        }
+        .footer-wechat-btn {
+            background: rgba(99, 179, 237, 0.16);
+            color: #e6f4ff;
+            border: 1px solid rgba(130, 204, 255, 0.65);
+        }
+        .footer-wechat-btn:hover {
+            background: rgba(99, 179, 237, 0.28);
+            color: #ffffff;
         }
     </style>
 </head>
@@ -132,35 +160,95 @@
 
     <section class="py-5 bg-white">
         <div class="container">
-            <h2 class="section-title">三种版本，任你选择</h2>
-            <div class="row g-4 justify-content-center">
-                <div class="col-md-4">
-                    <div class="version-card" style="border-top: 4px solid #2980B9;">
-                        <div class="icon-box" style="background:#EAF4FB; color:#2980B9;"><i class="bi bi-windows"></i></div>
-                        <h4 class="fw-bold">Windows 桌面版</h4>
-                        <p class="text-muted mb-3">独立运行，功能最全，适合长期使用、数据量大的房东。</p>
-                        <a href="features.html" class="text-primary fw-bold text-decoration-none mt-auto" style="cursor:pointer;">查看详细参数 <i class="bi bi-arrow-right"></i></a>
+            <h2 class="section-title">三大版面，按需选择</h2>
+
+            <!-- 第一板：PC 端 -->
+            <div class="edition-board board-pc mb-4">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-8">
+                        <span class="badge bg-primary-subtle text-primary mb-2">第一板 · PC 桌面端</span>
+                        <h3 class="fw-bold mb-2">Windows 桌面版</h3>
+                        <p class="text-muted mb-3">
+                            独立运行、功能最全，适合长期使用与房源较多的房东。支持批量建房、财务明细、针式打印/PDF 导出，以及本地 SQLite 自动备份与 WebDAV 加密同步。
+                        </p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="features.html" class="btn btn-primary rounded-pill px-4">查看桌面端功能</a>
+                            <a href="pricing.html" class="btn btn-outline-primary rounded-pill px-4">查看授权方案</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="p-4 rounded-4 text-center" style="background:#EAF4FB;">
+                            <i class="bi bi-windows fs-1 text-primary d-block mb-2"></i>
+                            <div class="fw-bold text-dark">Windows 10 / 11 (64位)</div>
+                            <div class="small text-muted mt-1">买断制 · 本地库 + 加密同步</div>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="version-card" style="border-top: 4px solid #8E44AD;">
-                        <div class="icon-box" style="background:#F4ECF7; color:#8E44AD;"><i class="bi bi-phone"></i></div>
-                        <h4 class="fw-bold">移动端 APP</h4>
-                        <p class="text-muted mb-3">现场抄表、随时查看，手机就是你的移动办公终端。</p>
-                        <a href="features.html" class="text-primary fw-bold text-decoration-none mt-auto" style="cursor:pointer;">查看详细参数 <i class="bi bi-arrow-right"></i></a>
+            </div>
+
+            <!-- 第二板：Paid & Free 移动端对比 -->
+            <div class="edition-board board-app mb-4">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-5">
+                        <span class="badge text-dark mb-2" style="background:#F4ECF7;">第二板 · Paid & Free 移动端</span>
+                        <h3 class="fw-bold mb-2">移动端 APP（Pro 版 vs 免费版）</h3>
+                        <p class="text-muted mb-3">
+                            现场抄表与随时查账。<strong>Pro 版</strong>无广告、无限房源、支持 WebDAV 同步；<strong>免费版</strong>最多 3 套房源，支持激励配额与本地备份（安装包暂因版权审核中暂停下载）。
+                        </p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="mobile-app.html" class="btn btn-primary rounded-pill px-4" style="background:#8E44AD; border:none;">Pro & Free 同屏对比</a>
+                            <a href="download.html" class="btn btn-outline-secondary rounded-pill px-4">下载说明</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="row g-2">
+                            <div class="col-6 col-sm-3">
+                                <img src="assets/images/app/1000068951.jpg" alt="Pro 版首页" class="mini-shot">
+                                <div class="small text-center text-muted mt-1">Pro 首页</div>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <img src="assets/images/app/1000068952.jpg" alt="Pro 版账单" class="mini-shot">
+                                <div class="small text-center text-muted mt-1">Pro 账单</div>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <img src="assets/images/app/1000068959.jpg" alt="免费版首页" class="mini-shot">
+                                <div class="small text-center text-muted mt-1">Free 首页</div>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <img src="assets/images/app/1000068960.jpg" alt="免费版账单" class="mini-shot">
+                                <div class="small text-center text-muted mt-1">Free 账单</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="version-card" style="border-top: 4px solid #27AE60;">
-                        <div class="icon-box" style="background:#E8F8F0; color:#27AE60;"><i class="bi bi-file-earmark-excel"></i></div>
-                        <h4 class="fw-bold">Excel 旗舰版</h4>
-                        <p class="text-muted mb-3">零安装，直接在 Excel 里用，模板可自定义。</p>
-                        <a href="features.html" class="text-primary fw-bold text-decoration-none mt-auto" style="cursor:pointer;">查看详细参数 <i class="bi bi-arrow-right"></i></a>
+            </div>
+
+            <!-- 第三板：Excel 旗舰版 -->
+            <div class="edition-board board-excel">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-8">
+                        <span class="badge bg-success-subtle text-success mb-2">第三板 · Excel 旗舰版</span>
+                        <h3 class="fw-bold mb-2">Excel 旗舰版</h3>
+                        <p class="text-muted mb-3">
+                            零安装，直接在 Excel 或 WPS 里打开使用，内置自动化公式与收费模板，适合习惯表格排版、想自行调整字段的房东。
+                        </p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="download.html" class="btn btn-success rounded-pill px-4">前往获取模板</a>
+                            <a href="pricing.html" class="btn btn-outline-success rounded-pill px-4">查看价格详情</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="p-4 rounded-4 text-center" style="background:#E8F8F0;">
+                            <i class="bi bi-file-earmark-excel fs-1 text-success d-block mb-2"></i>
+                            <div class="fw-bold text-dark">免安装 · 模板可自定义</div>
+                            <div class="small text-muted mt-1">适合轻量起步与二次整理</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
     <section class="py-5 bg-light">
         <div class="container">
             <h2 class="section-title">产品演进与规划</h2>
@@ -181,33 +269,6 @@
         </div>
     </section>
 </div>
-<style>
-    .footer-contact-btns .btn {
-        border-radius: 8px;
-        padding: 8px 14px;
-        font-size: 0.9rem;
-        font-weight: 500;
-        white-space: nowrap;
-    }
-    .footer-email-btn {
-        background: #eaf4fb;
-        color: #16324f;
-        border: 1px solid #d6e8f7;
-    }
-    .footer-email-btn:hover {
-        background: #ffffff;
-        color: #0f253b;
-    }
-    .footer-wechat-btn {
-        background: rgba(99, 179, 237, 0.16);
-        color: #e6f4ff;
-        border: 1px solid rgba(130, 204, 255, 0.65);
-    }
-    .footer-wechat-btn:hover {
-        background: rgba(99, 179, 237, 0.28);
-        color: #ffffff;
-    }
-</style>
 
 <footer>
     <div class="container text-center">
