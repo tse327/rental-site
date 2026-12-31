@@ -247,4 +247,370 @@
         .corner-check {
             width: 24px;
             height: 24px;
-     
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            display: inline-grid;
+            place-items: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #475569;
+            flex-shrink: 0;
+        }
+
+        .frame-center .corner-check {
+            border-color: #fecaca;
+            background: #fef2f2;
+            color: var(--az-red);
+        }
+
+        @media (max-width: 640px) {
+            .pricing-main { padding: 20px 18px 40px; }
+            .seg-btn { padding: 6px 12px; font-size: 0.82rem; }
+            .current-price-pill, .season-pill { padding: 6px 11px; font-size: 0.8rem; }
+            .stage-grid { min-width: 580px; gap: 10px; }
+            .frame-card { padding: 15px 12px; }
+            .frame-center { transform: none; padding: 17px 13px; }
+        }
+
+        .section-card {
+            margin-top: 20px;
+            background: #fff;
+            border: 1px solid var(--az-border);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+        }
+
+        .section-card h2 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .tiers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        @media (max-width: 640px) {
+            .tiers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .section-card { padding: 16px; }
+        }
+
+        .tier-chip {
+            border: 1px solid var(--az-border);
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .tier-chip .t-price {
+            color: var(--az-red);
+            font-weight: 800;
+            font-size: 1.15rem;
+        }
+
+        .notice-box {
+            margin-top: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: var(--az-amber-bg);
+            border-left: 4px solid var(--az-amber-border);
+            font-size: 0.9rem;
+        }
+
+        .notice-box ul { margin: 6px 0 0; padding-left: 18px; }
+
+        .footer-contact-btns .btn {
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .footer-email-btn { background: #eaf4fb; color: #16324f; border: 1px solid #d6e8f7; }
+        .footer-email-btn:hover { background: #ffffff; color: #0f253b; }
+        .footer-wechat-btn { background: rgba(99, 179, 237, 0.16); color: #e6f4ff; border: 1px solid rgba(130, 204, 255, 0.65); }
+        .footer-wechat-btn:hover { background: rgba(99, 179, 237, 0.28); color: #ffffff; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-house-door-fill"></i> 安租 · 房租水电抄表系统</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="features.html">功能对比</a></li>
+                <li class="nav-item"><a class="nav-link active" href="pricing.html">价格与售后</a></li>
+                <li class="nav-item"><a class="nav-link" href="help.html">帮助中心</a></li>
+                <li class="nav-item"><a class="nav-link" href="download.html">软件下载</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">联系我们</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="page-section active">
+    <section class="hero">
+        <div class="container">
+            <h1>价格与售后 · 正版授权</h1>
+            <p>一次买断、永久使用 · 资料存于您自己的装置或私有云空间</p>
+        </div>
+    </section>
+
+    <div class="bg-light">
+        <div class="pricing-main">
+            <div class="switcher-center">
+                <div class="seg-capsule" role="tablist" aria-label="购买通道切换">
+                    <button type="button" class="seg-btn active" data-mode="new">新客户购买通道</button>
+                    <button type="button" class="seg-btn" data-mode="old">老客户升级 / 售后专拍</button>
+                </div>
+
+                <div class="current-price-pill">
+                    当前价：<strong id="current-price-val">¥589</strong>
+                </div>
+
+                <div class="season-pill">
+                    <label for="season-select" class="mb-0">档位</label>
+                    <select id="season-select" aria-label="选择价目档位">
+                        <option value="newyear" selected>元旦优惠</option>
+                        <option value="regular">常规价</option>
+                        <option value="christmas">圣诞优惠</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="promo-strip">
+                <span id="promo-text">🎉 元旦方案：多机同步版 589 满 500 减 30 券；全家桶 889 满 800 减 50 券；单机与老客补差不折。</span>
+                <span id="mode-hint">当前：新客户购买通道</span>
+            </div>
+
+            <div class="stage-scroll">
+                <section class="stage-grid" aria-label="授权方案对比">
+                    <article class="frame-card frame-left">
+                        <h3 class="frame-title" id="left-title">手机标准版 199</h3>
+                        <div class="price-row">
+                            <span class="price-old" id="left-old"></span>
+                            <span class="price-now" id="left-price">¥199</span>
+                        </div>
+                        <p class="frame-desc" id="left-desc">不降价或仅关注券；手机端独立记账、抄表与收据出图。</p>
+                        <ul class="frame-bullets" id="left-bullets">
+                            <li>适合单手机管账房东</li>
+                            <li>可选月卡/年卡周期激活</li>
+                        </ul>
+                        <div class="frame-footer">
+                            <a class="buy-btn" id="left-btn" href="#buy-mobile">购买手机版</a>
+                            <span class="corner-check" title="支持周期激活">✓</span>
+                        </div>
+                    </article>
+
+                    <article class="frame-card frame-center">
+                        <h3 class="frame-title" id="center-title">多机同步版 589</h3>
+                        <div class="price-row">
+                            <span class="price-old" id="center-old"></span>
+                            <span class="price-now" id="center-price">¥589</span>
+                        </div>
+                        <p class="frame-desc" id="center-desc">元旦满 500 减 30 券；另有全家桶 889 满 800 减 50 券。</p>
+                        <ul class="frame-bullets" id="center-bullets">
+                            <li>PC + 手机跨端同步、无限房源</li>
+                            <li>本地 SQLite 加密与私有云同步</li>
+                            <li>老客升级：PC 补 290 / 手机补 390 不折</li>
+                        </ul>
+                        <div class="frame-footer">
+                            <a class="buy-btn" id="center-btn" href="#buy-sync">领券开通同步版</a>
+                            <span class="corner-check" title="推荐方案">★</span>
+                        </div>
+                    </article>
+
+                    <article class="frame-card frame-right">
+                        <h3 class="frame-title" id="right-title">PC 单机版 299</h3>
+                        <div class="price-row">
+                            <span class="price-old" id="right-old"></span>
+                            <span class="price-now" id="right-price">¥299</span>
+                        </div>
+                        <p class="frame-desc" id="right-desc">元旦不降价；Windows 本地单机授权，不含云端同步。</p>
+                        <ul class="frame-bullets" id="right-bullets">
+                            <li>适合长期大账本使用</li>
+                            <li>加 PC 基础 199 + 同步 99 不折</li>
+                        </ul>
+                        <div class="frame-footer">
+                            <a class="buy-btn" id="right-btn" href="#buy-pc">购买电脑单机</a>
+                            <span class="corner-check" title="支持增机/换机">□</span>
+                        </div>
+                    </article>
+                </section>
+            </div>
+
+            <section class="section-card">
+                <h2>免费版与月卡 / 年卡激活说明</h2>
+                <p class="text-muted small mb-2">
+                    免费版 7 天体验后上限 3 套（看激励广告解锁配额）。激活月卡/年卡后解锁<strong>无限房源、支持数据导入、支持导出明细表</strong>与去广告：
+                </p>
+
+                <div class="tiers-grid">
+                    <div class="tier-chip"><strong>月卡 30 天</strong><span class="text-muted small">前缀 T30</span><span class="t-price">¥19.9</span></div>
+                    <div class="tier-chip"><strong>季卡 90 天</strong><span class="text-muted small">前缀 T90</span><span class="t-price">¥49.9</span></div>
+                    <div class="tier-chip"><strong>半年卡 180 天</strong><span class="text-muted small">前缀 H180</span><span class="t-price">¥79</span></div>
+                    <div class="tier-chip"><strong>年卡 365 天</strong><span class="text-muted small">前缀 Y365</span><span class="t-price">¥99~109</span></div>
+                </div>
+
+                <div class="notice-box">
+                    <strong>到期与售后备注：</strong>
+                    <ul>
+                        <li>月卡/年卡过期后会变回限定 3 套的免费版状态，<strong>原有数据不会被删除，仅可浏览</strong>；需再次开通激活码才能继续编辑、导入或导出。</li>
+                        <li>换机 99 元旦档期<strong>首年首次免费</strong>（需核验旧机）；老客加手机全套 249 / 加 PC 基础 199+同步 99 不折。</li>
+                        <li>不含云端同步与电脑端功能；激活码与本机绑定，生成后 24 小时内有效。</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container text-center">
+        <h5 class="fw-bold mb-3">安租 · 房租水电抄表管理系统</h5>
+        <div class="footer-contact-btns d-inline-flex flex-wrap justify-content-center gap-3">
+            <a href="mailto:hui7up@msn.com" class="btn footer-email-btn">
+                <i class="bi bi-envelope me-1"></i> 发送 Email
+            </a>
+            <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" class="btn footer-wechat-btn">
+                <i class="bi bi-wechat me-1"></i> 复制微信号联系我们
+            </a>
+        </div>
+        <hr style="border-color: rgba(255,255,255,0.15); margin-top: 26px;" />
+        <p class="text-center text-white-50 small mb-0">
+            © 2026 安租 · 房租水电抄表系统 · 保留所有权利
+        </p>
+    </div>
+</footer>
+
+<script>
+    const DATA = {
+        new: {
+            hint: "当前：新客户购买通道",
+            left: {
+                title: "手机标准版 199",
+                desc: "不降价或仅关注券；手机端独立记账、抄表与收据出图。",
+                bullets: ["适合单手机管账房东", "可选月卡/年卡周期激活"],
+                btn: "购买手机版",
+                href: "#buy-mobile"
+            },
+            center: {
+                title: "多机同步版 589",
+                desc: "元旦满 500 减 30 券；另有全家桶 889 满 800 减 50 券。",
+                bullets: ["PC + 手机跨端同步、无限房源", "本地 SQLite 加密与私有云同步", "老客升级：PC 补 290 / 手机补 390 不折"],
+                btn: "领券开通同步版",
+                href: "#buy-sync"
+            },
+            right: {
+                title: "PC 单机版 299",
+                desc: "元旦不降价；Windows 本地单机授权，不含云端同步。",
+                bullets: ["适合长期大账本使用", "加 PC 基础 199 + 同步 99 不折"],
+                btn: "购买电脑单机",
+                href: "#buy-pc"
+            }
+        },
+        old: {
+            hint: "当前：老客户升级 / 售后专拍",
+            left: {
+                title: "手机升同步 / 换机",
+                desc: "手机→同步补 390 不折；换机 99 首年首次免费。",
+                bullets: ["加手机全套 249 不折", "换机需核验旧机失效说明"],
+                btn: "联系客服改价",
+                href: "#service-mobile"
+            },
+            center: {
+                title: "PC→同步补差",
+                desc: "老客升级 PC→同步补 290 不折（旧 PC 码作废）。",
+                bullets: ["全家桶 889 满 800 减 50 券", "拍下先不付款，发机器码改价"],
+                btn: "提交升级申请",
+                href: "#service-sync"
+            },
+            right: {
+                title: "老客增机专拍",
+                desc: "加手机全套 249 / 加 PC 基础 199+同步 99 不折。",
+                bullets: ["纯增机：保留旧码，新增设备码", "仅限已购老客户核验"],
+                btn: "老客增机拍下",
+                href: "#service-pc"
+            }
+        }
+    };
+
+    const SEASONS = {
+        newyear: {
+            text: "🎉 元旦方案：多机同步版 589 满 500 减 30 券；全家桶 889 满 800 减 50 券；单机与老客补差不折。",
+            badgeNew: "¥589（券减30）",
+            badgeOld: "补290不折",
+            newPrices: { left: ["¥199", ""], center: ["¥589", ""], right: ["¥299", ""] },
+            oldPrices: { left: ["¥249", ""], center: ["补290", ""], right: ["¥199", ""] }
+        },
+        regular: {
+            text: "常规价：一次买断、永久使用，资料存于本地或私有云空间。",
+            badgeNew: "¥589",
+            badgeOld: "补290",
+            newPrices: { left: ["¥199", ""], center: ["¥589", ""], right: ["¥299", ""] },
+            oldPrices: { left: ["¥249", ""], center: ["补290", ""], right: ["¥199", ""] }
+        },
+        christmas: {
+            text: "🎄 圣诞优惠：多机同步版直降 100 元！加赠「1 对 1 远程安装配置服务」（价值 99 元）。",
+            badgeNew: "¥489",
+            badgeOld: "补290",
+            newPrices: { left: ["¥199", ""], center: ["¥489", "¥589"], right: ["¥299", ""] },
+            oldPrices: { left: ["¥249", ""], center: ["补290", ""], right: ["¥199", ""] }
+        }
+    };
+
+    let mode = "new";
+    let season = "newyear";
+
+    function render() {
+        const m = DATA[mode];
+        const s = SEASONS[season];
+        const prices = mode === "new" ? s.newPrices : s.oldPrices;
+
+        document.getElementById("promo-text").textContent = s.text;
+        document.getElementById("mode-hint").textContent = m.hint;
+        document.getElementById("current-price-val").textContent = mode === "new" ? s.badgeNew : s.badgeOld;
+
+        ["left", "center", "right"].forEach(side => {
+            document.getElementById(`${side}-title`).textContent = m[side].title;
+            document.getElementById(`${side}-desc`).textContent = m[side].desc;
+            document.getElementById(`${side}-price`).textContent = prices[side][0];
+            document.getElementById(`${side}-old`).textContent = prices[side][1];
+            document.getElementById(`${side}-btn`).textContent = m[side].btn;
+            document.getElementById(`${side}-btn`).href = m[side].href;
+            document.getElementById(`${side}-bullets`).innerHTML =
+                m[side].bullets.map(b => `<li>${b}</li>`).join("");
+        });
+    }
+
+    document.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            mode = btn.dataset.mode;
+            render();
+        });
+    });
+
+    document.getElementById("season-select").addEventListener("change", e => {
+        season = e.target.value;
+        render();
+    });
+
+    render();
+</script>
+<script src="assets/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
