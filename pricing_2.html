@@ -1,0 +1,257 @@
+<section class="pricing-tabs-section" id="pricing">
+  <!-- 顶部胶囊式 Tab 切换栏 -->
+  <div class="pill-tabs" role="tablist" aria-label="节日优惠切换">
+    <button type="button" class="pill-tab active" data-promo="base">常规标准价</button>
+    <button type="button" class="pill-tab" data-promo="christmas">圣诞特惠</button>
+    <button type="button" class="pill-tab" data-promo="newyear">元旦特惠</button>
+    <button type="button" class="pill-tab" data-promo="spring">春节特惠</button>
+  </div>
+
+  <!-- 当前活动提示条（常规价时自动隐藏） -->
+  <div id="promo-banner" class="promo-banner" style="display: none;">
+    <span class="promo-tag" id="promo-tag">限时活动</span>
+    <strong id="promo-title"></strong>
+    <span class="promo-time" id="promo-time"></span>
+  </div>
+
+  <!-- 价格卡片网格 -->
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3>免费体验版</h3>
+      <div class="price-box"><span class="price-now">¥0</span></div>
+      <p class="price-note">7天完整体验，到期限3套，看广告解锁配额</p>
+    </div>
+
+    <div class="price-card">
+      <h3>月卡 30天（T30）</h3>
+      <div class="price-box">
+        <span class="price-old" data-key="m30"></span>
+        <span class="price-now" data-price="m30">¥19.9</span>
+      </div>
+      <p class="price-note">无限房源 / 导入导出 / 去广告（不含云同步）</p>
+    </div>
+
+    <div class="price-card">
+      <h3>季卡 90天（T90）</h3>
+      <div class="price-box">
+        <span class="price-old" data-key="m90"></span>
+        <span class="price-now" data-price="m90">¥49.9</span>
+      </div>
+      <p class="price-note">同月卡权益，90天周期</p>
+    </div>
+
+    <div class="price-card">
+      <h3>半年卡 180天（H180）</h3>
+      <div class="price-box">
+        <span class="price-old" data-key="h180"></span>
+        <span class="price-now" data-price="h180">¥79</span>
+      </div>
+      <p class="price-note">同月卡权益，180天周期</p>
+    </div>
+
+    <div class="price-card">
+      <h3>年卡 365天（Y365）</h3>
+      <div class="price-box">
+        <span class="price-old" data-key="y365"></span>
+        <span class="price-now" data-price="y365">¥99</span>
+      </div>
+      <p class="price-note">同月卡权益，365天周期（原价¥99~109）</p>
+    </div>
+
+    <div class="price-card highlight">
+      <h3>多机同步版（PC+手机）</h3>
+      <div class="price-box">
+        <span class="price-old" data-key="sync"></span>
+        <span class="price-now" data-price="sync">¥589</span>
+      </div>
+      <p class="price-note">支持跨端同步与本地加密备份</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing-tabs-section {
+    max-width: 1080px;
+    margin: 20px auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  /* 胶囊式 Tab 容器 */
+  .pill-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px;
+    margin-bottom: 16px;
+    background: #f1f5f9;
+    border-radius: 999px;
+  }
+
+  .pill-tab {
+    border: none;
+    background: transparent;
+    color: #475569;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .pill-tab:hover {
+    color: #0f172a;
+  }
+
+  .pill-tab.active {
+    background: #dc2626;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.28);
+  }
+
+  /* 活动横幅 */
+  .promo-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #dc2626, #b91c1c);
+    color: #fff;
+  }
+  .promo-tag {
+    background: #fef08a;
+    color: #991b1b;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .promo-time {
+    font-size: 0.88rem;
+    opacity: 0.92;
+    margin-left: auto;
+  }
+
+  /* 卡片布局 */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .price-card {
+    border: 1px solid #d9e2ec;
+    border-radius: 12px;
+    padding: 16px;
+    background: #fff;
+  }
+  .price-card.highlight {
+    border-color: #2563eb;
+    background: #f8fbff;
+  }
+  .price-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    color: #0f172a;
+  }
+  .price-box {
+    margin: 8px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .price-old {
+    color: #94a3b8;
+    text-decoration: line-through;
+    font-size: 0.95rem;
+  }
+  .price-now {
+    color: #dc2626;
+    font-size: 1.45rem;
+    font-weight: 700;
+  }
+  .price-note {
+    color: #475569;
+    font-size: 0.88rem;
+    margin: 0;
+  }
+</style>
+
+<script>
+  // 常规原价
+  const BASE_PRICES = {
+    m30: "¥19.9",
+    m90: "¥49.9",
+    h180: "¥79",
+    y365: "¥99",
+    sync: "¥589"
+  };
+
+  // 不同节日 Tab 对应的活动数据（可按实际价格随时修改）
+  const PROMOS = {
+    base: null,
+    christmas: {
+      tag: "圣诞特惠",
+      title: "圣诞节限时优惠进行中",
+      time: "12月24日–12月26日",
+      prices: { m30: "¥16.9", m90: "¥39.9", h180: "¥69", y365: "¥89", sync: "¥499" }
+    },
+    newyear: {
+      tag: "元旦特惠",
+      title: "2027 元旦跨年优惠",
+      time: "12月31日–1月3日",
+      prices: { m30: "¥16.9", m90: "¥42.9", h180: "¥69", y365: "¥89", sync: "¥529" }
+    },
+    spring: {
+      tag: "春节特惠",
+      title: "新春开工限时优惠",
+      time: "具体时间待定",
+      prices: { m30: "¥15.9", m90: "¥39.9", h180: "¥65", y365: "¥85", sync: "¥499" }
+    }
+  };
+
+  function switchPromo(promoKey) {
+    // 1. 更新胶囊高亮
+    document.querySelectorAll(".pill-tab").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.promo === promoKey);
+    });
+
+    const promo = PROMOS[promoKey];
+    const banner = document.getElementById("promo-banner");
+
+    // 2. 更新横幅
+    if (!promo) {
+      banner.style.display = "none";
+    } else {
+      banner.style.display = "flex";
+      document.getElementById("promo-tag").textContent = promo.tag;
+      document.getElementById("promo-title").textContent = promo.title;
+      document.getElementById("promo-time").textContent = promo.time;
+    }
+
+    // 3. 更新价格与划线原价
+    Object.keys(BASE_PRICES).forEach(key => {
+      const oldEl = document.querySelector(`[data-key="${key}"]`);
+      const nowEl = document.querySelector(`[data-price="${key}"]`);
+      if (!oldEl || !nowEl) return;
+
+      if (promo && promo.prices[key] && promo.prices[key] !== BASE_PRICES[key]) {
+        oldEl.textContent = BASE_PRICES[key];
+        nowEl.textContent = promo.prices[key];
+      } else {
+        oldEl.textContent = "";
+        nowEl.textContent = BASE_PRICES[key];
+      }
+    });
+  }
+
+  // 绑定点击事件
+  document.querySelectorAll(".pill-tab").forEach(btn => {
+    btn.addEventListener("click", () => switchPromo(btn.dataset.promo));
+  });
+
+  // 默认打开的 Tab（可改成 "base" / "christmas" / "newyear" / "spring"）
+  switchPromo("newyear");
+</script>
