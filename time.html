@@ -107,42 +107,48 @@
             gap: 6px;
         }
 
-        /* 三栏交叠结构：手机端也强制横向平放 */
+        /* 三栏主副层次：圆角 + 顶部色带 + 中间主卡微放大，不硬切边框 */
         .stage-grid {
             display: grid;
-            grid-template-columns: 1fr 1.15fr 1fr;
-            align-items: stretch;
-            margin: 10px 0 24px;
+            grid-template-columns: 1fr 1.14fr 1fr;
+            align-items: center;
+            gap: 12px;
+            margin: 14px 0 24px;
         }
 
         .frame-card {
             background: #fff;
-            border: 3px solid var(--az-green);
-            padding: 20px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 20px 18px;
             display: flex;
             flex-direction: column;
             position: relative;
             min-width: 0;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
 
         .frame-left {
-            margin-top: 22px;
-            margin-right: -14px;
+            border-top: 4px solid var(--az-green);
+            margin: 0;
+            z-index: 1;
+        }
+
+        .frame-right {
+            border-top: 4px solid #334155;
+            margin: 0;
             z-index: 1;
         }
 
         .frame-center {
-            border: 4px solid var(--az-red);
+            border: 2px solid var(--az-red);
+            border-top: 5px solid var(--az-red);
             z-index: 3;
-            box-shadow: 0 12px 28px rgba(220, 38, 38, 0.14);
-            background: #fffdfd;
-        }
-
-        .frame-right {
-            border-color: var(--az-red);
-            margin-top: 22px;
-            margin-left: -14px;
-            z-index: 2;
+            transform: scale(1.03);
+            box-shadow: 0 14px 32px rgba(220, 38, 38, 0.14);
+            background: #ffffff;
+            padding: 24px 20px;
         }
 
         .frame-title {
@@ -220,15 +226,23 @@
         .frame-right .buy-btn { background: #334155; }
 
         .corner-check {
-            width: 22px;
-            height: 22px;
-            border: 3px solid var(--az-green);
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
             display: inline-grid;
             place-items: center;
-            font-size: 0.8rem;
-            font-weight: 900;
-            color: var(--az-green);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #475569;
             flex-shrink: 0;
+        }
+
+        .frame-center .corner-check {
+            border-color: #fecaca;
+            background: #fef2f2;
+            color: var(--az-red);
         }
 
         /* 手机端仅缩小字号与间距，保持横向平放不竖堆 */
@@ -238,18 +252,18 @@
             .season-pill { padding: 5px 8px; font-size: 0.8rem; gap: 3px; }
             .season-pill select { font-size: 0.8rem; }
             .promo-strip { font-size: 0.8rem; padding: 8px 10px; }
-            .frame-card { padding: 12px 8px; }
-            .frame-left { margin-top: 16px; margin-right: -10px; }
-            .frame-right { margin-top: 16px; margin-left: -10px; }
-            .frame-title { font-size: 0.92rem; }
-            .frame-center .frame-title { font-size: 1.02rem; }
+            .stage-grid { gap: 6px; }
+            .frame-card { border-radius: 10px; padding: 12px 9px; }
+            .frame-center { transform: none; padding: 14px 10px; }
+            .frame-title { font-size: 0.9rem; }
+            .frame-center .frame-title { font-size: 0.98rem; }
             .price-old { font-size: 0.72rem; }
-            .price-now { font-size: 1.15rem; }
-            .frame-center .price-now { font-size: 1.28rem; }
-            .frame-desc, .frame-bullets { font-size: 0.75rem; line-height: 1.38; }
+            .price-now { font-size: 1.12rem; }
+            .frame-center .price-now { font-size: 1.26rem; }
+            .frame-desc, .frame-bullets { font-size: 0.74rem; line-height: 1.38; }
             .frame-bullets { padding-left: 13px; margin-bottom: 10px; }
-            .buy-btn { padding: 6px 7px; font-size: 0.74rem; }
-            .corner-check { width: 18px; height: 18px; border-width: 2px; font-size: 0.68rem; }
+            .buy-btn { padding: 6px 8px; font-size: 0.74rem; }
+            .corner-check { width: 18px; height: 18px; font-size: 0.68rem; }
         }
 
         /* 月卡/年卡激活说明区 */
@@ -357,7 +371,6 @@
 </nav>
 
 <div class="page-section active">
-    <!-- 与主页一致的 Hero 顶部区 -->
     <section class="hero">
         <div class="container">
             <h1>价格与售后 · 正版授权</h1>
@@ -389,9 +402,8 @@
                 <span id="mode-hint">当前：新用户购买通道</span>
             </div>
 
-            <!-- 三栏交叠横向平放结构 -->
+            <!-- 三栏横向平放结构 -->
             <section class="stage-grid" aria-label="授权方案对比">
-                <!-- 左框 -->
                 <article class="frame-card frame-left">
                     <h3 class="frame-title" id="left-title">手机端（含WDA）</h3>
                     <div class="price-row">
@@ -409,7 +421,6 @@
                     </div>
                 </article>
 
-                <!-- 中框（主位红框凸出） -->
                 <article class="frame-card frame-center">
                     <h3 class="frame-title" id="center-title">双机组织 589</h3>
                     <div class="price-row">
@@ -428,7 +439,6 @@
                     </div>
                 </article>
 
-                <!-- 右框 -->
                 <article class="frame-card frame-right">
                     <h3 class="frame-title" id="right-title">电脑端 单机</h3>
                     <div class="price-row">
