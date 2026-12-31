@@ -1,257 +1,367 @@
-<section class="pricing-tabs-section" id="pricing">
-  <!-- 顶部胶囊式 Tab 切换栏 -->
-  <div class="pill-tabs" role="tablist" aria-label="节日优惠切换">
-    <button type="button" class="pill-tab active" data-promo="base">常规标准价</button>
-    <button type="button" class="pill-tab" data-promo="christmas">圣诞特惠</button>
-    <button type="button" class="pill-tab" data-promo="newyear">元旦特惠</button>
-    <button type="button" class="pill-tab" data-promo="spring">春节特惠</button>
+<section class="auth-purchase-section" id="auth-purchase">
+  <div class="auth-section-header">
+    <h2>正版软件授权购买</h2>
+    <div class="tier-picker">
+      <label for="price-tier-select">价目档位</label>
+      <select id="price-tier-select" aria-label="选择价格档位">
+        <option value="regular" selected>常规价</option>
+        <option value="newyear">元旦价</option>
+        <option value="christmas">圣诞价</option>
+      </select>
+    </div>
   </div>
 
-  <!-- 当前活动提示条（常规价时自动隐藏） -->
-  <div id="promo-banner" class="promo-banner" style="display: none;">
-    <span class="promo-tag" id="promo-tag">限时活动</span>
-    <strong id="promo-title"></strong>
-    <span class="promo-time" id="promo-time"></span>
-  </div>
+  <div id="tier-promo-bar" class="tier-promo-bar" style="display: none;"></div>
 
-  <!-- 价格卡片网格 -->
-  <div class="pricing-grid">
-    <div class="price-card">
-      <h3>免费体验版</h3>
-      <div class="price-box"><span class="price-now">¥0</span></div>
-      <p class="price-note">7天完整体验，到期限3套，看广告解锁配额</p>
+  <div class="auth-cards-grid">
+    <!-- 左卡：Windows 桌面版 -->
+    <div class="auth-card card-blue">
+      <div class="auth-card-top">
+        <div class="auth-icon">🪟</div>
+        <h3>Windows 桌面版</h3>
+      </div>
+      <p class="auth-desc">适合长期使用、数据量大的房东，包含完整功能与本地加密备份。</p>
+      <div class="auth-price-row">
+        <span class="auth-old" data-old="pc"></span>
+        <span class="auth-now" data-now="pc">¥299</span>
+      </div>
+      <button type="button" class="auth-btn-outline" onclick="openPolicyModal('pc')">查看价格与换机政策</button>
+      <a class="auth-btn-solid" href="#buy-pc">前往平台购买</a>
     </div>
 
-    <div class="price-card">
-      <h3>月卡 30天（T30）</h3>
-      <div class="price-box">
-        <span class="price-old" data-key="m30"></span>
-        <span class="price-now" data-price="m30">¥19.9</span>
+    <!-- 中卡：可切换 单机价 / 套餐价 / 老客户 -->
+    <div class="auth-card card-green card-center-switcher">
+      <div class="center-pills" role="tablist" aria-label="中间方案切换">
+        <button type="button" class="center-pill active" data-mode="single">单机价</button>
+        <button type="button" class="center-pill" data-mode="bundle">套餐价</button>
+        <button type="button" class="center-pill" data-mode="loyalty">老客户</button>
       </div>
-      <p class="price-note">无限房源 / 导入导出 / 去广告（不含云同步）</p>
+
+      <div class="auth-card-top">
+        <div class="auth-icon" id="center-icon">📊</div>
+        <h3 id="center-title">单机授权方案</h3>
+      </div>
+      <p class="auth-desc" id="center-desc">零安装或单机本地使用，适合房源较少、暂不需要跨端同步的房东。</p>
+
+      <div class="auth-price-row">
+        <span class="auth-old" data-old="center"></span>
+        <span class="auth-now" data-now="center">¥199</span>
+      </div>
+      <p class="center-subnote" id="center-subnote">额外 PC 基础 Key（无同步），如需同步另加 ¥99</p>
+
+      <button type="button" class="auth-btn-outline" onclick="openPolicyModal('center')">查看价格详情</button>
+      <a class="auth-btn-solid" id="center-buy-link" href="#buy-center">前往平台购买</a>
     </div>
 
-    <div class="price-card">
-      <h3>季卡 90天（T90）</h3>
-      <div class="price-box">
-        <span class="price-old" data-key="m90"></span>
-        <span class="price-now" data-price="m90">¥49.9</span>
+    <!-- 右卡：APP 高级版 (Pro) -->
+    <div class="auth-card card-purple">
+      <div class="auth-card-top">
+        <div class="auth-icon">📱</div>
+        <h3>APP 高级版 (Pro)</h3>
       </div>
-      <p class="price-note">同月卡权益，90天周期</p>
-    </div>
-
-    <div class="price-card">
-      <h3>半年卡 180天（H180）</h3>
-      <div class="price-box">
-        <span class="price-old" data-key="h180"></span>
-        <span class="price-now" data-price="h180">¥79</span>
+      <p class="auth-desc">解锁多端同步、无限房间、账单导出等高级功能，支持周期激活或买断。</p>
+      <div class="auth-price-row">
+        <span class="auth-old" data-old="pro"></span>
+        <span class="auth-now" data-now="pro">¥589</span>
       </div>
-      <p class="price-note">同月卡权益，180天周期</p>
-    </div>
-
-    <div class="price-card">
-      <h3>年卡 365天（Y365）</h3>
-      <div class="price-box">
-        <span class="price-old" data-key="y365"></span>
-        <span class="price-now" data-price="y365">¥99</span>
-      </div>
-      <p class="price-note">同月卡权益，365天周期（原价¥99~109）</p>
-    </div>
-
-    <div class="price-card highlight">
-      <h3>多机同步版（PC+手机）</h3>
-      <div class="price-box">
-        <span class="price-old" data-key="sync"></span>
-        <span class="price-now" data-price="sync">¥589</span>
-      </div>
-      <p class="price-note">支持跨端同步与本地加密备份</p>
+      <button type="button" class="auth-btn-outline" onclick="openPolicyModal('pro')">查看价格详情</button>
+      <a class="auth-btn-solid" href="#buy-pro">前往平台购买</a>
     </div>
   </div>
 </section>
 
 <style>
-  .pricing-tabs-section {
+  .auth-purchase-section {
     max-width: 1080px;
-    margin: 20px auto;
+    margin: 24px auto;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   }
-
-  /* 胶囊式 Tab 容器 */
-  .pill-tabs {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 6px;
-    margin-bottom: 16px;
-    background: #f1f5f9;
-    border-radius: 999px;
-  }
-
-  .pill-tab {
-    border: none;
-    background: transparent;
-    color: #475569;
-    padding: 8px 18px;
-    border-radius: 999px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .pill-tab:hover {
-    color: #0f172a;
-  }
-
-  .pill-tab.active {
-    background: #dc2626;
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.28);
-  }
-
-  /* 活动横幅 */
-  .promo-banner {
+  .auth-section-header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
-    padding: 12px 16px;
-    margin-bottom: 16px;
-    border-radius: 10px;
-    background: linear-gradient(90deg, #dc2626, #b91c1c);
-    color: #fff;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
   }
-  .promo-tag {
-    background: #fef08a;
-    color: #991b1b;
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-  .promo-time {
-    font-size: 0.88rem;
-    opacity: 0.92;
-    margin-left: auto;
-  }
-
-  /* 卡片布局 */
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
-  }
-  .price-card {
-    border: 1px solid #d9e2ec;
-    border-radius: 12px;
-    padding: 16px;
-    background: #fff;
-  }
-  .price-card.highlight {
-    border-color: #2563eb;
-    background: #f8fbff;
-  }
-  .price-card h3 {
-    margin: 0 0 6px;
-    font-size: 1.05rem;
+  .auth-section-header h2 {
+    margin: 0;
+    font-size: 1.35rem;
     color: #0f172a;
   }
-  .price-box {
-    margin: 8px 0;
-    display: flex;
-    align-items: baseline;
+  .tier-picker {
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.9rem;
+    color: #334155;
   }
-  .price-old {
-    color: #94a3b8;
-    text-decoration: line-through;
-    font-size: 0.95rem;
+  .tier-picker select {
+    border: none;
+    background: transparent;
+    font-weight: 700;
+    color: #0f172a;
+    cursor: pointer;
+    outline: none;
   }
-  .price-now {
-    color: #dc2626;
-    font-size: 1.45rem;
+  .tier-promo-bar {
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .auth-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 860px) {
+    .auth-cards-grid { grid-template-columns: 1fr; }
+  }
+  .auth-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #2563eb;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  }
+  .card-blue { border-top-color: #1d6fa5; }
+  .card-green { border-top-color: #16a34a; }
+  .card-purple { border-top-color: #7e22ce; }
+
+  .center-pills {
+    display: flex;
+    gap: 6px;
+    padding: 4px;
+    background: #f1f5f9;
+    border-radius: 999px;
+  }
+  .center-pill {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 6px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .center-pill.active {
+    background: #16a34a;
+    color: #fff;
+  }
+
+  .auth-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .auth-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+  }
+  .auth-card h3 { margin: 0; font-size: 1.12rem; color: #0f172a; }
+  .auth-desc { margin: 0; color: #475569; font-size: 0.92rem; line-height: 1.5; }
+  .auth-price-row { display: flex; align-items: baseline; gap: 8px; margin-top: auto; }
+  .auth-old { color: #94a3b8; text-decoration: line-through; font-size: 0.95rem; }
+  .auth-now { color: #0f172a; font-size: 1.55rem; font-weight: 800; }
+  .center-subnote { margin: -4px 0 0; font-size: 0.82rem; color: #64748b; }
+
+  .auth-btn-outline {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #0f172a;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .card-blue .auth-btn-outline { border-color: #1d6fa5; color: #1d6fa5; }
+  .card-green .auth-btn-outline { border-color: #16a34a; color: #16a34a; }
+  .card-purple .auth-btn-outline { border-color: #7e22ce; color: #7e22ce; }
+
+  .auth-btn-solid {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px 12px;
     font-weight: 700;
   }
-  .price-note {
-    color: #475569;
-    font-size: 0.88rem;
-    margin: 0;
-  }
+  .card-blue .auth-btn-solid { background: #1d6fa5; }
+  .card-green .auth-btn-solid { background: #16a34a; }
+  .card-purple .auth-btn-solid { background: #7e22ce; }
 </style>
 
 <script>
-  // 常规原价
-  const BASE_PRICES = {
-    m30: "¥19.9",
-    m90: "¥49.9",
-    h180: "¥79",
-    y365: "¥99",
-    sync: "¥589"
-  };
-
-  // 不同节日 Tab 对应的活动数据（可按实际价格随时修改）
-  const PROMOS = {
-    base: null,
-    christmas: {
-      tag: "圣诞特惠",
-      title: "圣诞节限时优惠进行中",
-      time: "12月24日–12月26日",
-      prices: { m30: "¥16.9", m90: "¥39.9", h180: "¥69", y365: "¥89", sync: "¥499" }
+  const TIER_DATA = {
+    regular: {
+      banner: "",
+      pc: { now: "¥299", old: "" },
+      pro: { now: "¥589", old: "" },
+      center: {
+        single: {
+          icon: "💻",
+          title: "单机价（PC 基础 Key）",
+          desc: "本地单机使用，不含云端同步；适合独立电脑管账。",
+          subnote: "原价 ¥299，如需同步另加 ¥99 同步 Key",
+          now: "¥299",
+          old: "",
+          link: "#buy-pc-single"
+        },
+        bundle: {
+          icon: "📦",
+          title: "套餐价（年卡/季卡组合）",
+          desc: "含月卡/季卡/半年卡/年卡激活档位，适合超过 3 套房源。",
+          subnote: "到期降回限定 3 套，原有数据保留仅可浏览",
+          now: "¥99",
+          old: "",
+          link: "#buy-bundle"
+        },
+        loyalty: {
+          icon: "🔑",
+          title: "老客户增机与升级",
+          desc: "额外 PC 基础 Key 享老客特惠；升级同步版按补差计算。",
+          subnote: "纯增机保留旧码新增设备码；升级/换机旧码作废",
+          now: "¥199",
+          old: "¥299",
+          link: "#buy-loyalty"
+        }
+      }
     },
     newyear: {
-      tag: "元旦特惠",
-      title: "2027 元旦跨年优惠",
-      time: "12月31日–1月3日",
-      prices: { m30: "¥16.9", m90: "¥42.9", h180: "¥69", y365: "¥89", sync: "¥529" }
+      banner: "🎉 元旦特惠进行中：常规价与老客户增机同步享节日折扣，下单前可核对机器码。",
+      pc: { now: "¥269", old: "¥299" },
+      pro: { now: "¥529", old: "¥589" },
+      center: {
+        single: {
+          icon: "💻",
+          title: "单机价 · 元旦特惠",
+          desc: "本地单机使用，不含云端同步；适合独立电脑管账。",
+          subnote: "元旦立减，如需同步另加 ¥99 同步 Key",
+          now: "¥259",
+          old: "¥299",
+          link: "#buy-pc-single-ny"
+        },
+        bundle: {
+          icon: "📦",
+          title: "套餐价 · 元旦特惠",
+          desc: "年卡/多周期激活组合优惠，适合批量导入与导出明细。",
+          subnote: "到期降回限定 3 套，原有数据保留仅可浏览",
+          now: "¥89",
+          old: "¥99",
+          link: "#buy-bundle-ny"
+        },
+        loyalty: {
+          icon: "🔑",
+          title: "老客户增机 · 元旦特惠",
+          desc: "额外 PC 基础 Key 专属折上折，仅限已购老客户核验。",
+          subnote: "纯增机保留旧码新增设备码；升级/换机旧码作废",
+          now: "¥179",
+          old: "¥299",
+          link: "#buy-loyalty-ny"
+        }
+      }
     },
-    spring: {
-      tag: "春节特惠",
-      title: "新春开工限时优惠",
-      time: "具体时间待定",
-      prices: { m30: "¥15.9", m90: "¥39.9", h180: "¥65", y365: "¥85", sync: "¥499" }
+    christmas: {
+      banner: "🎄 圣诞特惠档：节日活动价已归档展示，可随时切回常规价或元旦价。",
+      pc: { now: "¥259", old: "¥299" },
+      pro: { now: "¥499", old: "¥589" },
+      center: {
+        single: {
+          icon: "💻",
+          title: "单机价 · 圣诞特惠",
+          desc: "本地单机使用，不含云端同步。",
+          subnote: "如需同步另加 ¥99 同步 Key",
+          now: "¥249",
+          old: "¥299",
+          link: "#buy-pc-single-xm"
+        },
+        bundle: {
+          icon: "📦",
+          title: "套餐价 · 圣诞特惠",
+          desc: "周期激活套餐优惠，支持数据导入与明细导出。",
+          subnote: "到期降回限定 3 套，原有数据保留仅可浏览",
+          now: "¥89",
+          old: "¥99",
+          link: "#buy-bundle-xm"
+        },
+        loyalty: {
+          icon: "🔑",
+          title: "老客户增机 · 圣诞特惠",
+          desc: "额外 PC 基础 Key 圣诞特惠。",
+          subnote: "纯增机保留旧码新增设备码",
+          now: "¥169",
+          old: "¥299",
+          link: "#buy-loyalty-xm"
+        }
+      }
     }
   };
 
-  function switchPromo(promoKey) {
-    // 1. 更新胶囊高亮
-    document.querySelectorAll(".pill-tab").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.promo === promoKey);
-    });
+  let currentTier = "regular";
+  let currentMode = "single";
 
-    const promo = PROMOS[promoKey];
-    const banner = document.getElementById("promo-banner");
-
-    // 2. 更新横幅
-    if (!promo) {
-      banner.style.display = "none";
+  function renderPricing() {
+    const tier = TIER_DATA[currentTier];
+    const bar = document.getElementById("tier-promo-bar");
+    if (tier.banner) {
+      bar.style.display = "block";
+      bar.textContent = tier.banner;
     } else {
-      banner.style.display = "flex";
-      document.getElementById("promo-tag").textContent = promo.tag;
-      document.getElementById("promo-title").textContent = promo.title;
-      document.getElementById("promo-time").textContent = promo.time;
+      bar.style.display = "none";
     }
 
-    // 3. 更新价格与划线原价
-    Object.keys(BASE_PRICES).forEach(key => {
-      const oldEl = document.querySelector(`[data-key="${key}"]`);
-      const nowEl = document.querySelector(`[data-price="${key}"]`);
-      if (!oldEl || !nowEl) return;
+    ["pc", "pro"].forEach(k => {
+      document.querySelector(`[data-now="${k}"]`).textContent = tier[k].now;
+      document.querySelector(`[data-old="${k}"]`).textContent = tier[k].old;
+    });
 
-      if (promo && promo.prices[key] && promo.prices[key] !== BASE_PRICES[key]) {
-        oldEl.textContent = BASE_PRICES[key];
-        nowEl.textContent = promo.prices[key];
-      } else {
-        oldEl.textContent = "";
-        nowEl.textContent = BASE_PRICES[key];
-      }
+    const c = tier.center[currentMode];
+    document.getElementById("center-icon").textContent = c.icon;
+    document.getElementById("center-title").textContent = c.title;
+    document.getElementById("center-desc").textContent = c.desc;
+    document.getElementById("center-subnote").textContent = c.subnote;
+    document.querySelector('[data-now="center"]').textContent = c.now;
+    document.querySelector('[data-old="center"]').textContent = c.old;
+    document.getElementById("center-buy-link").href = c.link;
+
+    document.querySelectorAll(".center-pill").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.mode === currentMode);
     });
   }
 
-  // 绑定点击事件
-  document.querySelectorAll(".pill-tab").forEach(btn => {
-    btn.addEventListener("click", () => switchPromo(btn.dataset.promo));
+  document.getElementById("price-tier-select").addEventListener("change", e => {
+    currentTier = e.target.value;
+    renderPricing();
   });
 
-  // 默认打开的 Tab（可改成 "base" / "christmas" / "newyear" / "spring"）
-  switchPromo("newyear");
+  document.querySelectorAll(".center-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentMode = btn.dataset.mode;
+      renderPricing();
+    });
+  });
+
+  renderPricing();
 </script>
