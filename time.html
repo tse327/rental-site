@@ -26,14 +26,15 @@
             --az-amber-border: #d97706;
         }
 
-        /* 留足左右呼吸空间，避免大宽顶边 */
+        /* 收窄主内容容器，两边多留白，居中在红框内 */
         .pricing-main {
-            max-width: 1020px;
+            width: 100%;
+            max-width: 780px;
             margin: 0 auto;
-            padding: 32px 20px 56px;
+            padding: 28px 24px 56px;
         }
 
-        /* 顶部选项：居中、像图二胶囊分段 + 右侧当前价 + 档位 */
+        /* 顶部选项：居中、胶囊分段 + 当前价 + 档位 */
         .switcher-center {
             display: flex;
             flex-wrap: wrap;
@@ -116,11 +117,11 @@
             outline: none;
         }
 
-        /* 活动提示条：完整包裹、不溢出 */
+        /* 活动提示条：同步收窄、完整包裹 */
         .promo-strip {
-            margin: 0 auto 22px;
-            max-width: 900px;
-            padding: 11px 16px;
+            margin: 0 auto 20px;
+            max-width: 100%;
+            padding: 10px 16px;
             border-radius: 12px;
             background: #fef2f2;
             border: 1px solid #fecaca;
@@ -145,17 +146,17 @@
 
         .stage-grid {
             display: grid;
-            grid-template-columns: 1fr 1.14fr 1fr;
+            grid-template-columns: 1fr 1.12fr 1fr;
             align-items: center;
-            gap: 14px;
-            min-width: 680px;
+            gap: 12px;
+            min-width: 0;
         }
 
         .frame-card {
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
             border-radius: 16px;
-            padding: 20px 18px;
+            padding: 16px 14px;
             display: flex;
             flex-direction: column;
             min-width: 0;
@@ -175,18 +176,18 @@
             border-top: 5px solid var(--az-red);
             transform: scale(1.02);
             box-shadow: 0 14px 30px rgba(220, 38, 38, 0.14);
-            padding: 24px 20px;
+            padding: 20px 16px;
         }
 
         .frame-title {
             margin: 0 0 8px;
-            font-size: 1.12rem;
+            font-size: 1.08rem;
             font-weight: 800;
             color: #0f172a;
         }
 
         .frame-center .frame-title {
-            font-size: 1.26rem;
+            font-size: 1.22rem;
             color: var(--az-red);
         }
 
@@ -201,30 +202,30 @@
         .price-old {
             color: #94a3b8;
             text-decoration: line-through;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
         }
 
         .price-now {
-            font-size: 1.48rem;
+            font-size: 1.42rem;
             font-weight: 900;
             color: #0f172a;
         }
 
         .frame-center .price-now {
             color: var(--az-red);
-            font-size: 1.78rem;
+            font-size: 1.72rem;
         }
 
         .frame-desc {
             margin: 0 0 10px;
             color: #475569;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
         }
 
         .frame-bullets {
             margin: 0 0 16px;
             padding-left: 16px;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             color: #334155;
         }
 
@@ -239,12 +240,12 @@
         .buy-btn {
             display: inline-block;
             text-decoration: none;
-            padding: 8px 14px;
+            padding: 8px 13px;
             border-radius: 9px;
             font-weight: 700;
             color: #fff;
             background: var(--az-red);
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             white-space: nowrap;
         }
 
@@ -274,7 +275,7 @@
 
         @media (max-width: 640px) {
             .pricing-main {
-                padding: 22px 14px 40px;
+                padding: 20px 18px 40px;
             }
             .seg-btn {
                 padding: 6px 12px;
@@ -286,31 +287,31 @@
                 font-size: 0.8rem;
             }
             .stage-grid {
-                min-width: 610px;
+                min-width: 580px;
                 gap: 10px;
             }
             .frame-card {
-                padding: 16px 13px;
+                padding: 15px 12px;
             }
             .frame-center {
                 transform: none;
-                padding: 18px 14px;
+                padding: 17px 13px;
             }
         }
 
         /* 月卡/年卡激活说明区 */
         .section-card {
-            margin-top: 24px;
+            margin-top: 20px;
             background: #fff;
             border: 1px solid var(--az-border);
             border-radius: 14px;
-            padding: 22px;
+            padding: 18px;
             box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
         }
 
         .section-card h2 {
             margin: 0 0 8px;
-            font-size: 1.22rem;
+            font-size: 1.2rem;
             font-weight: 700;
             color: #0f172a;
         }
@@ -318,8 +319,8 @@
         .tiers-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 12px;
-            margin: 14px 0;
+            gap: 10px;
+            margin: 12px 0;
         }
 
         @media (max-width: 640px) {
@@ -331,7 +332,7 @@
             border: 1px solid var(--az-border);
             background: #f8fafc;
             border-radius: 12px;
-            padding: 13px;
+            padding: 12px;
             display: flex;
             flex-direction: column;
             gap: 3px;
