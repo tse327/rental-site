@@ -146,7 +146,7 @@
     <div class="controls-bar">
       <div class="tab-group" role="tablist" aria-label="产品版本切换">
         <button class="tab-btn active" data-edition="commercial" role="tab">商业版／私有云联机版</button>
-        <button class="tab-btn" data-edition="sync" role="tab">跨端同步版（RentSync）</button>
+        <button class="tab-btn" data-edition="sync" role="tab">老客户升级优惠</button>
       </div>
       <div class="mode-select-wrap">
         <label for="tierSelect">当前价格档位：</label>
@@ -254,25 +254,25 @@
         },
         cards: [
           {
-            ribbon: "免费体验", featured: false, name: "免费体验版（Free）",
-            desc: "先试用核心记账与抄表流程，适合房源较少或初次体验的用户。",
-            prices: { newyear: { current: "¥0", original: "¥128", save: "免费体验" }, promo: { current: "¥0", original: "¥168", save: "免费体验" }, discount: { current: "¥0", original: "¥148", save: "免费体验" }, standard: { current: "¥0", original: "¥198", save: "免费体验" } },
+            ribbon: "升级同步", featured: false, name: "手机升同步 / 增机",
+            desc: "电脑单机升级多机同步 补差 ¥390；增1台手机 ¥249.",
+            prices: { newyear: { current: "¥249", original: "¥390", save: "立省141" }, promo: { current: "¥249", original: "¥390", save: "立省141" }, discount: { current: "¥0", original: "¥148", save: "免费体验" }, standard: { current: "¥0", original: "¥198", save: "免费体验" } },
             unit: "免费使用 / 基础功能",
-            features: [ { ok: true, text: "基础房源与水电抄表账单管理" }, { ok: true, text: "可通过激励广告解锁部分临时额度" }, { ok: false, text: "房源数量与跨端同步功能受限" }, { ok: false, text: "包含广告提示" } ],
+            features: [ { ok: true, text: "升级/打印机：发新码,旧码作废" }, { ok: true, text: "换新机首年首次可免费（核验旧机）" } ],
             cta: "免费下载体验", link: "#download-sync-free"
           },
           {
-            ribbon: "⭐ 推荐主推 · 终身买断", featured: true, name: "RentSync 跨端同步版",
-            desc: "PC 端 + 手机端 + WebDAV 同步，无限房源且无广告，一次买断终身使用。",
-            prices: { newyear: { current: "¥128", original: "¥298", save: "立省 ¥170" }, promo: { current: "¥168", original: "¥298", save: "立省 ¥130" }, discount: { current: "¥148", original: "¥298", save: "立省 ¥150" }, standard: { current: "¥198", original: "¥298", save: "立省 ¥100" } },
+            ribbon: "⭐ 推荐主推 · 终身买断", featured: true, name: "双机升级/补差",
+            desc: "PC单机升多机同步补差¥289 （¥298-¥589）*旧PC激活码作废".
+            prices: { newyear: { current: "¥288", }, promo: { current: "¥288", original: "¥298" }, discount: { current: "¥288", original: "¥298", save: "立省 ¥10" }, standard: { current: "¥288", original: "¥298", save: "立省 ¥10" } },
             unit: "一次性买断 / 跨端同步完整版",
-            features: [ { ok: true, text: "PC 端 + 手机端跨端协作使用" }, { ok: true, text: "支持 WebDAV 云端同步，数据自主掌控" }, { ok: true, text: "无限房源数量，全程无广告干扰" }, { ok: true, text: "一次付费终身有效，无需按年续费" } ],
+            features: [ { ok: true, text: "纯增机：保留旧码,新增设备" }, { ok: true, text: "支持 WebDAV 云端同步，数据自主掌控" }, { ok: true, text: "无限房源数量，全程无广告干扰" }, { ok: true, text: "拍下先不要付款,发机器码改价." } ],
             cta: "立即抢购跨端版", link: "#buy-sync-pro"
           },
           {
-            ribbon: "高性价比对标", featured: false, name: "个人房东长期方案",
-            desc: "对标同类工具终身版定价的一半左右，专为个人与家庭房东打造。",
-            prices: { newyear: { current: "¥128", original: "¥298", save: "元旦特惠" }, promo: { current: "¥168", original: "¥298", save: "早鸟渠道价" }, discount: { current: "¥148", original: "¥298", save: "常规活动价" }, standard: { current: "¥198", original: "¥298", save: "日常推荐价" } },
+            ribbon: "高性价比对标", featured: false, name: "额外PC基础License Key",
+            desc: "无同步本地数据，原价¥299,老客户特惠¥199.",
+            prices: { newyear: { current: "¥199", original: "¥299", save: "元旦特惠" }, promo: { current: "¥168", original: "¥298", save: "早鸟渠道价" }, discount: { current: "¥148", original: "¥298", save: "常规活动价" }, standard: { current: "¥198", original: "¥298", save: "日常推荐价" } },
             unit: "一次性买断 / 个人房东首选",
             features: [ { ok: true, text: "外出抄表、收租与回端对账一站搞定" }, { ok: true, text: "本地＋云端双重保障，账目清晰可查" }, { ok: true, text: "免除逐年订阅费，长期持有成本更低" }, { ok: true, text: "支持后续版本常规更新" } ],
             cta: "查看详细说明", link: "#detail-sync-plan"
