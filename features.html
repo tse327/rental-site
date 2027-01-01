@@ -7,66 +7,202 @@
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zu96h7m8y5");
-</script>
+    </script>
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>功能对比 - 房租水电抄表系统</title>
+    <title>功能对比 - 安租 · 房租水电抄表系统</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
     <link rel="stylesheet" href="assets/style.css" />
-    
-    <!-- 补充的折叠表格美化样式 -->
+
     <style>
-        .table-shell { background: #ffffff; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); overflow: hidden; border: 1px solid #e2e8f0; margin-bottom: 20px; }
-        .compare-table-custom { width: 100%; min-width: 960px; border-collapse: separate; border-spacing: 0; font-size: 14px; text-align: center; }
-        .compare-table-custom th { background: #f8fafc; padding: 18px 12px; font-weight: 700; border-bottom: 2px solid #e2e8f0; vertical-align: middle; }
-        .compare-table-custom th:first-child { text-align: left; padding-left: 24px; width: 150px; position: sticky; left: 0; z-index: 3; background: #f8fafc; border-right: 1px solid #e2e8f0; }
-        .compare-table-custom .col-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px; }
-        .compare-table-custom .col-desc { display: block; font-size: 12px; color: #475569; font-weight: 600; margin-top: 5px; }
-        
-        /* 专业版高亮列 */
-        .compare-table-custom th.th-pro { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; position: relative; border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-color: #1d4ed8; }
-        .compare-table-custom th.th-pro .col-desc { color: #dbeafe; }
-        
-        /* 修复红色标签被裁切的问题 */
-        .compare-table-custom .badge-hot { 
-            position: relative; 
-            display: inline-block; 
-            margin-bottom: 6px; 
-            background: linear-gradient(90deg, #ef4444, #dc2626); 
-            color: #ffffff; 
-            font-size: 11.5px; 
-            font-weight: 700; 
-            padding: 3px 12px; 
-            border-radius: 999px; 
-            white-space: nowrap; 
-            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3); 
+        body {
+            background: #f8fafc;
+            padding-top: 76px;
         }
-        
-        .compare-table-custom td { padding: 13px 12px; border-bottom: 1px solid #eef2f6; color: #475569; vertical-align: middle; }
-        .compare-table-custom td.module-name { background: #f8fafc !important; font-weight: 700; font-size: 13.5px; color: #1e293b; text-align: left !important; padding-left: 24px !important; border-right: 1px solid #e2e8f0; position: sticky; left: 0; z-index: 2; }
-        .compare-table-custom td.td-pro { background-color: #eff6ff; color: #0f172a; border-left: 1.5px solid rgba(37, 99, 235, 0.25); border-right: 1.5px solid rgba(37, 99, 235, 0.25); }
-        
-        /* 边框与 Hover */
-        .compare-table-custom tr:hover td { background-color: #f8fafc; }
-        .compare-table-custom tr:hover td.td-pro { background-color: #dbeafe; }
-        .compare-table-custom .tr-last td { border-bottom: none !important; }
-        .compare-table-custom .tr-last td.td-pro { border-bottom: 2px solid #2563eb !important; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
-        
-        /* 标签样式 */
-        .pill-yes { display: inline-flex; align-items: center; gap: 4px; color: #15803d; background: #f0fdf4; border: 1px solid #bbf7d0; font-weight: 600; font-size: 12.5px; padding: 2px 9px; border-radius: 999px; }
-        .pill-pro { display: inline-flex; align-items: center; gap: 4px; color: #1d4ed8; background: #ffffff; border: 1px solid #93c5fd; font-weight: 700; font-size: 12.5px; padding: 2px 9px; border-radius: 999px; }
-        .pill-no { display: inline-flex; align-items: center; gap: 4px; color: #94a3b8; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12.5px; padding: 2px 9px; border-radius: 999px; }
-        
-        /* 小屏适配 */
-        .mobile-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .table-shell {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+        .compare-table-custom {
+            width: 100%;
+            min-width: 840px;
+            table-layout: fixed;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 14px;
+            text-align: center;
+        }
+        .compare-table-custom th,
+        .compare-table-custom td {
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+        .compare-table-custom th {
+            background: #f8fafc;
+            padding: 16px 10px;
+            font-weight: 700;
+            border-bottom: 2px solid #e2e8f0;
+            vertical-align: middle;
+        }
+        .compare-table-custom th:first-child {
+            width: 140px;
+            text-align: left;
+            padding-left: 20px;
+            position: sticky;
+            left: 0;
+            z-index: 3;
+            background: #f8fafc;
+            border-right: 1px solid #e2e8f0;
+        }
+        .compare-table-custom .col-title {
+            font-size: 14.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        .compare-table-custom .col-desc {
+            display: block;
+            font-size: 12px;
+            color: #475569;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        .compare-table-custom th.th-pro {
+            background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            border-bottom-color: #1d4ed8;
+        }
+        .compare-table-custom th.th-pro .col-desc {
+            color: #dbeafe;
+        }
+        .compare-table-custom .badge-hot {
+            display: inline-block;
+            margin-bottom: 6px;
+            background: linear-gradient(90deg, #ef4444, #dc2626);
+            color: #ffffff;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
+        }
+        .compare-table-custom td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eef2f6;
+            color: #475569;
+            vertical-align: middle;
+        }
+        .compare-table-custom td.module-name {
+            width: 140px;
+            background: #f8fafc !important;
+            font-weight: 700;
+            font-size: 13.5px;
+            color: #1e293b;
+            text-align: left !important;
+            padding-left: 20px !important;
+            border-right: 1px solid #e2e8f0;
+            position: sticky;
+            left: 0;
+            z-index: 2;
+        }
+        .compare-table-custom td.td-pro {
+            background-color: #eff6ff;
+            color: #0f172a;
+            border-left: 1.5px solid rgba(37, 99, 235, 0.25);
+            border-right: 1.5px solid rgba(37, 99, 235, 0.25);
+        }
+        .compare-table-custom tr:hover td {
+            background-color: #f8fafc;
+        }
+        .compare-table-custom tr:hover td.td-pro {
+            background-color: #dbeafe;
+        }
+        .compare-table-custom .tr-last td {
+            border-bottom: none !important;
+        }
+        .compare-table-custom .tr-last td.td-pro {
+            border-bottom: 2px solid #2563eb !important;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
+        .pill-yes {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #15803d;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            font-weight: 600;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .pill-pro {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #1d4ed8;
+            background: #ffffff;
+            border: 1px solid #93c5fd;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .pill-no {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #94a3b8;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .footer-contact-btns .btn {
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .footer-email-btn {
+            background: #eaf4fb;
+            color: #16324f;
+            border: 1px solid #d6e8f7;
+        }
+        .footer-email-btn:hover {
+            background: #ffffff;
+            color: #0f253b;
+        }
+        .footer-wechat-btn {
+            background: rgba(99, 179, 237, 0.16);
+            color: #e6f4ff;
+            border: 1px solid rgba(130, 204, 255, 0.65);
+        }
+        .footer-wechat-btn:hover {
+            background: rgba(99, 179, 237, 0.28);
+            color: #ffffff;
+        }
     </style>
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-house-door-fill"></i> 房租水电抄表系统</a>
+        <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-house-door-fill"></i> 安租 · 房租水电抄表系统</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
         <div class="collapse navbar-collapse justify-content-end" id="navMenu">
             <ul class="navbar-nav">
@@ -84,7 +220,6 @@
 <div id="page-features" class="page-section">
     <div class="container py-5">
         <h2 class="section-title">全平台软件详情与功能对比</h2>
-
 
         <!-- 三大版本卡片 -->
         <div class="row g-4 mb-5">
@@ -127,146 +262,135 @@
             </div>
         </div>
 
-
         <!-- 1. 移动端 APP 权益对比一览表 (独立折叠区) -->
         <div class="compare-box">
-            <!-- 默认收起的触发标题 -->
             <div class="compare-title text-dark-blue" style="cursor: pointer; user-select: none;" data-bs-toggle="collapse" data-bs-target="#collapseTable" aria-expanded="false" aria-controls="collapseTable">
-                <i class="bi bi-table me-2 text-primary"></i> 移动端 APP 权益对比一览表 
+                <i class="bi bi-table me-2 text-primary"></i> 移动端 APP 权益对比一览表
                 <span class="badge bg-primary ms-2" style="font-size:12px; vertical-align: middle;">点击展开/收起</span>
                 <i class="bi bi-chevron-down ms-2 text-primary float-end" style="transition: transform 0.3s; margin-top: 4px;"></i>
             </div>
 
-            <!-- 只有这里是折叠的 -->
             <div id="collapseTable">
                 <div class="table-shell mt-3 mb-1">
-                    <div class="mobile-table-wrap">
-                        <table class="compare-table-custom">
-                          <thead>
-                            <tr>
-                              <th>功能模块</th>
-                              <th>
-                                <div class="col-title">🟢 免费体验版</div>
-                                <span class="col-desc">14 天体验</span>
-                              </th>
-                              <th>
-                                <div class="col-title">📱 手机单机版</div>
-                                <span class="col-desc">¥199 / 永久使用</span>
-                              </th>
-                              <th>
-                                <div class="col-title">🔵 PC单机版</div>
-                                <span class="col-desc">¥299 / 永久使用</span>
-                              </th>
-                              <th class="th-pro">
-                                <div class="badge-hot">🔥 最推荐</div>
-                                <div class="col-title">🟣 专业版 (多机同步)</div>
-                                <span class="col-desc">¥599 / 永久使用</span>
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <!-- 模块 1 -->
-                            <tr>
-                              <td class="module-name" rowspan="4"><i class="bi bi-shield-check text-primary me-1"></i> 基础权限</td>
-                              <td class="text-secondary" style="font-size:13px;">使用期限：14 天体验</td>
-                              <td>永久使用</td>
-                              <td>永久使用</td>
-                              <td class="td-pro"><strong>永久使用</strong></td>
-                            </tr>
-                            <tr>
-                              <td class="text-secondary" style="font-size:13px;">设备支持：仅限手机 1 台</td>
-                              <td>仅限手机 1 台</td>
-                              <td>仅限电脑 1 台</td>
-                              <td class="td-pro"><strong>1 电脑 + 1 手机</strong></td>
-                            </tr>
-                            <tr>
-                              <td class="text-secondary" style="font-size:13px;">房源容量：最多 3 套</td>
-                              <td>无限套数</td>
-                              <td>无限套数</td>
-                              <td class="td-pro"><strong>无限套数</strong></td>
-                            </tr>
-                            <tr>
-                              <td class="text-secondary" style="font-size:13px;">广告干扰：<span class="pill-no">有激励广告</span></td>
-                              <td><span class="pill-yes">纯净无广告</span></td>
-                              <td><span class="pill-yes">纯净无广告</span></td>
-                              <td class="td-pro"><span class="pill-pro">纯净无广告</span></td>
-                            </tr>
-                            <!-- 模块 2 -->
-                            <tr>
-                              <td class="module-name" rowspan="3"><i class="bi bi-calculator text-primary me-1"></i> 核心业务</td>
-                              <td class="text-secondary" style="font-size:13px;">抄表录入：<span class="pill-yes">支持</span></td>
-                              <td><span class="pill-yes">支持</span> 含物理读数</td>
-                              <td><span class="pill-yes">支持</span> 含 Excel 批量导入</td>
-                              <td class="td-pro"><span class="pill-pro">多端并发录入</span></td>
-                            </tr>
-                            <tr>
-                              <td class="text-secondary" style="font-size:13px;">财务账单：<span class="pill-yes">支持</span></td>
-                              <td><span class="pill-yes">支持</span> 含防重复单</td>
-                              <td><span class="pill-yes">支持</span> 含数据看板/图表</td>
-                              <td class="td-pro"><span class="pill-pro">冲突防呆拦截</span></td>
-                            </tr>
-                            <tr>
-                              <td class="text-secondary" style="font-size:13px;">租客档案：<span class="pill-yes">支持</span></td>
-                              <td><span class="pill-yes">支持</span> 含免租/押金</td>
-                              <td><span class="pill-yes">支持</span> 批量建房/综合检索</td>
-                              <td class="td-pro"><span class="pill-pro">全量支持</span></td>
-                            </tr>
-                            <!-- 模块 3 -->
-                            <tr>
-                              <td class="module-name" rowspan="3"><i class="bi bi-database-lock text-primary me-1"></i> 数据安全</td>
-                              <td class="text-secondary" style="font-size:13px;">本地自动备份：<span class="pill-no">不支持</span></td>
-                              <td><span class="pill-yes">保留最新 15 份</span></td>
-                              <td><span class="pill-yes">保留最新 15 份</span></td>
-                              <td class="td-pro"><span class="pill-pro">保留最新 15 份</span></td>
-                            </tr>
-                            <tr>
-                              <td class="text-secondary" style="font-size:13px;">云端快照(后悔药)：<span class="pill-no">不支持</span></td>
-                              <td><span class="pill-no">不支持</span></td>
-                              <td><span class="pill-no">不支持</span></td>
-                              <td class="td-pro"><span class="pill-pro">支持一键回滚</span></td>
-                            </tr>
-                            <tr>
-                              <td class="text-secondary" style="font-size:13px;">WebDAV 云同步：<span class="pill-no">仅本地</span></td>
-                              <td><span class="pill-no">仅本地</span></td>
-                              <td><span class="pill-no">仅本地</span></td>
-                              <td class="td-pro"><span class="pill-pro">坚果云 / OneDrive</span></td>
-                            </tr>
-                            <!-- 模块 4 -->
-                            <tr>
-                              <td class="module-name"><i class="bi bi-arrow-left-right text-primary me-1"></i> 多端协同</td>
-                              <td class="text-secondary" style="font-size:13px;">多机防冲突锁：<span class="pill-no">不支持</span></td>
-                              <td><span class="pill-no">不支持</span></td>
-                              <td><span class="pill-no">不支持</span></td>
-                              <td class="td-pro"><span class="pill-pro">接管 / 只读拦截</span></td>
-                            </tr>
-                            <!-- 模块 5 -->
-                            <tr>
-                              <td class="module-name" rowspan="2"><i class="bi bi-printer text-primary me-1"></i> 导出打印</td>
-                              <td class="text-secondary" style="font-size:13px;">数据导出：<span class="pill-no">不支持</span></td>
-                              <td><span class="pill-no">不支持</span></td>
-                              <td><span class="pill-yes">Excel 导出</span></td>
-                              <td class="td-pro"><span class="pill-pro">Excel 导出</span></td>
-                            </tr>
-                            <tr>
-                              <td class="text-secondary" style="font-size:13px;">收据输出：<span class="pill-no">仅预览</span></td>
-                              <td><span class="pill-yes">高清图片</span></td>
-                              <td><span class="pill-yes">PDF / 针式打印机</span></td>
-                              <td class="td-pro"><span class="pill-pro">全端支持</span></td>
-                            </tr>
-                            <!-- 模块 6 -->
-                            <tr class="tr-last">
-                              <td class="module-name"><i class="bi bi-headset text-primary me-1"></i> 增值服务</td>
-                              <td class="text-secondary" style="font-size:13px;">换机保障：<span class="pill-no">无</span></td>
-                              <td><span class="pill-yes">首次免费重置</span></td>
-                              <td><span class="pill-yes">首次免费重置</span></td>
-                              <td class="td-pro"><span class="pill-pro">专属重置与恢复指导</span></td>
-                            </tr>
-                          </tbody>
-                        </table>
-                    </div>
+                    <table class="compare-table-custom">
+                      <thead>
+                        <tr>
+                          <th>功能模块</th>
+                          <th>
+                            <div class="col-title">🟢 免费体验版</div>
+                            <span class="col-desc">14 天体验</span>
+                          </th>
+                          <th>
+                            <div class="col-title">📱 手机单机版</div>
+                            <span class="col-desc">¥199 / 永久使用</span>
+                          </th>
+                          <th>
+                            <div class="col-title">🔵 PC单机版</div>
+                            <span class="col-desc">¥299 / 永久使用</span>
+                          </th>
+                          <th class="th-pro">
+                            <div class="badge-hot">🔥 最推荐</div>
+                            <div class="col-title">🟣 专业版 (多机同步)</div>
+                            <span class="col-desc">¥599 / 永久使用</span>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="module-name" rowspan="4"><i class="bi bi-shield-check text-primary me-1"></i> 基础权限</td>
+                          <td class="text-secondary" style="font-size:13px;">使用期限：14 天体验</td>
+                          <td>永久使用</td>
+                          <td>永久使用</td>
+                          <td class="td-pro"><strong>永久使用</strong></td>
+                        </tr>
+                        <tr>
+                          <td class="text-secondary" style="font-size:13px;">设备支持：仅限手机 1 台</td>
+                          <td>仅限手机 1 台</td>
+                          <td>仅限电脑 1 台</td>
+                          <td class="td-pro"><strong>1 电脑 + 1 手机</strong></td>
+                        </tr>
+                        <tr>
+                          <td class="text-secondary" style="font-size:13px;">房源容量：最多 3 套</td>
+                          <td>无限套数</td>
+                          <td>无限套数</td>
+                          <td class="td-pro"><strong>无限套数</strong></td>
+                        </tr>
+                        <tr>
+                          <td class="text-secondary" style="font-size:13px;">广告干扰：<span class="pill-no">有激励广告</span></td>
+                          <td><span class="pill-yes">纯净无广告</span></td>
+                          <td><span class="pill-yes">纯净无广告</span></td>
+                          <td class="td-pro"><span class="pill-pro">纯净无广告</span></td>
+                        </tr>
+                        <tr>
+                          <td class="module-name" rowspan="3"><i class="bi bi-calculator text-primary me-1"></i> 核心业务</td>
+                          <td class="text-secondary" style="font-size:13px;">抄表录入：<span class="pill-yes">支持</span></td>
+                          <td><span class="pill-yes">支持</span> 含物理读数</td>
+                          <td><span class="pill-yes">支持</span> 含 Excel 批量导入</td>
+                          <td class="td-pro"><span class="pill-pro">多端并发录入</span></td>
+                        </tr>
+                        <tr>
+                          <td class="text-secondary" style="font-size:13px;">财务账单：<span class="pill-yes">支持</span></td>
+                          <td><span class="pill-yes">支持</span> 含防重复单</td>
+                          <td><span class="pill-yes">支持</span> 含数据看板/图表</td>
+                          <td class="td-pro"><span class="pill-pro">冲突防呆拦截</span></td>
+                        </tr>
+                        <tr>
+                          <td class="text-secondary" style="font-size:13px;">租客档案：<span class="pill-yes">支持</span></td>
+                          <td><span class="pill-yes">支持</span> 含免租/押金</td>
+                          <td><span class="pill-yes">支持</span> 批量建房/综合检索</td>
+                          <td class="td-pro"><span class="pill-pro">全量支持</span></td>
+                        </tr>
+                        <tr>
+                          <td class="module-name" rowspan="3"><i class="bi bi-database-lock text-primary me-1"></i> 数据安全</td>
+                          <td class="text-secondary" style="font-size:13px;">本地自动备份：<span class="pill-no">不支持</span></td>
+                          <td><span class="pill-yes">保留最新 15 份</span></td>
+                          <td><span class="pill-yes">保留最新 15 份</span></td>
+                          <td class="td-pro"><span class="pill-pro">保留最新 15 份</span></td>
+                        </tr>
+                        <tr>
+                          <td class="text-secondary" style="font-size:13px;">云端快照(后悔药)：<span class="pill-no">不支持</span></td>
+                          <td><span class="pill-no">不支持</span></td>
+                          <td><span class="pill-no">不支持</span></td>
+                          <td class="td-pro"><span class="pill-pro">支持一键回滚</span></td>
+                        </tr>
+                        <tr>
+                          <td class="text-secondary" style="font-size:13px;">WebDAV 云同步：<span class="pill-no">仅本地</span></td>
+                          <td><span class="pill-no">仅本地</span></td>
+                          <td><span class="pill-no">仅本地</span></td>
+                          <td class="td-pro"><span class="pill-pro">坚果云 / OneDrive</span></td>
+                        </tr>
+                        <tr>
+                          <td class="module-name"><i class="bi bi-arrow-left-right text-primary me-1"></i> 多端协同</td>
+                          <td class="text-secondary" style="font-size:13px;">多机防冲突锁：<span class="pill-no">不支持</span></td>
+                          <td><span class="pill-no">不支持</span></td>
+                          <td><span class="pill-no">不支持</span></td>
+                          <td class="td-pro"><span class="pill-pro">接管 / 只读拦截</span></td>
+                        </tr>
+                        <tr>
+                          <td class="module-name" rowspan="2"><i class="bi bi-printer text-primary me-1"></i> 导出打印</td>
+                          <td class="text-secondary" style="font-size:13px;">数据导出：<span class="pill-no">不支持</span></td>
+                          <td><span class="pill-no">不支持</span></td>
+                          <td><span class="pill-yes">Excel 导出</span></td>
+                          <td class="td-pro"><span class="pill-pro">Excel 导出</span></td>
+                        </tr>
+                        <tr>
+                          <td class="text-secondary" style="font-size:13px;">收据输出：<span class="pill-no">仅预览</span></td>
+                          <td><span class="pill-yes">高清图片</span></td>
+                          <td><span class="pill-yes">PDF / 针式打印机</span></td>
+                          <td class="td-pro"><span class="pill-pro">全端支持</span></td>
+                        </tr>
+                        <tr class="tr-last">
+                          <td class="module-name"><i class="bi bi-headset text-primary me-1"></i> 增值服务</td>
+                          <td class="text-secondary" style="font-size:13px;">换机保障：<span class="pill-no">无</span></td>
+                          <td><span class="pill-yes">首次免费重置</span></td>
+                          <td><span class="pill-yes">首次免费重置</span></td>
+                          <td class="td-pro"><span class="pill-pro">专属重置与恢复指导</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
                 </div>
             </div>
-        </div> <!-- 折叠区结束 -->
+        </div>
 
         <!-- 2. 独立出来的：免费版卡片 -->
         <div class="compare-box mt-4">
@@ -312,8 +436,6 @@
             </div>
         </div>
 
-
-
         <!-- 免责声明 -->
         <div class="disclaimer-box mt-4">
             <strong><i class="bi bi-info-circle-fill"></i> 第三方云盘测试与版权免责声明：</strong>
@@ -323,26 +445,22 @@
 </div>
 
 <footer>
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-md-7 mb-4 mb-md-0" style="text-align:right;">
-                <h5 class="fw-bold mb-3">房租水电抄表管理系统</h5>
-                <a href="mailto:hui7up@msn.com" title="点击发送邮件" style="text-decoration: none; font-size: 1.8rem; display: inline-block; margin-right: 15px;">📧</a>
-                <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" title="点击复制微信号" style="text-decoration: none; font-size: 1.8rem; display: inline-block; cursor: pointer;">💬</a>
-            </div>
-            <div class="col-md-5" style="text-align:right;">
-                <div style="display:inline-block; text-align:left;">
-                    <p class="mb-2 text-white-50 small">扫码加微信</p>
-                    <img src="qr.png" alt="微信二维码" style="width: 120px; height: 120px; background: #fff; border-radius: 8px; padding: 4px; object-fit: cover;">
-                </div>
-            </div>
+    <div class="container text-center">
+        <h5 class="fw-bold mb-3">安租 · 房租水电抄表管理系统</h5>
+        <div class="footer-contact-btns d-inline-flex flex-wrap justify-content-center gap-3">
+            <a href="mailto:hui7up@msn.com" class="btn footer-email-btn">
+                <i class="bi bi-envelope me-1"></i> 发送 Email
+            </a>
+            <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" class="btn footer-wechat-btn">
+                <i class="bi bi-wechat me-1"></i> 复制微信号联系我们
+            </a>
         </div>
         <hr style="border-color: rgba(255,255,255,0.15); margin-top: 26px;" />
         <p class="text-center text-white-50 small mb-2" style="line-height: 1.6;">
             免责声明：网站及教程中提及的“坚果云”仅用于第三方同步功能测试与操作演示，并非官方合作方或关联方，相关商标归原权利人所有。如无意中侵犯您的版权，请通知我们（邮箱：hui7up@msn.com / 微信：HXL20130101），我们将第一时间配合删除。
         </p>
         <p class="text-center text-white-50 small mb-0">
-            © 2026 房租水电抄表管理系统 · 保留所有权利
+            © 2026 安租 · 房租水电抄表系统 · 保留所有权利
         </p>
     </div>
 </footer>
@@ -350,21 +468,21 @@
 <script src="assets/app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<!-- 折叠面板箭头旋转动画脚本 -->
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     const collapseElement = document.getElementById('collapseTable');
     const iconElement = document.querySelector('[data-bs-target="#collapseTable"] .bi-chevron-down');
-    
-    if(collapseElement && iconElement) {
-        collapseElement.addEventListener('show.bs.collapse', function () {
-            iconElement.style.transform = 'rotate(180deg)';
-        });
-        collapseElement.addEventListener('hide.bs.collapse', function () {
-            iconElement.style.transform = 'rotate(0deg)';
-        });
+
+    if (collapseElement && iconElement) {
+      collapseElement.addEventListener('show.bs.collapse', function () {
+        iconElement.style.transform = 'rotate(180deg)';
+      });
+      collapseElement.addEventListener('hide.bs.collapse', function () {
+        iconElement.style.transform = 'rotate(0deg)';
+      });
     }
   });
 </script>
 </body>
 </html>
+```[cite: 8, 12]
