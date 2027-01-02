@@ -32,11 +32,11 @@
         }
         .compare-table-custom {
             width: 100%;
-            min-width: 840px;
+            min-width: 980px;
             table-layout: fixed;
             border-collapse: separate;
             border-spacing: 0;
-            font-size: 14px;
+            font-size: 13.5px;
             text-align: center;
         }
         .compare-table-custom th,
@@ -52,7 +52,7 @@
             vertical-align: middle;
         }
         .compare-table-custom th:first-child {
-            width: 140px;
+            width: 150px;
             text-align: left;
             padding-left: 20px;
             position: sticky;
@@ -62,7 +62,7 @@
             border-right: 1px solid #e2e8f0;
         }
         .compare-table-custom .col-title {
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 800;
             display: flex;
             align-items: center;
@@ -71,10 +71,14 @@
         }
         .compare-table-custom .col-desc {
             display: block;
-            font-size: 12px;
+            font-size: 11.5px;
             color: #475569;
             font-weight: 600;
             margin-top: 5px;
+        }
+        .compare-table-custom th.th-card {
+            background: #f5f3ff;
+            border-bottom-color: #c4b5fd;
         }
         .compare-table-custom th.th-pro {
             background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
@@ -105,7 +109,7 @@
             vertical-align: middle;
         }
         .compare-table-custom td.module-name {
-            width: 140px;
+            width: 150px;
             background: #f8fafc !important;
             font-weight: 700;
             font-size: 13.5px;
@@ -117,6 +121,10 @@
             left: 0;
             z-index: 2;
         }
+        .compare-table-custom td.td-card {
+            background-color: #faf5ff;
+            color: #1e293b;
+        }
         .compare-table-custom td.td-pro {
             background-color: #eff6ff;
             color: #0f172a;
@@ -125,6 +133,9 @@
         }
         .compare-table-custom tr:hover td {
             background-color: #f8fafc;
+        }
+        .compare-table-custom tr:hover td.td-card {
+            background-color: #f3e8ff;
         }
         .compare-table-custom tr:hover td.td-pro {
             background-color: #dbeafe;
@@ -145,6 +156,18 @@
             background: #f0fdf4;
             border: 1px solid #bbf7d0;
             font-weight: 600;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .pill-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #6d28d9;
+            background: #ffffff;
+            border: 1px solid #c4b5fd;
+            font-weight: 700;
             font-size: 12px;
             padding: 2px 8px;
             border-radius: 999px;
@@ -294,13 +317,13 @@
 
         <!-- 1. 移动端 APP 权益对比一览表 (独立折叠区) -->
         <div class="compare-box">
-            <div class="compare-title text-dark-blue" style="cursor: pointer; user-select: none;" data-bs-toggle="collapse" data-bs-target="#collapseTable" aria-expanded="false" aria-controls="collapseTable">
+            <div class="compare-title text-dark-blue" style="cursor: pointer; user-select: none;" data-bs-toggle="collapse" data-bs-target="#collapseTable" aria-expanded="true" aria-controls="collapseTable">
                 <i class="bi bi-table me-2 text-primary"></i> 移动端 APP 权益对比一览表
                 <span class="badge bg-primary ms-2" style="font-size:12px; vertical-align: middle;">点击展开/收起</span>
                 <i class="bi bi-chevron-down ms-2 text-primary float-end" style="transition: transform 0.3s; margin-top: 4px;"></i>
             </div>
 
-            <div id="collapseTable">
+            <div id="collapseTable" class="collapse show">
                 <div class="table-shell mt-3 mb-1">
                     <table class="compare-table-custom">
                       <thead>
@@ -309,6 +332,10 @@
                           <th>
                             <div class="col-title">🟢 免费体验版</div>
                             <span class="col-desc">7 天体验</span>
+                          </th>
+                          <th class="th-card">
+                            <div class="col-title">🟣 月季年卡</div>
+                            <span class="col-desc">¥19.9/月 · ¥139/年</span>
                           </th>
                           <th>
                             <div class="col-title">📱 手机WebDAV版</div>
@@ -329,24 +356,28 @@
                         <tr>
                           <td class="module-name" rowspan="4"><i class="bi bi-shield-check text-primary me-1"></i> 基础权限</td>
                           <td class="text-secondary" style="font-size:13px;">使用期限：7 天体验</td>
+                          <td class="td-card">30 / 90 / 180 / 365 天</td>
                           <td>永久使用</td>
                           <td>永久使用</td>
                           <td class="td-pro"><strong>永久使用</strong></td>
                         </tr>
                         <tr>
                           <td class="text-secondary" style="font-size:13px;">设备支持：仅限手机 1 台</td>
+                          <td class="td-card">仅限手机 1 台</td>
                           <td>仅限手机 1 台</td>
                           <td>仅限电脑 1 台</td>
                           <td class="td-pro"><strong>1 电脑 + 1 手机</strong></td>
                         </tr>
                         <tr>
                           <td class="text-secondary" style="font-size:13px;">房源容量：最多 3 套</td>
+                          <td class="td-card">无限套数</td>
                           <td>无限套数</td>
                           <td>无限套数</td>
                           <td class="td-pro"><strong>无限套数</strong></td>
                         </tr>
                         <tr>
                           <td class="text-secondary" style="font-size:13px;">广告干扰：<span class="pill-no">有激励广告</span></td>
+                          <td class="td-card"><span class="pill-card">纯净无广告</span></td>
                           <td><span class="pill-yes">纯净无广告</span></td>
                           <td><span class="pill-yes">纯净无广告</span></td>
                           <td class="td-pro"><span class="pill-pro">纯净无广告</span></td>
@@ -354,18 +385,21 @@
                         <tr>
                           <td class="module-name" rowspan="3"><i class="bi bi-calculator text-primary me-1"></i> 核心业务</td>
                           <td class="text-secondary" style="font-size:13px;">抄表录入：<span class="pill-yes">支持</span></td>
+                          <td class="td-card"><span class="pill-yes">支持</span> 含物理读数</td>
                           <td><span class="pill-yes">支持</span> 含物理读数</td>
                           <td><span class="pill-yes">支持</span> 含 Excel 批量导入</td>
                           <td class="td-pro"><span class="pill-pro">多端并发录入</span></td>
                         </tr>
                         <tr>
                           <td class="text-secondary" style="font-size:13px;">财务账单：<span class="pill-yes">支持</span></td>
+                          <td class="td-card"><span class="pill-yes">支持</span> 含防重复单</td>
                           <td><span class="pill-yes">支持</span> 含防重复单</td>
                           <td><span class="pill-yes">支持</span> 含数据看板/图表</td>
                           <td class="td-pro"><span class="pill-pro">冲突防呆拦截</span></td>
                         </tr>
                         <tr>
                           <td class="text-secondary" style="font-size:13px;">租客档案：<span class="pill-yes">支持</span></td>
+                          <td class="td-card"><span class="pill-yes">支持</span> 含免租/押金</td>
                           <td><span class="pill-yes">支持</span> 含免租/押金</td>
                           <td><span class="pill-yes">支持</span> 批量建房/综合检索</td>
                           <td class="td-pro"><span class="pill-pro">全量支持</span></td>
@@ -373,25 +407,29 @@
                         <tr>
                           <td class="module-name" rowspan="3"><i class="bi bi-database-lock text-primary me-1"></i> 数据安全</td>
                           <td class="text-secondary" style="font-size:13px;">本地自动备份：<span class="pill-no">不支持</span></td>
+                          <td class="td-card"><span class="pill-yes">需手动备份</span></td>
                           <td><span class="pill-yes">需要手动备份</span></td>
                           <td><span class="pill-yes">保留最新 15 份</span></td>
                           <td class="td-pro"><span class="pill-pro">保留最新 15 份</span></td>
                         </tr>
                         <tr>
                           <td class="text-secondary" style="font-size:13px;">云端快照(后悔药)：<span class="pill-no">不支持</span></td>
-                          <td><span class="pill-no">支持</span></td>
+                          <td class="td-card"><span class="pill-no">不支持</span></td>
+                          <td><span class="pill-yes">支持</span></td>
                           <td><span class="pill-no">不支持</span></td>
                           <td class="td-pro"><span class="pill-pro">支持</span></td>
                         </tr>
                         <tr>
                           <td class="text-secondary" style="font-size:13px;">WebDAV 云同步：<span class="pill-no">不支持</span></td>
-                          <td><span class="pill-no">支持</span></td>
+                          <td class="td-card"><span class="pill-no">不支持</span></td>
+                          <td><span class="pill-yes">支持</span></td>
                           <td><span class="pill-no">不支持</span></td>
                           <td class="td-pro"><span class="pill-pro">坚果云 / WebDAV</span></td>
                         </tr>
                         <tr>
                           <td class="module-name"><i class="bi bi-arrow-left-right text-primary me-1"></i> 多端协同</td>
                           <td class="text-secondary" style="font-size:13px;">多机防冲突锁：<span class="pill-no">不支持</span></td>
+                          <td class="td-card"><span class="pill-no">不支持</span></td>
                           <td><span class="pill-no">只读拦截</span></td>
                           <td><span class="pill-no">不支持</span></td>
                           <td class="td-pro"><span class="pill-pro">接管 / 只读拦截</span></td>
@@ -399,12 +437,14 @@
                         <tr>
                           <td class="module-name" rowspan="2"><i class="bi bi-printer text-primary me-1"></i> 导出打印</td>
                           <td class="text-secondary" style="font-size:13px;">数据导出：<span class="pill-no">不支持</span></td>
-                          <td><span class="pill-no">支持</span></td>
+                          <td class="td-card"><span class="pill-yes">支持</span></td>
+                          <td><span class="pill-yes">支持</span></td>
                           <td><span class="pill-yes">Excel 导出</span></td>
                           <td class="td-pro"><span class="pill-pro">Excel 导出</span></td>
                         </tr>
                         <tr>
                           <td class="text-secondary" style="font-size:13px;">收据输出：<span class="pill-no">仅预览</span></td>
+                          <td class="td-card"><span class="pill-yes">高清图片</span></td>
                           <td><span class="pill-yes">高清图片</span></td>
                           <td><span class="pill-yes">PDF / 基础打印机</span></td>
                           <td class="td-pro"><span class="pill-pro">全端支持</span></td>
@@ -412,6 +452,7 @@
                         <tr class="tr-last">
                           <td class="module-name"><i class="bi bi-headset text-primary me-1"></i> 增值服务</td>
                           <td class="text-secondary" style="font-size:13px;">换机保障：<span class="pill-no">无</span></td>
+                          <td class="td-card"><span class="pill-no">无</span></td>
                           <td><span class="pill-yes">首次免费重置</span></td>
                           <td><span class="pill-yes">首次免费重置</span></td>
                           <td class="td-pro"><span class="pill-pro">首次免费重置</span></td>
@@ -471,7 +512,7 @@
             </div>
         </div>
 
-        </div>
+    </div>
 </div>
 
 <footer>
@@ -486,9 +527,9 @@
             </a>
         </div>
         <hr style="border-color: rgba(255,255,255,0.15); margin-top: 26px;" />
-      
+
         <p class="text-center text-white-50 small mb-0">
-            © 2026 安租 · 房租水电抄表系统 · 保留所有权利
+            © 2027 安租 · 房租水电抄表系统 · 保留所有权利
         </p>
     </div>
 </footer>
@@ -513,4 +554,4 @@
 </script>
 </body>
 </html>
-```[cite: 12]
+```[cite: 11]
