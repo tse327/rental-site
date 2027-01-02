@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>价格与售后 - 安租 · 房租水电抄表系统</title>
+  <title>功能对比 - 安租 · 房租水电抄表系统</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
   <link rel="stylesheet" href="assets/style.css" />
@@ -13,395 +13,430 @@
       --card-bg: #ffffff;
       --text-main: #0f172a;
       --text-sub: #475569;
-      --text-muted: #94a3b8;
       --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --accent: #dc2626;
-      --accent-soft: #fef2f2;
       --border: #e2e8f0;
-      --success: #16a34a;
       --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
-      --shadow-featured: 0 20px 35px -10px rgba(37, 99, 235, 0.18), 0 8px 16px -4px rgba(37, 99, 235, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text-main);
-      line-height: 1.6;
       padding-top: 76px;
+      margin: 0;
     }
     .navbar { background-color: #0f172a; }
-    footer { background-color: #0f172a; color: #ffffff; padding: 36px 0; }
-    .page-main { padding: 40px 16px 72px; }
-    .container-pricing { max-width: 1120px; margin: 0 auto; }
-    .header { text-align: center; max-width: 720px; margin: 0 auto 32px; }
-    .badge-top {
-      display: inline-block; background: var(--accent-soft); color: var(--accent);
-      font-weight: 600; font-size: 13px; padding: 4px 12px; border-radius: 999px;
-      margin-bottom: 12px; border: 1px solid #fecaca;
+    .page-main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 36px 16px 72px;
     }
-    .header h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
-    .header p { color: var(--text-sub); font-size: 15px; }
-    .controls-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; margin-bottom: 36px; }
-    .tab-group { display: inline-flex; background: #e2e8f0; padding: 4px; border-radius: 12px; }
-    .tab-btn {
-      border: none; background: transparent; color: var(--text-sub); font-size: 14px; font-weight: 600;
-      padding: 10px 18px; border-radius: 9px; cursor: pointer; transition: all 0.2s ease;
+    .page-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 28px;
     }
-    .tab-btn.active { background: var(--card-bg); color: var(--primary); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
-    .mode-select-wrap {
-      display: inline-flex; align-items: center; gap: 8px; background: var(--card-bg);
-      border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 13px; color: var(--text-sub);
+    .page-header h1 {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 8px;
     }
-    .mode-select-wrap select { border: none; background: transparent; font-size: 13px; font-weight: 600; color: var(--text-main); cursor: pointer; outline: none; }
-    .promo-banner {
-      background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%); color: #fff; border-radius: 12px;
-      padding: 14px 20px; margin-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px;
+    .page-header p {
+      color: var(--text-sub);
+      margin-bottom: 0;
     }
-    .promo-pill { background: rgba(255, 255, 255, 0.18); padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; margin-bottom: 32px; }
-    .price-card {
-      background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 28px 24px;
-      box-shadow: var(--shadow); display: flex; flex-direction: column; position: relative; transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    /* 顶部版本摘要卡片 */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 32px;
     }
-    .price-card:hover { transform: translateY(-4px); }
-    .price-card.featured { border: 2px solid var(--primary); box-shadow: var(--shadow-featured); }
-    .card-ribbon {
-      position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #fff;
-      font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 999px; white-space: nowrap;
+    .summary-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
     }
-    .price-card.featured .card-ribbon { background: var(--accent); }
-    .plan-name { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
-    .plan-desc { font-size: 13.5px; color: var(--text-sub); min-height: 42px; margin-bottom: 18px; }
-    .price-box { padding: 14px 0 18px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 20px; }
-    .price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-    .current-price { font-size: 36px; font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; }
-    .price-card.featured .current-price { color: var(--accent); }
-    .original-price { font-size: 15px; color: var(--text-muted); text-decoration: line-through; }
-    .save-tag { font-size: 12px; font-weight: 600; color: var(--success); background: #f0fdf4; padding: 2px 8px; border-radius: 6px; border: 1px solid #bbf7d0; }
-    .price-unit { font-size: 12.5px; color: var(--text-sub); margin-top: 4px; }
-    .feature-list { list-style: none; flex: 1; margin-bottom: 24px; padding-left: 0; }
-    .feature-list li { font-size: 14px; padding: 6px 0; display: flex; align-items: flex-start; gap: 8px; color: var(--text-main); }
-    .feature-list li.disabled { color: var(--text-muted); }
-    .cta-btn {
-      display: block; width: 100%; text-align: center; text-decoration: none; font-size: 14.5px; font-weight: 700;
-      padding: 12px 16px; border-radius: 10px; border: 1.5px solid var(--primary); color: var(--primary); background: transparent; cursor: pointer;
+    .summary-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 10px;
     }
-    .price-card.featured .cta-btn { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .addons-box {
-      background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 28px;
+    .summary-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-sub);
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    .addon-item h4 { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; }
-    .addon-item p { font-size: 13px; color: var(--text-sub); margin-bottom: 0; }
-    .activation-section { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 28px 26px; box-shadow: var(--shadow); margin-bottom: 28px; }
-    .activation-section h2 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
-    .activation-lead { font-size: 14px; color: var(--text-sub); margin-bottom: 20px; }
-    .tiers-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .tier-chip { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; background: #fff; display: flex; flex-direction: column; gap: 4px; }
-    .tier-chip .t-prefix { font-size: 13px; color: var(--text-sub); }
-    .tier-chip .t-price { font-size: 22px; font-weight: 800; color: var(--accent); margin-top: 2px; }
-    .notice-box { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 12px; padding: 18px 22px; }
-    .notice-box h3 { font-size: 14.5px; font-weight: 700; color: #78350f; margin-bottom: 8px; }
-    .notice-box ul { padding-left: 18px; color: #451a03; font-size: 13.5px; display: flex; flex-direction: column; gap: 6px; margin-bottom: 0; }
-    .footnote { text-align: center; font-size: 12.5px; color: var(--text-sub); }
-    .footer-contact-btns .btn { border-radius: 8px; padding: 8px 14px; font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
+
+    /* 权益对比一览表 */
+    .compare-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .compare-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .compare-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .compare-toggle-btn {
+      border: 1px solid #cbd5e1;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .compare-collapse-body.is-collapsed {
+      display: none;
+    }
+    .compare-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .compare-table {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid #f1f5f9;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .compare-table th:last-child,
+    .compare-table td:last-child {
+      border-right: none;
+    }
+    .compare-table thead th {
+      background: #f8fafc;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .col-group { width: 112px; }
+    .col-feature { width: 132px; text-align: left !important; }
+    .group-cell {
+      font-weight: 700;
+      color: #334155;
+      background: #f8fafc;
+      white-space: nowrap;
+    }
+    .feature-cell {
+      text-align: left !important;
+      font-weight: 600;
+      color: #475569;
+    }
+    .col-card-highlight {
+      background: #f5f3ff !important;
+    }
+    .plan-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .plan-head small {
+      font-size: 11.5px;
+      color: #64748b;
+      font-weight: 500;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-free { background: #16a34a; }
+    .dot-card { background: #7c3aed; }
+    .dot-webdav { background: #0f172a; }
+    .dot-pc { background: #2563eb; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tag-ok { background: #dcfce7; color: #166534; }
+    .tag-warn { background: #fef3c7; color: #92400e; }
+    .tag-no { background: #f1f5f9; color: #64748b; }
+
+    footer {
+      background: #0f172a;
+      color: #fff;
+      padding: 36px 0;
+      margin-top: 48px;
+    }
+    .footer-contact-btns .btn {
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
     .footer-email-btn { background: #eaf4fb; color: #16324f; border: 1px solid #d6e8f7; }
     .footer-wechat-btn { background: rgba(99, 179, 237, 0.16); color: #e6f4ff; border: 1px solid rgba(130, 204, 255, 0.65); }
+
     @media (max-width: 900px) {
-      .pricing-grid { grid-template-columns: 1fr; }
-      .tiers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .price-card.featured { order: -1; }
-      .header h1 { font-size: 26px; }
+      .summary-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 520px) { .tiers-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-house-door-fill"></i> 安租 · 房租水电抄表系统</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
-        <div class="collapse navbar-collapse justify-content-end" id="navMenu">
-            <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
-                <li class="nav-item"><a class="nav-link" href="features.html">功能对比</a></li>
-                <li class="nav-item"><a class="nav-link active" href="pricing.html">价格与售后</a></li>
-                <li class="nav-item"><a class="nav-link" href="help.html">帮助中心</a></li>
-                <li class="nav-item"><a class="nav-link" href="download.html">软件下载</a></li>
-                <li class="nav-item"><a class="nav-link" href="contact.html">联系我们</a></li>
-            </ul>
-        </div>
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-house-door-fill"></i> 安租 · 房租水电抄表系统</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+        <li class="nav-item"><a class="nav-link active" href="features.html">功能对比</a></li>
+        <li class="nav-item"><a class="nav-link" href="pricing.html">价格与售后</a></li>
+        <li class="nav-item"><a class="nav-link" href="help.html">帮助中心</a></li>
+        <li class="nav-item"><a class="nav-link" href="download.html">软件下载</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">联系我们</a></li>
+      </ul>
     </div>
+  </div>
 </nav>
 
 <main class="page-main">
-  <div class="container-pricing">
-    <div class="header">
-      <div class="badge-top" id="topBadge">🎉 元旦特惠 · 满500减30券</div>
-      <h1>房租水电管理系统价目表</h1>
-      <p>一次买断、永久使用，数据存于你自己的设备或私有云空间，无隐藏月租绑定。</p>
-    </div>
-
-    <div class="controls-bar">
-      <div class="tab-group" role="tablist" aria-label="产品版本切换">
-        <button class="tab-btn active" data-edition="commercial" role="tab">商业版／私有云联机版</button>
-        <button class="tab-btn" data-edition="sync" role="tab">老客户升级优惠</button>
-      </div>
-      <div class="mode-select-wrap">
-        <label for="tierSelect">当前价格档位：</label>
-        <select id="tierSelect">
-          <option value="newyear" selected>元旦特惠价（满500-30券）</option>
-          <option value="promo">推广／早鸟价</option>
-          <option value="discount">常规优惠价</option>
-          <option value="standard">日常推荐价</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="promo-banner" id="promoBanner">
-      <div id="promoText"><strong>元旦特惠活动：</strong>三端联调终极版特惠 ¥589，可领满 500 减 30 券，并赠送 1 对 1 远程安装配置。</div>
-      <span class="promo-pill" id="promoTag">满500-30券 · 买断永久有效</span>
-    </div>
-
-    <div class="pricing-grid" id="pricingGrid"></div>
-    <div class="addons-box" id="addonsBox"></div>
-
-    <section class="activation-section" aria-label="免费版与月卡年卡激活说明">
-      <h2>免费版与月卡 / 年卡激活说明</h2>
-      <p class="activation-lead">免费版 7 天体验后上限 3 套（看激励广告解锁配额）。激活月卡/年卡后解锁<strong>无限房源</strong>、<strong>支持数据导入</strong>、<strong>支持导出明细表</strong>与去广告：</p>
-      <div class="tiers-grid">
-        <div class="tier-chip"><strong>月卡 30 天</strong><span class="t-prefix">前缀 T30</span><span class="t-price">¥19.9</span></div>
-        <div class="tier-chip"><strong>季卡 90 天</strong><span class="t-prefix">前缀 T90</span><span class="t-price">¥59.9</span></div>
-        <div class="tier-chip"><strong>半年卡 180 天</strong><span class="t-prefix">前缀 H180</span><span class="t-price">¥99</span></div>
-        <div class="tier-chip"><strong>年卡 365 天</strong><span class="t-prefix">前缀 Y365</span><span class="t-price">¥139</span></div>
-      </div>
-      <div class="notice-box">
-        <h3>到期与售后备注：</h3>
-        <ul>
-          <li>月卡/年卡过期后会变回限定 3 套的免费版状态，<strong>原有数据不会被删除，仅可浏览</strong>；需再次开通激活码才能继续编辑、导入或导出。</li>
-          <li>换机 99 元且档期<strong>首年首次免费</strong>（需核验旧机）；老客加手机全套 249 / 加 PC 基础 199+同步 99 不折。</li>
-          <li>不含云端同步与电脑端功能；激活码与本机绑定，生成后 24 小时内有效。</li>
-        </ul>
-      </div>
-    </section>
-
-    <p class="footnote">* 支持正式授权开通与售后技术支持；注意：官网实际售价以结账或购买当下的平台显示为准（价格可能会随时浮动或因促销而变动）。</p>
+  <div class="page-header">
+    <h1>版本与功能对比</h1>
+    <p>按你的管房规模与跨端需求选择方案，所有版本均以本地或私有云数据归属为前提。</p>
   </div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <h3>手机端方案</h3>
+      <ul>
+        <li>核心功能：批量建房、快速抄表报数、待收列表、批量生成收据、数据看板。</li>
+        <li>免费版：7 天体验后最多 3 套房源，看激励广告解锁配额。</li>
+        <li>专业版：无广告、无限房源、支持 WebDAV 加密同步。</li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>月季年卡方案</h3>
+      <ul>
+        <li>适合短期试跑或按周期续费的手机端用户。</li>
+        <li>激活后解锁无限房源、数据导入导出与无广告体验。</li>
+        <li>到期保留原有数据可浏览，不含 WebDAV 同步。</li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>PC 与双端联机</h3>
+      <ul>
+        <li>核心功能：内置自动计算公式与收费模板，高度自由。</li>
+        <li>PC 单机版：适合固定电脑办公与 Excel 批量导入。</li>
+        <li>双端联机版：电脑 + 手机双向流转与快照备份。</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="compare-section" id="appCompareSection">
+    <div class="compare-header">
+      <h2 class="compare-title">
+        <i class="bi bi-table"></i> 移动端 APP 权益对比一览表
+      </h2>
+      <button type="button" class="compare-toggle-btn" id="compareToggleBtn" aria-expanded="true" aria-controls="compareCollapseBody">
+        <span>点击展开/收起</span>
+        <i class="bi bi-chevron-up" id="compareToggleIcon"></i>
+      </button>
+    </div>
+
+    <div class="compare-collapse-body" id="compareCollapseBody">
+      <div class="compare-scroll-wrap">
+        <table class="compare-table" id="appCompareTable">
+          <thead>
+            <tr>
+              <th class="col-group">分类</th>
+              <th class="col-feature">功能模块</th>
+              <th class="col-plan">
+                <div class="plan-head">
+                  <span class="dot dot-free"></span>
+                  <strong>免费体验版</strong>
+                  <small>7 天体验</small>
+                </div>
+              </th>
+              <th class="col-plan col-card-highlight">
+                <div class="plan-head">
+                  <span class="dot dot-card"></span>
+                  <strong>月季年卡</strong>
+                  <small>¥19.9/月 · ¥99~109/年</small>
+                </div>
+              </th>
+              <th class="col-plan">
+                <div class="plan-head">
+                  <span class="dot dot-webdav"></span>
+                  <strong>手机 WebDAV 版</strong>
+                  <small>¥199 / 永久使用</small>
+                </div>
+              </th>
+              <th class="col-plan">
+                <div class="plan-head">
+                  <span class="dot dot-pc"></span>
+                  <strong>PC 单机版</strong>
+                  <small>¥299 / 永久使用</small>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="group-cell" rowspan="4"><i class="bi bi-shield-check"></i> 基础权限</td>
+              <td class="feature-cell">使用期限</td>
+              <td>7 天体验</td>
+              <td>30 / 90 / 180 / 365 天</td>
+              <td>永久使用</td>
+              <td>永久使用</td>
+            </tr>
+            <tr>
+              <td class="feature-cell">设备支持</td>
+              <td>仅限手机 1 台</td>
+              <td>仅限手机 1 台</td>
+              <td>仅限手机 1 台</td>
+              <td>仅限电脑 1 台</td>
+            </tr>
+            <tr>
+              <td class="feature-cell">房源容量</td>
+              <td>最多 3 套</td>
+              <td>无限套数</td>
+              <td>无限套数</td>
+              <td>无限套数</td>
+            </tr>
+            <tr>
+              <td class="feature-cell">广告干扰</td>
+              <td><span class="tag tag-warn">有激励广告</span></td>
+              <td><span class="tag tag-ok">纯净无广告</span></td>
+              <td><span class="tag tag-ok">纯净无广告</span></td>
+              <td><span class="tag tag-ok">纯净无广告</span></td>
+            </tr>
+
+            <tr>
+              <td class="group-cell" rowspan="3"><i class="bi bi-grid-3x3-gap"></i> 核心业务</td>
+              <td class="feature-cell">抄表录入</td>
+              <td><span class="tag tag-ok">支持</span></td>
+              <td><span class="tag tag-ok">支持</span> 含物理读数</td>
+              <td><span class="tag tag-ok">支持</span> 含物理读数</td>
+              <td><span class="tag tag-ok">支持</span> 含 Excel 批量导入</td>
+            </tr>
+            <tr>
+              <td class="feature-cell">财务账单</td>
+              <td><span class="tag tag-ok">支持</span></td>
+              <td><span class="tag tag-ok">支持</span> 含防重复单</td>
+              <td><span class="tag tag-ok">支持</span> 含防重复单</td>
+              <td><span class="tag tag-ok">支持</span> 含数据看板/图表</td>
+            </tr>
+            <tr>
+              <td class="feature-cell">租客档案</td>
+              <td><span class="tag tag-ok">支持</span></td>
+              <td><span class="tag tag-ok">支持</span> 含免租/押金</td>
+              <td><span class="tag tag-ok">支持</span> 含免租/押金</td>
+              <td><span class="tag tag-ok">支持</span> 批量建房/综合检索</td>
+            </tr>
+
+            <tr>
+              <td class="group-cell" rowspan="3"><i class="bi bi-cloud-check"></i> 数据安全</td>
+              <td class="feature-cell">本地自动备份</td>
+              <td><span class="tag tag-no">不支持</span></td>
+              <td>需手动备份</td>
+              <td>需手动备份</td>
+              <td>保留最新 15 份</td>
+            </tr>
+            <tr>
+              <td class="feature-cell">云端快照（后悔药）</td>
+              <td><span class="tag tag-no">不支持</span></td>
+              <td><span class="tag tag-no">不支持</span></td>
+              <td><span class="tag tag-ok">支持</span></td>
+              <td><span class="tag tag-no">不支持</span></td>
+            </tr>
+            <tr>
+              <td class="feature-cell">WebDAV 云同步</td>
+              <td><span class="tag tag-no">不支持</span></td>
+              <td><span class="tag tag-no">不支持</span></td>
+              <td><span class="tag tag-ok">支持</span></td>
+              <td><span class="tag tag-no">不支持</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-    <div class="container text-center">
-        <h5 class="fw-bold mb-3">安租 · 房租水电抄表管理系统</h5>
-        <div class="footer-contact-btns d-inline-flex flex-wrap justify-content-center gap-3">
-            <a href="mailto:hui7up@msn.com" class="btn footer-email-btn"><i class="bi bi-envelope me-1"></i> 发送 Email</a>
-            <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" class="btn footer-wechat-btn"><i class="bi bi-wechat me-1"></i> 复制微信号联系我们</a>
-        </div>
-        <hr style="border-color: rgba(255,255,255,0.15); margin-top: 26px;" />
-        <p class="text-center text-white-50 small mb-0">© 2027 安租 · 房租水电抄表系统 · 保留所有权利</p>
+  <div class="container text-center">
+    <h5 class="fw-bold mb-3">安租 · 房租水电抄表管理系统</h5>
+    <div class="footer-contact-btns d-inline-flex flex-wrap justify-content-center gap-3">
+      <a href="mailto:hui7up@msn.com" class="btn footer-email-btn"><i class="bi bi-envelope me-1"></i> 发送 Email</a>
+      <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" class="btn footer-wechat-btn"><i class="bi bi-wechat me-1"></i> 复制微信号联系我们</a>
     </div>
+    <hr style="border-color: rgba(255,255,255,0.15); margin-top: 26px;" />
+    <p class="text-center text-white-50 small mb-0">© 2027 安租 · 房租水电抄表系统 · 保留所有权利</p>
+  </div>
 </footer>
 
 <script src="assets/app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    if (typeof window.copyWechat !== "function") {
-      window.copyWechat = function (wechatId) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(wechatId).catch(function () {});
-        }
-        alert("微信号已复制：" + wechatId);
-      };
-    }
-
-    const PRICING_DATA = {
-      commercial: {
-        banner: {
-          newyear: { text: "<strong>元旦特惠活动：</strong>私有云双端联机版特惠 ¥589，可叠加满 500 减 30 券，加赠“1 对 1 远程安装配置服务”。", tag: "满500-30券 · 赠远程配置" },
-          promo: { text: "<strong>首发／早鸟推广价：</strong>前 30 名或首月购买享 ¥699 优惠，欢迎好评与社群分享。", tag: "早鸟限量优惠" },
-          discount: { text: "<strong>常规活动优惠：</strong>节庆与换租季档期特惠，享超值买断折扣。", tag: "活动档期特惠" },
-          standard: { text: "<strong>日常推荐成交价：</strong>包含 1 台电脑 + 1 台手机授权，一次买断永久使用。", tag: "主力推荐方案" }
-        },
-        cards: [
-          {
-            ribbon: "入门引流款", featured: false, name: "PC 单机版",
-            desc: "适合单台电脑固定办公、暂不需要手机联动的小型房东。",
-            prices: {
-              newyear: { current: "¥299", original: "¥599", save: "省 ¥300" },
-              promo: { current: "¥299", original: "¥699", save: "省 ¥400" },
-              discount: { current: "¥299", original: "¥699", save: "省 ¥400" },
-              standard: { current: "¥299", original: "¥899", save: "省 ¥600" }
-            },
-            unit: "一次性买断 / 1 台电脑授权",
-            features: [
-              { ok: true, text: "1 台 Windows 电脑永久使用" },
-              { ok: true, text: "完整房源、水电抄表与收据管理" },
-              { ok: true, text: "支持随时补差价 ¥400 升级联机版" },
-              { ok: false, text: "不含手机端与跨端云同步" }
-            ],
-            cta: "选择单机版", link: "https://item.taobao.com/item.htm?ft=t&id=1110762800209"
-          },
-          {
-            ribbon: "🔥 最多人选 · 主力联机版", featured: true, name: "私有云双端联机版",
-            desc: "包含 1 台电脑 + 1 台手机，数据加密同步，多场景管房更安心。",
-            prices: {
-              newyear: { current: "¥589", original: "¥1,980", save: "可领满500-30券" },
-              promo: { current: "¥699", original: "¥1,980", save: "立省 ¥1,281" },
-              discount: { current: "¥799", original: "¥1,980", save: "立省 ¥1,181" },
-              standard: { current: "¥899", original: "¥1,980", save: "立省 ¥1,081" }
-            },
-            unit: "一次性买断 / 1 台电脑 + 1 台手机",
-            features: [
-              { ok: true, text: "1 台电脑 + 1 台手机永久买断授权" },
-              { ok: true, text: "私有云快照加密同步，电脑与手机双向流转" },
-              { ok: true, text: "冲突检测、历史快照备份与防误删保护" },
-              { ok: true, text: "元旦加码：满 500 减 30 券 + 1 对 1 远程配置" }
-            ],
-            cta: "立即获取联机版", link: "https://item.taobao.com/item.htm?ft=t&id=1110762800209"
-          },
-          {
-            ribbon: "移动同步", featured: false, name: "手机端 · 含 WebDAV",
-            desc: "支持 Android 手机独立使用与 WebDAV 加密同步，适合外出抄表、对账与多机扩充。",
-            prices: {
-              newyear: { current: "¥199", original: "¥299", save: "含 WebDAV" },
-              promo: { current: "¥199", original: "¥299", save: "含 WebDAV" },
-              discount: { current: "¥199", original: "¥299", save: "含 WebDAV" },
-              standard: { current: "¥199", original: "¥299", save: "含 WebDAV" }
-            },
-            unit: "一次性买断 / 手机端授权（含 WebDAV）",
-            features: [
-              { ok: true, text: "内置 WebDAV 加密同步，可接入私有云／网盘" },
-              { ok: true, text: "可搭配联机版增购设备，复用同一套同步流程" },
-              { ok: true, text: "搭配双机锁与流水号防撞车机制" },
-              { ok: true, text: "换机服务：每年首台免费，第 2 台起 ¥99/次" }
-            ],
-            cta: "获取手机端 · 含 WebDAV", link: "https://item.taobao.com/item.htm?ft=t&id=1110612827108"
-          }
-        ],
-        addons: [
-          { title: "🎟️ 元旦券包：满 500 减 30 券", desc: "符合门槛的订单可领用满 500 减 30 优惠券，与联机版档期叠加更划算。" },
-          { title: "➕ 老客户增购设备：¥199 / 设备", desc: "可按需增加电脑或手机终端数量，扩充团队或家人协作。" },
-          { title: "🔄 换机重置服务：¥99 / 次", desc: "老客户更换电脑时提供设备重置支持；每年首台免费，第二台起收费。" }
-        ]
-      },
-      sync: {
-        banner: {
-          newyear: { text: "<strong>元旦特惠活动：</strong>RentSync 跨端同步版特惠 ¥128（约原价 4.3 折），满 500 元可叠加使用满 500 减 30 券。", tag: "元旦特惠 · 满500-30券" },
-          promo: { text: "<strong>早鸟／社群渠道专属价：</strong>面向早期支持者与房东社群的限时限量推广价 ¥168。", tag: "限时限量推广" },
-          discount: { text: "<strong>常规节庆优惠价：</strong>双十一、周年庆、换租季等常规活动价 ¥148（约 5 折）。", tag: "常规活动优惠" },
-          standard: { text: "<strong>日常主推价格：</strong>RentSync 跨端同步版日常成交价 ¥198，高性价比终身买断。", tag: "日常主推方案" }
-        },
-        cards: [
-          {
-            ribbon: "升级同步", featured: false, name: "手机升同步 / 增机",
-            desc: "电脑单机升级多机同步补差 ¥390；增 1 台手机 ¥249。",
-            prices: {
-              newyear: { current: "¥249", original: "¥390", save: "立省 ¥141" },
-              promo: { current: "¥249", original: "¥390", save: "立省 ¥141" },
-              discount: { current: "¥0", original: "¥148", save: "免费体验" },
-              standard: { current: "¥0", original: "¥198", save: "免费体验" }
-            },
-            unit: "免费使用 / 基础功能",
-            features: [
-              { ok: true, text: "升级/打印机：发新码，旧码作废" },
-              { ok: true, text: "换新机首年首次可免费（核验旧机）" }
-            ],
-            cta: "免费下载体验", link: "#download-sync-free"
-          },
-          {
-            ribbon: "⭐ 推荐主推 · 终身买断", featured: true, name: "双机升级/补差",
-            desc: "PC 单机升多机同步补差 ¥289（¥298-¥589）*旧 PC 激活码作废",
-            prices: {
-              newyear: { current: "¥288", original: "¥298", save: "立省 ¥10" },
-              promo: { current: "¥288", original: "¥298", save: "立省 ¥10" },
-              discount: { current: "¥288", original: "¥298", save: "立省 ¥10" },
-              standard: { current: "¥288", original: "¥298", save: "立省 ¥10" }
-            },
-            unit: "一次性买断 / 跨端同步完整版",
-            features: [
-              { ok: true, text: "纯增机：保留旧码，新增设备" },
-              { ok: true, text: "支持 WebDAV 云端同步，数据自主掌控" },
-              { ok: true, text: "无限房源数量，全程无广告干扰" },
-              { ok: true, text: "拍下先不要付款，发机器码改价。" }
-            ],
-            cta: "立即抢购跨端版", link: "#buy-sync-pro"
-          },
-          {
-            ribbon: "高性价比对标", featured: false, name: "额外 PC 基础 License Key",
-            desc: "无同步本地数据，原价 ¥299，老客户特惠 ¥199。",
-            prices: {
-              newyear: { current: "¥199", original: "¥299", save: "元旦特惠" },
-              promo: { current: "¥168", original: "¥298", save: "早鸟渠道价" },
-              discount: { current: "¥148", original: "¥298", save: "常规活动价" },
-              standard: { current: "¥198", original: "¥298", save: "日常推荐价" }
-            },
-            unit: "一次性买断 / 个人房东首选",
-            features: [
-              { ok: true, text: "外出抄表、收租与回端对账一站搞定" },
-              { ok: true, text: "本地＋云端双重保障，账目清晰可查" },
-              { ok: true, text: "免除逐年订阅费，长期持有成本更低" },
-              { ok: true, text: "支持后续版本常规更新" }
-            ],
-            cta: "查看详细说明", link: "#detail-sync-plan"
-          }
-        ],
-        addons: [
-          { title: "🏷️ 价值锚点原价：¥298", desc: "涵盖 PC 端 + 手机端 + WebDAV 同步 + 无限房源／无广告的完整价值标尺。" },
-          { title: "🎟️ 元旦券包：满 500 减 30 券", desc: "多套组合或满足满 500 元门槛时可领用减 30 券，适合批量采购。" },
-          { title: "🔒 数据自主权", desc: "依托 WebDAV 等方式同步，账务数据归属用户自身，不绑定封闭平台。" }
-        ]
+  if (typeof window.copyWechat !== "function") {
+    window.copyWechat = function (wechatId) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(wechatId).catch(function () {});
       }
+      alert("微信号已复制：" + wechatId);
     };
+  }
+  (function () {
+    const btn = document.getElementById("compareToggleBtn");
+    const body = document.getElementById("compareCollapseBody");
+    const icon = document.getElementById("compareToggleIcon");
+    if (!btn || !body || !icon) return;
 
-    let currentEdition = "commercial";
-    let currentTier = "newyear";
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const tierSelect = document.getElementById("tierSelect");
-    const promoText = document.getElementById("promoText");
-    const promoTag = document.getElementById("promoTag");
-    const pricingGrid = document.getElementById("pricingGrid");
-    const addonsBox = document.getElementById("addonsBox");
-    const topBadge = document.getElementById("topBadge");
-
-    function render() {
-      const editionData = PRICING_DATA[currentEdition] || PRICING_DATA.commercial;
-      const bannerInfo = editionData.banner[currentTier] || editionData.banner.standard;
-      const badgeMap = {
-        newyear: "🎉 元旦特惠 · 满500减30券",
-        promo: "🚀 早鸟／推广专属优惠",
-        discount: "🎯 常规节庆活动优惠",
-        standard: "💎 日常推荐买断方案"
-      };
-      topBadge.textContent = badgeMap[currentTier] || "版本与价目表";
-      promoText.innerHTML = bannerInfo.text;
-      promoTag.textContent = bannerInfo.tag;
-
-      pricingGrid.innerHTML = editionData.cards.map((card) => {
-        const p = (card.prices && (card.prices[currentTier] || card.prices.standard)) || { current: "", original: "", save: "" };
-        const originalHtml = p.original ? `<span class="original-price">${p.original}</span>` : "";
-        const saveHtml = p.save ? `<span class="save-tag">${p.save}</span>` : "";
-        const featuresHtml = (card.features || []).map((f) => `<li class="${f.ok ? "" : "disabled"}"><span>${f.ok ? "✅" : "➖"}</span><span>${f.text}</span></li>`).join("");
-        return `<div class="price-card ${card.featured ? "featured" : ""}"><div class="card-ribbon">${card.ribbon}</div><div class="plan-name">${card.name}</div><div class="plan-desc">${card.desc}</div><div class="price-box"><div class="price-row"><span class="current-price">${p.current}</span>${originalHtml}${saveHtml}</div><div class="price-unit">${card.unit}</div></div><ul class="feature-list">${featuresHtml}</ul><a class="cta-btn" href="${card.link}">${card.cta}</a></div>`;
-      }).join("");
-
-      addonsBox.innerHTML = (editionData.addons || []).map((item) => `<div class="addon-item"><h4>${item.title}</h4><p>${item.desc}</p></div>`).join("");
-    }
-
-    tabBtns.forEach((btn) => btn.addEventListener("click", () => {
-      tabBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentEdition = btn.dataset.edition;
-      render();
-    }));
-
-    tierSelect.addEventListener("change", (e) => {
-      currentTier = e.target.value;
-      render();
+    btn.addEventListener("click", function () {
+      const collapsed = body.classList.toggle("is-collapsed");
+      btn.setAttribute("aria-expanded", String(!collapsed));
+      icon.className = collapsed ? "bi bi-chevron-down" : "bi bi-chevron-up";
     });
-
-    render();
+  })();
 </script>
 </body>
 </html>
