@@ -32,6 +32,8 @@
       line-height: 1.6;
       padding-top: 76px;
     }
+    .navbar { background-color: #0f172a; }
+    footer { background-color: #0f172a; color: #ffffff; padding: 36px 0; }
     .page-main { padding: 40px 16px 72px; }
     .container-pricing { max-width: 1120px; margin: 0 auto; }
     .header { text-align: center; max-width: 720px; margin: 0 auto 32px; }
@@ -186,7 +188,7 @@
       </div>
     </section>
 
-    <p class="footnote">* 支持正式授权开通与售后技术支持；注意！！！官网实际售价以结账或购买当下的平台显示为准（价格可能会随时浮动或因促销而变动）。</p>
+    <p class="footnote">* 支持正式授权开通与售后技术支持；注意：官网实际售价以结账或购买当下的平台显示为准（价格可能会随时浮动或因促销而变动）。</p>
   </div>
 </main>
 
@@ -198,13 +200,22 @@
             <a href="javascript:void(0);" onclick="copyWechat('HXL20130101')" class="btn footer-wechat-btn"><i class="bi bi-wechat me-1"></i> 复制微信号联系我们</a>
         </div>
         <hr style="border-color: rgba(255,255,255,0.15); margin-top: 26px;" />
-        <p class="text-center text-white-50 small mb-0">© 2026 安租 · 房租水电抄表系统 · 保留所有权利</p>
+        <p class="text-center text-white-50 small mb-0">© 2027 安租 · 房租水电抄表系统 · 保留所有权利</p>
     </div>
 </footer>
 
 <script src="assets/app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+    if (typeof window.copyWechat !== "function") {
+      window.copyWechat = function (wechatId) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(wechatId).catch(function () {});
+        }
+        alert("微信号已复制：" + wechatId);
+      };
+    }
+
     const PRICING_DATA = {
       commercial: {
         banner: {
@@ -217,25 +228,55 @@
           {
             ribbon: "入门引流款", featured: false, name: "PC 单机版",
             desc: "适合单台电脑固定办公、暂不需要手机联动的小型房东。",
-            prices: { newyear: { current: "¥299", original: "¥599", save: "省 ¥300" }, promo: { current: "¥299", original: "¥699", save: "省 ¥400" }, discount: { current: "¥299", original: "¥699", save: "省 ¥400" }, standard: { current: "¥299", original: "¥899", save: "省 ¥600" } },
+            prices: {
+              newyear: { current: "¥299", original: "¥599", save: "省 ¥300" },
+              promo: { current: "¥299", original: "¥699", save: "省 ¥400" },
+              discount: { current: "¥299", original: "¥699", save: "省 ¥400" },
+              standard: { current: "¥299", original: "¥899", save: "省 ¥600" }
+            },
             unit: "一次性买断 / 1 台电脑授权",
-            features: [ { ok: true, text: "1 台 Windows 电脑永久使用" }, { ok: true, text: "完整房源、水电抄表与收据管理" }, { ok: true, text: "支持随时补差价 ¥400 升级联机版" }, { ok: false, text: "不含手机端与跨端云同步" } ],
+            features: [
+              { ok: true, text: "1 台 Windows 电脑永久使用" },
+              { ok: true, text: "完整房源、水电抄表与收据管理" },
+              { ok: true, text: "支持随时补差价 ¥400 升级联机版" },
+              { ok: false, text: "不含手机端与跨端云同步" }
+            ],
             cta: "选择单机版", link: "https://item.taobao.com/item.htm?ft=t&id=1110762800209"
           },
           {
             ribbon: "🔥 最多人选 · 主力联机版", featured: true, name: "私有云双端联机版",
             desc: "包含 1 台电脑 + 1 台手机，数据加密同步，多场景管房更安心。",
-            prices: { newyear: { current: "¥589", original: "¥1,980", save: "可领满500-30券" }, promo: { current: "¥699", original: "¥1,980", save: "立省 ¥1,281" }, discount: { current: "¥799", original: "¥1,980", save: "立省 ¥1,181" }, standard: { current: "¥899", original: "¥1,980", save: "立省 ¥1,081" } },
+            prices: {
+              newyear: { current: "¥589", original: "¥1,980", save: "可领满500-30券" },
+              promo: { current: "¥699", original: "¥1,980", save: "立省 ¥1,281" },
+              discount: { current: "¥799", original: "¥1,980", save: "立省 ¥1,181" },
+              standard: { current: "¥899", original: "¥1,980", save: "立省 ¥1,081" }
+            },
             unit: "一次性买断 / 1 台电脑 + 1 台手机",
-            features: [ { ok: true, text: "1 台电脑 + 1 台手机永久买断授权" }, { ok: true, text: "私有云快照加密同步，电脑与手机双向流转" }, { ok: true, text: "冲突检测、历史快照备份与防误删保护" }, { ok: true, text: "元旦加码：满 500 减 30 券 + 1 对 1 远程配置" } ],
+            features: [
+              { ok: true, text: "1 台电脑 + 1 台手机永久买断授权" },
+              { ok: true, text: "私有云快照加密同步，电脑与手机双向流转" },
+              { ok: true, text: "冲突检测、历史快照备份与防误删保护" },
+              { ok: true, text: "元旦加码：满 500 减 30 券 + 1 对 1 远程配置" }
+            ],
             cta: "立即获取联机版", link: "https://item.taobao.com/item.htm?ft=t&id=1110762800209"
           },
           {
             ribbon: "多端扩充", featured: false, name: "老客户增购设备",
             desc: "已有联机版授权后，需增加电脑或手机终端时的专属扩充价格。",
-            prices: { newyear: { current: "¥199", original: "¥299", save: "增购专享" }, promo: { current: "¥199", original: "¥299", save: "增购专享" }, discount: { current: "¥199", original: "¥299", save: "增购专享" }, standard: { current: "¥199", original: "¥299", save: "增购专享" } },
+            prices: {
+              newyear: { current: "¥199", original: "¥299", save: "增购专享" },
+              promo: { current: "¥199", original: "¥299", save: "增购专享" },
+              discount: { current: "¥199", original: "¥299", save: "增购专享" },
+              standard: { current: "¥199", original: "¥299", save: "增购专享" }
+            },
             unit: "每新增 1 台设备（电脑或手机）",
-            features: [ { ok: true, text: "适用于已购买联机版的老客户" }, { ok: true, text: "新增电脑或手机接入同一套同步流程" }, { ok: true, text: "搭配双机锁与流水号防撞车机制" }, { ok: true, text: "换机服务：每年首台免费，第 2 台起 ¥99/次" } ],
+            features: [
+              { ok: true, text: "适用于已购买联机版的老客户" },
+              { ok: true, text: "新增电脑或手机接入同一套同步流程" },
+              { ok: true, text: "搭配双机锁与流水号防撞车机制" },
+              { ok: true, text: "换机服务：每年首台免费，第 2 台起 ¥99/次" }
+            ],
             cta: "申请增购设备", link: "https://item.taobao.com/item.htm?ft=t&id=1110612827108"
           }
         ],
@@ -255,26 +296,54 @@
         cards: [
           {
             ribbon: "升级同步", featured: false, name: "手机升同步 / 增机",
-            desc: "电脑单机升级多机同步 补差 ¥390；增1台手机 ¥249.",
-            prices: { newyear: { current: "¥249", original: "¥390", save: "立省141" }, promo: { current: "¥249", original: "¥390", save: "立省141" }, discount: { current: "¥0", original: "¥148", save: "免费体验" }, standard: { current: "¥0", original: "¥198", save: "免费体验" } },
+            desc: "电脑单机升级多机同步补差 ¥390；增 1 台手机 ¥249。",
+            prices: {
+              newyear: { current: "¥249", original: "¥390", save: "立省 ¥141" },
+              promo: { current: "¥249", original: "¥390", save: "立省 ¥141" },
+              discount: { current: "¥0", original: "¥148", save: "免费体验" },
+              standard: { current: "¥0", original: "¥198", save: "免费体验" }
+            },
             unit: "免费使用 / 基础功能",
-            features: [ { ok: true, text: "升级/打印机：发新码,旧码作废" }, { ok: true, text: "换新机首年首次可免费（核验旧机）" } ],
+            features: [
+              { ok: true, text: "升级/打印机：发新码，旧码作废" },
+              { ok: true, text: "换新机首年首次可免费（核验旧机）" }
+            ],
             cta: "免费下载体验", link: "#download-sync-free"
           },
           {
             ribbon: "⭐ 推荐主推 · 终身买断", featured: true, name: "双机升级/补差",
-            desc: "PC单机升多机同步补差¥289 （¥298-¥589）*旧PC激活码作废".
-            prices: { newyear: { current: "¥288", }, promo: { current: "¥288", original: "¥298" }, discount: { current: "¥288", original: "¥298", save: "立省 ¥10" }, standard: { current: "¥288", original: "¥298", save: "立省 ¥10" } },
+            desc: "PC 单机升多机同步补差 ¥289（¥298-¥589）*旧 PC 激活码作废",
+            prices: {
+              newyear: { current: "¥288", original: "¥298", save: "立省 ¥10" },
+              promo: { current: "¥288", original: "¥298", save: "立省 ¥10" },
+              discount: { current: "¥288", original: "¥298", save: "立省 ¥10" },
+              standard: { current: "¥288", original: "¥298", save: "立省 ¥10" }
+            },
             unit: "一次性买断 / 跨端同步完整版",
-            features: [ { ok: true, text: "纯增机：保留旧码,新增设备" }, { ok: true, text: "支持 WebDAV 云端同步，数据自主掌控" }, { ok: true, text: "无限房源数量，全程无广告干扰" }, { ok: true, text: "拍下先不要付款,发机器码改价." } ],
+            features: [
+              { ok: true, text: "纯增机：保留旧码，新增设备" },
+              { ok: true, text: "支持 WebDAV 云端同步，数据自主掌控" },
+              { ok: true, text: "无限房源数量，全程无广告干扰" },
+              { ok: true, text: "拍下先不要付款，发机器码改价。" }
+            ],
             cta: "立即抢购跨端版", link: "#buy-sync-pro"
           },
           {
-            ribbon: "高性价比对标", featured: false, name: "额外PC基础License Key",
-            desc: "无同步本地数据，原价¥299,老客户特惠¥199.",
-            prices: { newyear: { current: "¥199", original: "¥299", save: "元旦特惠" }, promo: { current: "¥168", original: "¥298", save: "早鸟渠道价" }, discount: { current: "¥148", original: "¥298", save: "常规活动价" }, standard: { current: "¥198", original: "¥298", save: "日常推荐价" } },
+            ribbon: "高性价比对标", featured: false, name: "额外 PC 基础 License Key",
+            desc: "无同步本地数据，原价 ¥299，老客户特惠 ¥199。",
+            prices: {
+              newyear: { current: "¥199", original: "¥299", save: "元旦特惠" },
+              promo: { current: "¥168", original: "¥298", save: "早鸟渠道价" },
+              discount: { current: "¥148", original: "¥298", save: "常规活动价" },
+              standard: { current: "¥198", original: "¥298", save: "日常推荐价" }
+            },
             unit: "一次性买断 / 个人房东首选",
-            features: [ { ok: true, text: "外出抄表、收租与回端对账一站搞定" }, { ok: true, text: "本地＋云端双重保障，账目清晰可查" }, { ok: true, text: "免除逐年订阅费，长期持有成本更低" }, { ok: true, text: "支持后续版本常规更新" } ],
+            features: [
+              { ok: true, text: "外出抄表、收租与回端对账一站搞定" },
+              { ok: true, text: "本地＋云端双重保障，账目清晰可查" },
+              { ok: true, text: "免除逐年订阅费，长期持有成本更低" },
+              { ok: true, text: "支持后续版本常规更新" }
+            ],
             cta: "查看详细说明", link: "#detail-sync-plan"
           }
         ],
@@ -285,6 +354,7 @@
         ]
       }
     };
+
     let currentEdition = "commercial";
     let currentTier = "newyear";
     const tabBtns = document.querySelectorAll(".tab-btn");
@@ -294,22 +364,43 @@
     const pricingGrid = document.getElementById("pricingGrid");
     const addonsBox = document.getElementById("addonsBox");
     const topBadge = document.getElementById("topBadge");
+
     function render() {
-      const editionData = PRICING_DATA[currentEdition];
-      const bannerInfo = editionData.banner[currentTier];
-      const badgeMap = { newyear: "🎉 元旦特惠 · 满500减30券", promo: "🚀 早鸟／推广专属优惠", discount: "🎯 常规节庆活动优惠", standard: "💎 日常推荐买断方案" };
+      const editionData = PRICING_DATA[currentEdition] || PRICING_DATA.commercial;
+      const bannerInfo = editionData.banner[currentTier] || editionData.banner.standard;
+      const badgeMap = {
+        newyear: "🎉 元旦特惠 · 满500减30券",
+        promo: "🚀 早鸟／推广专属优惠",
+        discount: "🎯 常规节庆活动优惠",
+        standard: "💎 日常推荐买断方案"
+      };
       topBadge.textContent = badgeMap[currentTier] || "版本与价目表";
       promoText.innerHTML = bannerInfo.text;
       promoTag.textContent = bannerInfo.tag;
+
       pricingGrid.innerHTML = editionData.cards.map((card) => {
-        const p = card.prices[currentTier];
-        const featuresHtml = card.features.map((f) => `<li class="${f.ok ? "" : "disabled"}"><span>${f.ok ? "✅" : "➖"}</span><span>${f.text}</span></li>`).join("");
-        return `<div class="price-card ${card.featured ? "featured" : ""}"><div class="card-ribbon">${card.ribbon}</div><div class="plan-name">${card.name}</div><div class="plan-desc">${card.desc}</div><div class="price-box"><div class="price-row"><span class="current-price">${p.current}</span><span class="original-price">${p.original}</span><span class="save-tag">${p.save}</span></div><div class="price-unit">${card.unit}</div></div><ul class="feature-list">${featuresHtml}</ul><a class="cta-btn" href="${card.link}">${card.cta}</a></div>`;
+        const p = (card.prices && (card.prices[currentTier] || card.prices.standard)) || { current: "", original: "", save: "" };
+        const originalHtml = p.original ? `<span class="original-price">${p.original}</span>` : "";
+        const saveHtml = p.save ? `<span class="save-tag">${p.save}</span>` : "";
+        const featuresHtml = (card.features || []).map((f) => `<li class="${f.ok ? "" : "disabled"}"><span>${f.ok ? "✅" : "➖"}</span><span>${f.text}</span></li>`).join("");
+        return `<div class="price-card ${card.featured ? "featured" : ""}"><div class="card-ribbon">${card.ribbon}</div><div class="plan-name">${card.name}</div><div class="plan-desc">${card.desc}</div><div class="price-box"><div class="price-row"><span class="current-price">${p.current}</span>${originalHtml}${saveHtml}</div><div class="price-unit">${card.unit}</div></div><ul class="feature-list">${featuresHtml}</ul><a class="cta-btn" href="${card.link}">${card.cta}</a></div>`;
       }).join("");
-      addonsBox.innerHTML = editionData.addons.map((item) => `<div class="addon-item"><h4>${item.title}</h4><p>${item.desc}</p></div>`).join("");
+
+      addonsBox.innerHTML = (editionData.addons || []).map((item) => `<div class="addon-item"><h4>${item.title}</h4><p>${item.desc}</p></div>`).join("");
     }
-    tabBtns.forEach((btn) => btn.addEventListener("click", () => { tabBtns.forEach((b) => b.classList.remove("active")); btn.classList.add("active"); currentEdition = btn.dataset.edition; render(); }));
-    tierSelect.addEventListener("change", (e) => { currentTier = e.target.value; render(); });
+
+    tabBtns.forEach((btn) => btn.addEventListener("click", () => {
+      tabBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentEdition = btn.dataset.edition;
+      render();
+    }));
+
+    tierSelect.addEventListener("change", (e) => {
+      currentTier = e.target.value;
+      render();
+    });
+
     render();
 </script>
 </body>
